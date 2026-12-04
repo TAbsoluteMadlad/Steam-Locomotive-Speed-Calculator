@@ -41,18 +41,18 @@
     }
   </script>
   <style>
-    /* Dynamic Theme Variables */
+    /* Dynamic Theme Variables (Default: BR Black) */
     :root {
-      --theme-body-bg: #09160f;
-      --theme-header-bg: rgba(17, 43, 30, 0.95);
-      --theme-panel-grad: linear-gradient(180deg, #183e2b 0%, #112d1f 100%);
-      --theme-panel-bg: #122c1f;
-      --theme-inner-box: #0a1711;
-      --theme-outer-border: #e86227;
-      --theme-accent: #e86227;
-      --theme-secondary: #a36f2b;
-      --theme-focus-ring: #e86227;
-      --theme-panel-shadow: inset 0 0 0 2px #183e2b, inset 0 0 0 6px #050a07, inset 0 0 0 8px #183e2b, inset 0 0 0 9px #e86227, 0 6px 20px -2px rgba(0, 0, 0, 0.7);
+      --theme-body-bg: #090a0b;
+      --theme-header-bg: rgba(18, 20, 21, 0.95);
+      --theme-panel-grad: linear-gradient(180deg, #1a1c1e 0%, #111314 100%);
+      --theme-panel-bg: #1e2124;
+      --theme-inner-box: #121415;
+      --theme-outer-border: #ffffff;
+      --theme-accent: #ffffff;
+      --theme-secondary: #dc2626;
+      --theme-focus-ring: #ffffff;
+      --theme-panel-shadow: inset 0 0 0 2px #1a1c1e, inset 0 0 0 4px #dc2626, inset 0 0 0 7px #1a1c1e, 0 6px 20px -2px rgba(0, 0, 0, 0.7);
     }
 
     body {
@@ -134,12 +134,14 @@
       background-color: var(--theme-panel-bg);
     }
     .loco-company-header {
-      background-color: var(--theme-panel-bg);
-      border-color: color-mix(in srgb, var(--theme-secondary) 45%, transparent);
+      background: var(--theme-panel-grad);
+      border-left: 4px solid var(--theme-accent);
+      border-bottom: 2px solid var(--theme-outer-border);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
     }
     .loco-traffic-header {
-      background-color: color-mix(in srgb, var(--theme-inner-box) 85%, #000);
-      border-color: color-mix(in srgb, var(--theme-secondary) 25%, transparent);
+      background-color: color-mix(in srgb, var(--theme-inner-box) 88%, #000);
+      border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);
     }
   </style>
 </head>
@@ -163,9 +165,9 @@
         <div class="br-inner-box flex items-center gap-1.5 border px-2 py-1 sm:px-2.5 sm:py-1.5 rounded">
           <label for="liverySelect" class="text-br-creammuted select-none font-bold text-[11px] sm:text-xs">Livery:</label>
           <select id="liverySelect" class="bg-transparent text-br-cream font-bold text-[11px] sm:text-xs focus:outline-none cursor-pointer">
-            <option value="green" selected>BR Green</option>
+            <option value="green">BR Green</option>
             <option value="blue">BR Blue</option>
-            <option value="black">BR Black</option>
+            <option value="black" selected>BR Black</option>
             <option value="maroon">BR Maroon</option>
           </select>
         </div>
@@ -825,6 +827,16 @@
             </select>
           </div>
 
+          <!-- Valve Gear Mode Selector -->
+          <div class="br-inner-box flex items-center gap-1.5 border px-2 py-1 rounded text-xs">
+            <label for="valveGearSelect" class="text-br-creammuted text-[11px] sm:text-xs">Valve Gear:</label>
+            <select id="valveGearSelect" class="bg-transparent text-br-cream font-mono font-bold text-[11px] sm:text-xs focus:outline-none cursor-pointer">
+              <option value="walschaerts" selected>Walschaerts</option>
+              <option value="stephenson">Stephenson</option>
+              <option value="none">Simple (None)</option>
+            </select>
+          </div>
+
           <!-- Inside Cylinders Mode Toggle -->
           <button id="insideCylToggleBtn" class="px-2.5 py-1 rounded border text-br-cream transition cursor-pointer text-[11px] sm:text-xs font-mono" style="background-color: var(--theme-panel-bg); border-color: color-mix(in srgb, var(--theme-secondary) 50%, transparent);">
             Inside Cylinders: Off
@@ -862,46 +874,60 @@
         short: 'LNER',
         logo: 'LNER.png',
         fallbackBg: '#1d4d2c',
-        fallbackBorder: '#f7f0cf'
+        fallbackBorder: '#f7f0cf',
+        headerStyle: 'background: linear-gradient(180deg, #1f5a99 0%, #143f6e 100%); border-left-color: #8b111c; border-bottom-color: #f2c94c;',
+        textStyle: 'color: #f2c94c; text-shadow: 1px 1px 0px #6e0d16, 2px 2px 0px #6e0d16; text-decoration-color: #f2c94c;'
       },
       lms: {
         label: 'LMS & Constituents',
         short: 'LMS',
         logo: 'LMS.png',
         fallbackBg: '#6b1d26',
-        fallbackBorder: '#caa24b'
+        fallbackBorder: '#caa24b',
+        headerStyle: 'background: linear-gradient(180deg, #6e1522 0%, #4d0d16 100%); border-left-color: #f5ce3e; border-bottom-color: #caa24b;',
+        textStyle: 'color: #f5ce3e; text-shadow: 2px 2px 0px #000000, 1px 1px 0px #000000; text-decoration-color: #f5ce3e;'
       },
       gwr: {
         label: 'GWR & Constituents',
         short: 'GWR',
         logo: 'GWR.png',
         fallbackBg: '#1a432e',
-        fallbackBorder: '#caa24b'
+        fallbackBorder: '#caa24b',
+        headerStyle: 'background: linear-gradient(180deg, #143822 0%, #0b2415 100%); border-left-color: #e6b835; border-bottom-color: #caa24b;',
+        textStyle: 'color: #e6b835; text-shadow: 2px 2px 0px #000000, 1px 1px 0px #000000; text-decoration-color: #e6b835;'
       },
       sr: {
         label: 'SR & Constituents',
         short: 'SR',
         logo: 'SR.png',
         fallbackBg: '#1b5e36',
-        fallbackBorder: '#f5d033'
+        fallbackBorder: '#f5d033',
+        headerStyle: 'background: linear-gradient(180deg, #11753f 0%, #0b542c 100%); border-left-color: #fae042; border-bottom-color: #5ee087;',
+        textStyle: 'color: #fae042; text-shadow: 1px 1px 0px #52d67c, 2px 2px 0px #52d67c, 3.5px 3.5px 0px #000000; text-decoration-color: #fae042;'
       },
       br: {
         label: 'British Railways Standard Classes',
         short: 'BR',
         logo: 'BR.png',
         fallbackBg: '#183e2b',
-        fallbackBorder: '#caa24b'
+        fallbackBorder: '#caa24b',
+        headerStyle: '',
+        textStyle: 'text-decoration-color: var(--theme-accent);'
       },
       industrial: {
         label: 'Industrial, WD & Museum Pioneers',
         short: 'IND',
         logo: null,
-        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="#f7f0cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+        headerStyle: 'background: linear-gradient(180deg, #3c4246 0%, #262a2d 100%); border-left-color: #9aa0a6; border-bottom-color: #6b7280;',
+        textStyle: 'color: #e2e8f0; text-shadow: 1.5px 1.5px 0px #0f1112; text-decoration-color: #9aa0a6;',
+        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
       },
       custom: {
         label: 'Custom',
         short: 'CUSTOM',
         logo: null,
+        headerStyle: '',
+        textStyle: 'text-decoration-color: var(--theme-accent);',
         svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="none" stroke="#e86227" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2.5" fill="#f7f0cf"/></svg>'
       }
     };
@@ -1162,7 +1188,7 @@
     // --- State Object ---
     const state = {
       selectedPresetId: 'lms_black5',
-      livery: 'green',
+      livery: 'black',
       diameterInches: 72,
       unitMode: 'inches',
       speedDisplayMode: 'number', // 'number' or 'dial'
@@ -1170,6 +1196,7 @@
       wheelRpm: 117,
       chuffsPerRev: 4,
       drivingWheelPairs: 3,
+      valveGearMode: 'walschaerts', // 'walschaerts', 'stephenson', or 'none'
       insideCylinders: false,
       speedUnit: 'mph',
       playbackSpeed: 1.0,
@@ -1252,6 +1279,7 @@
     const chuffVolumeSlider = document.getElementById('chuffVolumeSlider');
     const chuffVolPercent = document.getElementById('chuffVolPercent');
     const wheelCountSelect = document.getElementById('wheelCountSelect');
+    const valveGearSelect = document.getElementById('valveGearSelect');
     const insideCylToggleBtn = document.getElementById('insideCylToggleBtn');
     const liverySelect = document.getElementById('liverySelect');
 
@@ -1298,8 +1326,8 @@
         secondary: '#dc2626',
         focusRing: '#ffffff',
         panelShadow: 'inset 0 0 0 2px #1a1c1e, inset 0 0 0 4px #dc2626, inset 0 0 0 7px #1a1c1e, 0 6px 20px -2px rgba(0, 0, 0, 0.7)',
-        wheelColor: '#121415',
-        spokeColor: '#050607',
+        wheelColor: '#30353b',
+        spokeColor: '#14171a',
         cylinderColor: '#161819'
       },
       maroon: {
@@ -1359,17 +1387,32 @@
     }
 
     // --- Custom Locomotive Dropdown Engine ---
-    function renderCompanyLogoHtml(companyKey, sizeClass = 'h-4 max-w-[34px]') {
+    function renderCompanyLogoHtml(companyKey, context = 'item') {
       const meta = COMPANY_META[companyKey] || COMPANY_META.custom;
       if (meta.logo) {
+        let sizeClass;
+        if (companyKey === 'lner') {
+          // Slight size bump for LNER logo
+          sizeClass = context === 'header'
+            ? 'h-6 max-w-[68px]'
+            : (context === 'trigger' ? 'h-5 max-w-[52px]' : 'h-5 max-w-[48px]');
+        } else {
+          // Larger, clearly legible sizing for LMS, GWR, SR, and BR logos
+          sizeClass = context === 'header'
+            ? 'h-8 max-w-[96px]'
+            : (context === 'trigger' ? 'h-6 max-w-[72px]' : 'h-6 max-w-[68px]');
+        }
         return `<img src="${meta.logo}" alt="${meta.short}" class="${sizeClass} w-auto object-contain rounded-[2px] shrink-0" onerror="this.style.display='none'">`;
+      }
+      if (meta.svg && context === 'header') {
+        return meta.svg.replace('w-4 h-4', 'w-5 h-5');
       }
       return meta.svg || '';
     }
 
     function updateLocoTriggerDisplay() {
       const preset = LOCO_PRESETS[state.selectedPresetId] || LOCO_PRESETS.custom;
-      const logoHtml = renderCompanyLogoHtml(preset.company, 'h-4 max-w-[36px]');
+      const logoHtml = renderCompanyLogoHtml(preset.company, 'trigger');
       const powerHtml = preset.powerClass
         ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border" style="background-color: var(--theme-panel-bg); border-color: color-mix(in srgb, var(--theme-secondary) 60%, transparent); color: #f7f0cf;">${preset.powerClass}</span>`
         : '';
@@ -1378,6 +1421,23 @@
         : '';
 
       locoTriggerContent.innerHTML = `${logoHtml}${powerHtml}<span class="truncate text-br-cream">${preset.name}</span>${specHtml}`;
+    }
+
+    function renderTrafficIconHtml(title) {
+      const t = title.toLowerCase();
+      // Classic 5-plank British open goods wagon icon
+      const fivePlankWagonSvg = '<svg viewBox="0 0 32 18" class="w-5 h-3 shrink-0 inline-block" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="2.5" width="24" height="9.5" rx="0.4"/><line x1="4" y1="4.4" x2="28" y2="4.4"/><line x1="4" y1="6.3" x2="28" y2="6.3"/><line x1="4" y1="8.2" x2="28" y2="8.2"/><line x1="4" y1="10.1" x2="28" y2="10.1"/><line x1="12" y1="2.5" x2="12" y2="12"/><line x1="20" y1="2.5" x2="20" y2="12"/><line x1="2.5" y1="12" x2="29.5" y2="12" stroke-width="1.4"/><line x1="1.2" y1="10.6" x2="4" y2="10.6"/><line x1="1.2" y1="9.6" x2="1.2" y2="11.6"/><line x1="28" y1="10.6" x2="30.8" y2="10.6"/><line x1="30.8" y1="9.6" x2="30.8" y2="11.6"/><circle cx="9.5" cy="14.7" r="2.2"/><circle cx="22.5" cy="14.7" r="2.2"/></svg>';
+
+      if (t === 'passenger') {
+        return '<span class="inline-flex items-center gap-1 text-br-cream" title="Passenger"><i class="fa-solid fa-user text-[10px]"></i></span>';
+      }
+      if (t === 'mixed traffic') {
+        return `<span class="inline-flex items-center gap-1 text-br-cream" title="Mixed Traffic"><i class="fa-solid fa-user text-[10px]"></i><span class="text-[9px] text-br-creammuted">/</span>${fivePlankWagonSvg}</span>`;
+      }
+      if (t.includes('freight')) {
+        return `<span class="inline-flex items-center gap-1 text-br-cream" title="Freight">${fivePlankWagonSvg}</span>`;
+      }
+      return '<span class="inline-flex items-center gap-1 text-br-cream" title="Museum Pioneers"><i class="fa-solid fa-landmark text-[10px]"></i></span>';
     }
 
     function renderLocoDropdownList(filterText = '') {
@@ -1397,8 +1457,7 @@
 
           if (matchedItems.length === 0) return;
 
-          groupSectionsHtml += `<div class="loco-traffic-header px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-br-creammuted border-y">${sec.title}</div>`;
-
+          let itemsHtml = '';
           matchedItems.forEach(item => {
             const isSelected = item.id === state.selectedPresetId;
             const powerBadge = item.powerClass
@@ -1410,21 +1469,26 @@
             const itemHtml = `<button type="button" role="option" aria-selected="${isSelected}" data-loco-id="${item.id}"
               class="loco-option-item w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition cursor-pointer ${isSelected ? 'loco-option-active' : ''}">
               <span class="flex items-center gap-2 min-w-0">
-                ${renderCompanyLogoHtml(group.company, 'h-4 max-w-[30px]')}
+                ${renderCompanyLogoHtml(group.company, 'item')}
                 ${powerBadge}
                 <span class="text-xs sm:text-sm text-br-cream truncate font-medium">${item.name}</span>
               </span>
               <span class="text-[10px] font-mono text-br-creammuted shrink-0 whitespace-nowrap">${item.diameter} in (${ft}ft ${remIn}in) · ${item.cylLabel} · ${item.chuffs} chuffs/rev</span>
             </button>`;
-            groupSectionsHtml += itemHtml;
+            itemsHtml += itemHtml;
           });
+
+          groupSectionsHtml += `<div class="loco-traffic-block">
+            <div class="loco-traffic-header px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-br-creammuted border-b sticky top-11 z-10 flex items-center gap-2">${renderTrafficIconHtml(sec.title)}<span>${sec.title}</span></div>
+            ${itemsHtml}
+          </div>`;
         });
 
         if (groupSectionsHtml) {
           html += `<div class="loco-company-block">
-            <div class="loco-company-header px-3 py-2 flex items-center gap-2.5 border-b sticky top-0 z-10">
-              ${renderCompanyLogoHtml(group.company, 'h-5 max-w-[44px]')}
-              <span class="text-xs font-bold uppercase tracking-wider text-br-cream">${meta.label}</span>
+            <div class="loco-company-header h-11 px-3 flex items-center gap-2.5 sticky top-0 z-20" style="${meta.headerStyle || ''}">
+              ${renderCompanyLogoHtml(group.company, 'header')}
+              <span class="text-xs sm:text-sm font-extrabold italic uppercase tracking-wider text-br-cream underline decoration-2 underline-offset-4" style="${meta.textStyle || 'text-decoration-color: var(--theme-accent);'}">${meta.label}</span>
             </div>
             ${groupSectionsHtml}
           </div>`;
@@ -1437,7 +1501,7 @@
         html += `<div class="loco-company-block">
           <button type="button" role="option" aria-selected="${isCustom}" data-loco-id="custom"
             class="loco-option-item w-full px-3 py-2.5 text-left flex items-center gap-2 transition cursor-pointer ${isCustom ? 'loco-option-active' : ''}">
-            ${renderCompanyLogoHtml('custom', 'h-4 w-4')}
+            ${renderCompanyLogoHtml('custom', 'item')}
             <span class="text-xs sm:text-sm text-br-cream font-bold">Custom Locomotive Specification</span>
           </button>
         </div>`;
@@ -2166,6 +2230,15 @@
       state.drivingWheelPairs = parseInt(e.target.value, 10);
     });
 
+    valveGearSelect.addEventListener('change', (e) => {
+      state.valveGearMode = e.target.value;
+      // Automatically show external cylinders when selecting an external valve gear mode
+      if (state.valveGearMode !== 'none' && state.insideCylinders) {
+        state.insideCylinders = false;
+        syncInsideCylButton();
+      }
+    });
+
     insideCylToggleBtn.addEventListener('click', () => {
       state.insideCylinders = !state.insideCylinders;
       syncInsideCylButton();
@@ -2292,6 +2365,13 @@
       const cylinderHeight = 54 * scaleFactor;
       const cylinderCenterY = railY - wheelRadius;
 
+      const hasValveGear = !state.insideCylinders && state.valveGearMode !== 'none';
+      const valveChestHeight = hasValveGear ? 32 * scaleFactor : 0;
+      const valveChestWidth = cylinderWidth * 0.84;
+      const cylinderTopY = cylinderCenterY - cylinderHeight / 2;
+      const valveChestTopY = cylinderTopY - valveChestHeight + (hasValveGear ? 2 : 0);
+      const valveCenterY = valveChestTopY + valveChestHeight / 2;
+
       const wheelbaseLength = (numWheels - 1) * wheelSpan;
       const frontAxleToCylinder = wheelRadius * 2.4;
       const totalLocoWidth = state.insideCylinders
@@ -2302,13 +2382,14 @@
       const rearAxleX = (w - totalLocoWidth) / 2 + wheelRadius;
       const frontAxleX = rearAxleX + wheelbaseLength;
       const cylinderX = frontAxleX + frontAxleToCylinder;
+      const chestLeftX = cylinderX - 20 + (cylinderWidth - valveChestWidth) * 0.5;
 
       // Responsive zoom factor so the entire locomotive fits cleanly on phone screens
       const availW = Math.max(120, w - 32);
       const zoomX = availW / Math.max(1, totalLocoWidth);
       const locoHeightAboveRail = state.insideCylinders
         ? (wheelRadius * 2) + 20
-        : (wheelRadius * 2.45) + 16;
+        : (wheelRadius * 2.45) + 16 + valveChestHeight;
       const availH = Math.max(100, railY - 44);
       const zoomY = availH / Math.max(1, locoHeightAboveRail);
       const zoom = Math.max(0.28, Math.min(1.0, zoomX, zoomY));
@@ -2337,7 +2418,7 @@
       const crankPinMain = crankPins[drivenIndex];
 
       chimneyAnchor.x = cylinderX + 26;
-      chimneyAnchor.y = cylinderCenterY - (wheelRadius * 1.45);
+      chimneyAnchor.y = cylinderCenterY - (wheelRadius * 1.45) - (valveChestHeight * 0.85);
 
       const rodDistanceToCylinder = (cylinderX - 22) - mainAxle.x;
       const rodLength = Math.max(crankThrow * 3.4, rodDistanceToCylinder - 70);
@@ -2380,53 +2461,12 @@
 
       // 2. Blast Pipe & Chimney (Hidden in Inside Cylinders mode)
       if (!state.insideCylinders) {
-        const chimneyBaseY = cylinderCenterY - (cylinderHeight / 2) - 4;
+        const chimneyBaseY = (hasValveGear ? valveChestTopY : cylinderTopY) - 2;
+        const chTopY = chimneyAnchor.y;
+        const chH = Math.max(46 * scaleFactor, chimneyBaseY - chTopY);
+        const chX = chimneyAnchor.x;
 
-        ctx.save();
-        ctx.strokeStyle = '#1d2a22';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.moveTo(chimneyAnchor.x, cylinderCenterY - (cylinderHeight / 2));
-        ctx.lineTo(chimneyAnchor.x, chimneyBaseY);
-        ctx.stroke();
-
-        ctx.fillStyle = '#0a140f';
-        ctx.beginPath();
-        ctx.moveTo(chimneyAnchor.x - 14, chimneyBaseY);
-        ctx.lineTo(chimneyAnchor.x - 11, chimneyAnchor.y);
-        ctx.lineTo(chimneyAnchor.x + 11, chimneyAnchor.y);
-        ctx.lineTo(chimneyAnchor.x + 14, chimneyBaseY);
-        ctx.closePath();
-        ctx.fill();
-
-        if (state.livery === 'blue') {
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        } else if (state.livery === 'black') {
-          ctx.strokeStyle = '#dc2626';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        } else if (state.livery === 'maroon') {
-          ctx.strokeStyle = '#caa24b';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        } else {
-          ctx.strokeStyle = '#e86227';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = '#b87b32';
-        ctx.beginPath();
-        ctx.ellipse(chimneyAnchor.x, chimneyAnchor.y, 14, 4, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.restore();
-
-        // 3. Steam Particles
+        // 3. Steam Particles (drawn behind chimney so exhaust rises cleanly from the top rim)
         for (let i = steamParticles.length - 1; i >= 0; i--) {
           const p = steamParticles[i];
           p.x += p.vx;
@@ -2444,6 +2484,121 @@
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        // Strict side-elevation profile modeled on a classic British cast-iron chimney (no visible top/side opening)
+        const crownH = Math.max(3.5, chH * 0.065);
+        const lipY = chTopY + crownH;
+        const lipH = Math.max(5, chH * 0.095);
+        const lipBotY = lipY + lipH;
+        const capBotY = chTopY + chH * 0.40;
+        const skirtTopY = chTopY + chH * 0.60;
+
+        const wCrown = 13.0 * scaleFactor;
+        const wLip = 20.5 * scaleFactor;
+        const wCapTop = 16.5 * scaleFactor;
+        const wCapBot = 12.6 * scaleFactor;
+        const wNeck = 11.8 * scaleFactor;
+        const wBase = 23.0 * scaleFactor;
+
+        ctx.save();
+
+        // Dark cast-iron cylindrical shading
+        const ironGrad = ctx.createLinearGradient(chX - wBase, 0, chX + wBase, 0);
+        ironGrad.addColorStop(0.0, '#0b0d0e');
+        ironGrad.addColorStop(0.28, '#1e2226');
+        ironGrad.addColorStop(0.44, '#2c3136');
+        ironGrad.addColorStop(0.72, '#14171a');
+        ironGrad.addColorStop(1.0, '#090b0c');
+
+        const capGrad = ctx.createLinearGradient(chX - wLip, 0, chX + wLip, 0);
+        capGrad.addColorStop(0.0, '#0d0f11');
+        capGrad.addColorStop(0.26, '#23282d');
+        capGrad.addColorStop(0.42, '#333940');
+        capGrad.addColorStop(0.70, '#161a1d');
+        capGrad.addColorStop(1.0, '#0a0c0e');
+
+        // Lower flared smokebox saddle & cylindrical mid-barrel
+        ctx.fillStyle = ironGrad;
+        ctx.strokeStyle = '#3b4248';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(chX - wNeck, capBotY);
+        ctx.lineTo(chX - wNeck, skirtTopY);
+        ctx.quadraticCurveTo(chX - wNeck, chimneyBaseY - 2, chX - wBase, chimneyBaseY);
+        ctx.lineTo(chX + wBase, chimneyBaseY);
+        ctx.quadraticCurveTo(chX + wNeck, chimneyBaseY - 2, chX + wNeck, skirtTopY);
+        ctx.lineTo(chX + wNeck, capBotY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Clean flat side-profile base flange plate & bolt studs (no oval/ellipse opening)
+        ctx.fillStyle = '#14171a';
+        ctx.strokeStyle = '#333a40';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(chX - wBase - 1.5, chimneyBaseY - 1.5, (wBase + 1.5) * 2, 3.5 * scaleFactor, 1);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        [-0.82, -0.42, 0.42, 0.82].forEach(f => {
+          ctx.fillRect(chX + wBase * f - 1.2, chimneyBaseY - 3.2, 2.4, 2.0);
+        });
+
+        // Subtle mid-barrel cast collar band under the bell cap
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = '#333a40';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(chX - wCapBot - 0.8, capBotY - 1.5, (wCapBot + 0.8) * 2, 3.2 * scaleFactor, 1);
+        ctx.fill();
+        ctx.stroke();
+
+        // Upper flared bell / cap body
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = '#3b4248';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(chX - wCapBot, capBotY);
+        ctx.quadraticCurveTo(chX - wCapBot - 1.5, lipBotY + 3, chX - wCapTop, lipBotY);
+        ctx.lineTo(chX + wCapTop, lipBotY);
+        ctx.quadraticCurveTo(chX + wCapBot + 1.5, lipBotY + 3, chX + wCapBot, capBotY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Rolled bell rim (smooth solid side profile)
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = '#3b4248';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(chX - wLip, lipY, wLip * 2, lipH, lipH * 0.5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle specular highlight along top edge of rolled lip
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(chX - wLip * 0.72, lipY + 1.4);
+        ctx.lineTo(chX + wLip * 0.52, lipY + 1.4);
+        ctx.stroke();
+
+        // Solid flat-topped stepped crown (strict side elevation, same cast-iron finish)
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = '#3b4248';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(chX - wCrown, lipY);
+        ctx.lineTo(chX - wCrown, chTopY + 1);
+        ctx.lineTo(chX + wCrown, chTopY + 1);
+        ctx.lineTo(chX + wCrown, lipY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
       }
 
       // 4. Wheels
@@ -2668,6 +2823,28 @@
         ctx.fillRect(cylinderX + cylinderWidth - 25, cylinderCenterY - cylinderHeight / 2 + 2, 8, cylinderHeight - 4);
         ctx.fillRect(cylinderX - 20, cylinderCenterY - cylinderHeight / 2 + 2, 6, cylinderHeight - 4);
 
+        // 8b. Upper Steam Chest / Valve Cylinder (shown for Walschaerts & Stephenson modes)
+        if (hasValveGear) {
+          ctx.save();
+          ctx.fillStyle = liveryCfg.cylinderColor;
+          ctx.beginPath();
+          ctx.roundRect(chestLeftX, valveChestTopY, valveChestWidth, valveChestHeight, 3);
+          ctx.fill();
+          ctx.strokeStyle = liveryCfg.outerBorder;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Front & rear valve chest end covers
+          ctx.fillStyle = '#0f1712';
+          ctx.fillRect(chestLeftX, valveChestTopY + 1.5, 5, valveChestHeight - 3);
+          ctx.fillRect(chestLeftX + valveChestWidth - 6, valveChestTopY + 1.5, 6, valveChestHeight - 3);
+
+          // Valve spindle gland housing on rear face
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(chestLeftX - 5, valveCenterY - 5, 5, 10);
+          ctx.restore();
+        }
+
         // 9. Connecting Rod
         ctx.strokeStyle = 'rgba(0,0,0,0.5)';
         ctx.lineWidth = 7;
@@ -2698,6 +2875,512 @@
         ctx.beginPath();
         ctx.arc(crossheadPin.x, crossheadPin.y, 2, 0, Math.PI * 2);
         ctx.fill();
+
+        // 10. Valve Gear Kinematics Overlay (Walschaerts or Stephenson)
+        const drawPin = (px, py, r = 3.2, brass = false) => {
+          ctx.fillStyle = brass ? '#b87b32' : '#94a3b8';
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f1712';
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(1.2, r * 0.45), 0, Math.PI * 2);
+          ctx.fill();
+        };
+
+        const drawSteelRod = (x1, y1, x2, y2, width = 3.4, color = '#cbd5e1') => {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = width + 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x1 + 1, y1 + 1.2);
+          ctx.lineTo(x2 + 1, y2 + 1.2);
+          ctx.stroke();
+
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        if (state.valveGearMode === 'walschaerts') {
+          // --- WALSCHAERTS VALVE GEAR ---
+          // 1. Return Crank (Eccentric Crank) 90 deg out of phase with main crankpin
+          const eccRadius = crankThrow * 0.42;
+          const eccAngle = wheelAngle - Math.PI / 2;
+          const eccPin = {
+            x: mainAxle.x + eccRadius * Math.cos(eccAngle),
+            y: mainAxle.y + eccRadius * Math.sin(eccAngle)
+          };
+
+          // 2. Stationary Expansion Link Trunnion mounted on upper motion bracket
+          const trunnionX = motionBracketX;
+          const trunnionY = cylinderCenterY - 26 * scaleFactor;
+          const linkHalfLen = 21 * scaleFactor;
+          const tailOffsetX = -5 * scaleFactor;
+          const tailOffsetY = linkHalfLen + 7 * scaleFactor;
+
+          // Exact circle-circle intersection for rigid-length Eccentric Rod
+          const neutralTailX = trunnionX + tailOffsetX;
+          const neutralTailY = trunnionY + tailOffsetY;
+          const eccRodLen = Math.hypot(neutralTailX - mainAxle.x, neutralTailY - mainAxle.y);
+          const rTail = Math.hypot(tailOffsetX, tailOffsetY);
+
+          const dxTE = eccPin.x - trunnionX;
+          const dyTE = eccPin.y - trunnionY;
+          const distTE = Math.hypot(dxTE, dyTE);
+          let tailPin = { x: neutralTailX, y: neutralTailY };
+
+          if (distTE > 1 && distTE < (rTail + eccRodLen) && distTE > Math.abs(rTail - eccRodLen)) {
+            const a = (rTail * rTail - eccRodLen * eccRodLen + distTE * distTE) / (2 * distTE);
+            const hInt = Math.sqrt(Math.max(0, rTail * rTail - a * a));
+            const xm = trunnionX + (a * dxTE) / distTE;
+            const ym = trunnionY + (a * dyTE) / distTE;
+            const ix1 = xm + (hInt * dyTE) / distTE;
+            const iy1 = ym - (hInt * dxTE) / distTE;
+            const ix2 = xm - (hInt * dyTE) / distTE;
+            const iy2 = ym + (hInt * dxTE) / distTE;
+            // Pick the lower pin (below trunnion)
+            tailPin = iy1 >= iy2 ? { x: ix1, y: iy1 } : { x: ix2, y: iy2 };
+          }
+
+          const linkAngle = Math.atan2(tailPin.y - trunnionY, tailPin.x - trunnionX) - Math.atan2(tailOffsetY, tailOffsetX);
+
+          // 3. Die Block in lower half of expansion link (forward gear)
+          const dieSlotY = linkHalfLen * 0.56;
+          const diePos = {
+            x: trunnionX - dieSlotY * Math.sin(linkAngle),
+            y: trunnionY + dieSlotY * Math.cos(linkAngle)
+          };
+
+          // 4. Radius Rod to Combination Lever (inside-admission piston valve layout)
+          const combNeutralX = chestLeftX - 18 * scaleFactor;
+          const combTopY = valveCenterY + 7 * scaleFactor;
+          const radiusRodLen = Math.max(20 * scaleFactor, combNeutralX - trunnionX);
+          const dyRad = combTopY - diePos.y;
+          const combTop = {
+            x: diePos.x + Math.sqrt(Math.max(0, radiusRodLen * radiusRodLen - dyRad * dyRad)),
+            y: combTopY
+          };
+
+          // 5. Crosshead Drop Arm & Union Link driving bottom of Combination Lever
+          const dropArmPin = {
+            x: crossheadPin.x,
+            y: cylinderCenterY + 21 * scaleFactor
+          };
+          const neutralCrossheadX = mainAxle.x + rodLength;
+          const unionLinkLen = Math.max(12 * scaleFactor, combNeutralX - neutralCrossheadX);
+          const combBot = {
+            x: dropArmPin.x + unionLinkLen,
+            y: dropArmPin.y
+          };
+
+          // 6. Valve Spindle Crosshead Pin at top of Combination Lever
+          const tValve = (valveCenterY - combBot.y) / (combTop.y - combBot.y);
+          const valvePin = {
+            x: combBot.x + tValve * (combTop.x - combBot.x),
+            y: valveCenterY
+          };
+
+          // Draw Motion Bracket upper trunnion support
+          ctx.save();
+          ctx.fillStyle = '#1c2420';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(trunnionX - 7, trunnionY - 8, 14, 24, 3);
+          ctx.fill();
+          ctx.stroke();
+
+          // Reversing Shaft & Lifting Arm (stationary pivot above expansion link)
+          const revShaftX = trunnionX - 18 * scaleFactor;
+          const revShaftY = trunnionY - 22 * scaleFactor;
+          const liftArmEndX = trunnionX + 4 * scaleFactor;
+          const liftArmEndY = trunnionY - 20 * scaleFactor;
+          drawSteelRod(revShaftX, revShaftY, liftArmEndX, liftArmEndY, 3.2, '#64748b');
+          // Lifting link suspending the radius rod
+          const liftAttachX = diePos.x + (combTop.x - diePos.x) * 0.16;
+          const liftAttachY = diePos.y + (combTop.y - diePos.y) * 0.16;
+          drawSteelRod(liftArmEndX, liftArmEndY, liftAttachX, liftAttachY, 2.4, '#94a3b8');
+          drawPin(revShaftX, revShaftY, 3.6, false);
+          drawPin(liftArmEndX, liftArmEndY, 2.4, false);
+
+          // Draw Curved Slotted Expansion Link
+          ctx.save();
+          ctx.translate(trunnionX, trunnionY);
+          ctx.rotate(linkAngle);
+          // Outer curved link body (arc concave toward front/right)
+          const linkCurveX = -4 * scaleFactor;
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 7.5 * scaleFactor;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(0, -linkHalfLen);
+          ctx.quadraticCurveTo(linkCurveX, 0, 0, linkHalfLen);
+          ctx.stroke();
+          // Inner dark milled slot
+          ctx.strokeStyle = '#09110d';
+          ctx.lineWidth = 3.2 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(0, -linkHalfLen + 2);
+          ctx.quadraticCurveTo(linkCurveX, 0, 0, linkHalfLen - 2);
+          ctx.stroke();
+          // Tail extension to eccentric rod pin
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 4.2 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(0, linkHalfLen);
+          ctx.lineTo(tailOffsetX, tailOffsetY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Draw Eccentric Rod (eccPin -> tailPin)
+          drawSteelRod(eccPin.x, eccPin.y, tailPin.x, tailPin.y, 3.2, '#cbd5e1');
+
+          // Draw Return Crank (crankPinMain -> eccPin)
+          drawSteelRod(crankPinMain.x, crankPinMain.y, eccPin.x, eccPin.y, 4.4, '#e2e8f0');
+
+          // Draw Die Block inside slot
+          ctx.fillStyle = '#b87b32';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(diePos.x - 3.5, diePos.y - 3.5, 7, 7, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Draw Radius Rod (diePos -> combTop)
+          drawSteelRod(diePos.x, diePos.y, combTop.x, combTop.y, 3.2, '#e2e8f0');
+
+          // Draw Crosshead Drop Arm & Union Link
+          drawSteelRod(crossheadPin.x, cylinderCenterY + 12 * scaleFactor, dropArmPin.x, dropArmPin.y, 3.4, '#94a3b8');
+          drawSteelRod(dropArmPin.x, dropArmPin.y, combBot.x, combBot.y, 3.0, '#cbd5e1');
+
+          // Draw Valve Spindle (valvePin -> Steam Chest)
+          drawSteelRod(valvePin.x, valveCenterY, chestLeftX + 14, valveCenterY, 3.8, '#f1f5f9');
+
+          // Draw Combination Lever (combBot -> combTop -> valvePin)
+          drawSteelRod(combBot.x, combBot.y, valvePin.x, valvePin.y, 3.6, '#e2e8f0');
+
+          // Draw Pivots & Pins
+          drawPin(trunnionX, trunnionY, 3.5, true);
+          drawPin(tailPin.x, tailPin.y, 2.8, false);
+          drawPin(eccPin.x, eccPin.y, 3.4, true);
+          drawPin(combTop.x, combTop.y, 2.6, false);
+          drawPin(valvePin.x, valvePin.y, 3.0, true);
+          drawPin(dropArmPin.x, dropArmPin.y, 2.6, false);
+          drawPin(combBot.x, combBot.y, 2.6, false);
+          ctx.restore();
+
+        } else if (state.valveGearMode === 'stephenson') {
+          // --- STEPHENSON LINK MOTION VALVE GEAR (With Transmission Bar & Rocker Arm) ---
+          // 1. Two Eccentric Sheaves mounted on the main driving axle (phased for indirect rocker motion)
+          const eccThrow = crankThrow * 0.28;
+          const advance = 0.26; // ~15 deg angular advance for lap & lead
+          const fwdAngle = wheelAngle - Math.PI / 2 + advance;
+          const revAngle = wheelAngle + Math.PI / 2 - advance;
+
+          const fwdEcc = {
+            x: mainAxle.x + eccThrow * Math.cos(fwdAngle),
+            y: mainAxle.y + eccThrow * Math.sin(fwdAngle)
+          };
+          const revEcc = {
+            x: mainAxle.x + eccThrow * Math.cos(revAngle),
+            y: mainAxle.y + eccThrow * Math.sin(revAngle)
+          };
+
+          // 2. Position Expansion Link raised above the connecting rod and close to the main driving wheel
+          const availSpan = chestLeftX - mainAxle.x;
+          const stephNeutralX = mainAxle.x + Math.max(wheelRadius * 0.95, Math.min(wheelRadius * 1.38, availSpan * 0.36));
+          const rockerPivotX = chestLeftX - 28 * scaleFactor;
+
+          const linkLen = 40 * scaleFactor;
+          const dieTrackY = cylinderCenterY - 9 * scaleFactor;
+          // Raised expansion link so the die block and transmission bar sit cleanly above the connecting rod
+          const neutralTopY = dieTrackY - linkLen * 0.24;
+          const neutralBotY = neutralTopY + linkLen;
+          const neutralMidY = (neutralTopY + neutralBotY) * 0.5;
+
+          // Shorter eccentric rods spanning from the driven axle to the nearby expansion link
+          const eccRodLen = Math.hypot(stephNeutralX - mainAxle.x, neutralMidY - mainAxle.y);
+
+          // Weighbar (reversing) shaft and lifting arm pivot above the expansion link
+          const weighPivot = {
+            x: stephNeutralX - 20 * scaleFactor,
+            y: neutralTopY - 20 * scaleFactor
+          };
+          const liftPivot = {
+            x: stephNeutralX,
+            y: neutralTopY - 18 * scaleFactor
+          };
+          const hangerLen = Math.max(15 * scaleFactor, neutralMidY - liftPivot.y);
+
+          // 3. Iterative rigid-body solver for exact link rocking, bobbing & hanger arc
+          let tx = stephNeutralX;
+          let ty = neutralTopY;
+          let bx = stephNeutralX;
+          let by = neutralBotY;
+
+          for (let iter = 0; iter < 16; iter++) {
+            // Project top pin to exact forward eccentric rod length
+            let dx = tx - fwdEcc.x;
+            let dy = ty - fwdEcc.y;
+            let dist = Math.hypot(dx, dy) || 1;
+            tx = fwdEcc.x + (dx / dist) * eccRodLen;
+            ty = fwdEcc.y + (dy / dist) * eccRodLen;
+
+            // Project bottom pin to exact reverse eccentric rod length
+            dx = bx - revEcc.x;
+            dy = by - revEcc.y;
+            dist = Math.hypot(dx, dy) || 1;
+            bx = revEcc.x + (dx / dist) * eccRodLen;
+            by = revEcc.y + (dy / dist) * eccRodLen;
+
+            // Enforce rigid expansion link length between top & bottom pins
+            let mx = (tx + bx) * 0.5;
+            let my = (ty + by) * 0.5;
+            dx = bx - tx;
+            dy = by - ty;
+            dist = Math.hypot(dx, dy) || 1;
+            tx = mx - (dx / dist) * (linkLen * 0.5);
+            ty = my - (dy / dist) * (linkLen * 0.5);
+            bx = mx + (dx / dist) * (linkLen * 0.5);
+            by = my + (dy / dist) * (linkLen * 0.5);
+
+            // Enforce lifting hanger link arc from stationary lifting arm to link saddle midpoint
+            mx = (tx + bx) * 0.5;
+            my = (ty + by) * 0.5;
+            dx = mx - liftPivot.x;
+            dy = my - liftPivot.y;
+            dist = Math.hypot(dx, dy) || 1;
+            const nmx = liftPivot.x + (dx / dist) * hangerLen;
+            const nmy = liftPivot.y + (dy / dist) * hangerLen;
+            tx += (nmx - mx);
+            ty += (nmy - my);
+            bx += (nmx - mx);
+            by += (nmy - my);
+          }
+
+          const stephTop = { x: tx, y: ty };
+          const stephBot = { x: bx, y: by };
+          const linkMidX = (tx + bx) * 0.5;
+          const linkMidY = (ty + by) * 0.5;
+
+          // Classic Stephenson arc concave toward the driving axle (bulging toward cylinder/right)
+          const linkDx = bx - tx;
+          const linkDy = by - ty;
+          const linkMag = Math.hypot(linkDx, linkDy) || 1;
+          const normX = linkDy / linkMag;
+          const normY = -linkDx / linkMag;
+          const bowAmount = Math.max(5.5 * scaleFactor, (linkLen * linkLen) / (6.0 * eccRodLen));
+          const ctrlX = linkMidX + normX * (bowAmount * 2);
+          const ctrlY = linkMidY + normY * (bowAmount * 2);
+
+          // 4. Die Block sliding inside curved slot at dieTrackY
+          const tDie = Math.max(0.08, Math.min(0.92, (dieTrackY - stephTop.y) / ((stephBot.y - stephTop.y) || 1)));
+          const omt = 1 - tDie;
+          const diePos = {
+            x: (omt * omt * stephTop.x) + (2 * omt * tDie * ctrlX) + (tDie * tDie * stephBot.x),
+            y: dieTrackY
+          };
+
+          // 5. Rocker Arm & Rigid Transmission Bar Kinematics
+          // Stationary rocker shaft centered vertically between transmission bar (dieTrackY) and valve stem (valveCenterY)
+          const rockerPivotY = (valveCenterY + dieTrackY) * 0.5;
+          const rockerArmLen = Math.max(14 * scaleFactor, Math.abs(dieTrackY - rockerPivotY));
+          const transBarLen = Math.max(20 * scaleFactor, rockerPivotX - stephNeutralX);
+
+          // Solve exact lower rocker pin via circle-circle intersection (rocker arc ∩ transmission bar)
+          const dxDR = rockerPivotX - diePos.x;
+          const dyDR = rockerPivotY - diePos.y;
+          const distDR = Math.hypot(dxDR, dyDR);
+          let rockerBot = { x: rockerPivotX, y: rockerPivotY + rockerArmLen };
+
+          if (distDR > 1 && distDR < (transBarLen + rockerArmLen) && distDR > Math.abs(transBarLen - rockerArmLen)) {
+            const a = (transBarLen * transBarLen - rockerArmLen * rockerArmLen + distDR * distDR) / (2 * distDR);
+            const hInt = Math.sqrt(Math.max(0, transBarLen * transBarLen - a * a));
+            const xm = diePos.x + (a * dxDR) / distDR;
+            const ym = diePos.y + (a * dyDR) / distDR;
+            const ix1 = xm + (hInt * dyDR) / distDR;
+            const iy1 = ym - (hInt * dxDR) / distDR;
+            const ix2 = xm - (hInt * dyDR) / distDR;
+            const iy2 = ym + (hInt * dxDR) / distDR;
+            // Choose the lower pin (below rocker pivot)
+            rockerBot = iy1 >= iy2 ? { x: ix1, y: iy1 } : { x: ix2, y: iy2 };
+          } else {
+            const sinAng = Math.max(-0.55, Math.min(0.55, (diePos.x - stephNeutralX) / rockerArmLen));
+            rockerBot = {
+              x: rockerPivotX + rockerArmLen * sinAng,
+              y: rockerPivotY + rockerArmLen * Math.sqrt(1 - sinAng * sinAng)
+            };
+          }
+
+          // Upper rocker pin swings directly opposite the lower pin about the central rocker pivot
+          const rockerTop = {
+            x: 2 * rockerPivotX - rockerBot.x,
+            y: 2 * rockerPivotY - rockerBot.y
+          };
+
+          // Short valve rod linking upper rocker pin to the guided horizontal valve stem
+          const valveRodLen = 13 * scaleFactor;
+          const dyVR = valveCenterY - rockerTop.y;
+          const valveCrosshead = {
+            x: rockerTop.x + Math.sqrt(Math.max(0, valveRodLen * valveRodLen - dyVR * dyVR)),
+            y: valveCenterY
+          };
+
+          ctx.save();
+
+          // Helper to draw an eccentric sheave, bolted strap, and rod lug aligned to its rod
+          const sheaveR = Math.max(10, wheelRadius * 0.21);
+          const drawEccentricAssembly = (ecc, targetPin, strapColor, sheaveColor, rodColor, rodWidth) => {
+            const ang = Math.atan2(targetPin.y - ecc.y, targetPin.x - ecc.x);
+            const ux = Math.cos(ang);
+            const uy = Math.sin(ang);
+
+            // Eccentric rod running from strap lug to expansion link pin
+            const lugX = ecc.x + ux * (sheaveR + 3.5);
+            const lugY = ecc.y + uy * (sheaveR + 3.5);
+            drawSteelRod(lugX, lugY, targetPin.x, targetPin.y, rodWidth, rodColor);
+
+            ctx.save();
+            ctx.translate(ecc.x, ecc.y);
+            ctx.rotate(ang);
+
+            // Bolted strap lug collar
+            ctx.fillStyle = strapColor;
+            ctx.strokeStyle = '#0f1712';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.roundRect(sheaveR - 1, -4.2, 7.5, 8.4, 1.5);
+            ctx.fill();
+            ctx.stroke();
+
+            // Outer eccentric strap ring
+            ctx.beginPath();
+            ctx.arc(0, 0, sheaveR + 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = strapColor;
+            ctx.fill();
+            ctx.stroke();
+
+            // Inner cast eccentric sheave disc
+            ctx.beginPath();
+            ctx.arc(0, 0, sheaveR - 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = sheaveColor;
+            ctx.fill();
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          };
+
+          // Draw Reverse Eccentric & Rod first (rear layer)
+          drawEccentricAssembly(revEcc, stephBot, '#7c5321', '#334155', '#94a3b8', 2.8);
+
+          // Draw Forward Eccentric & Rod (front layer)
+          drawEccentricAssembly(fwdEcc, stephTop, '#b87b32', '#475569', '#cbd5e1', 3.1);
+
+          // Re-draw main axle center cap cleanly over the eccentric sheaves
+          ctx.beginPath();
+          ctx.arc(mainAxle.x, mainAxle.y, wheelRadius * 0.13, 0, Math.PI * 2);
+          ctx.fillStyle = '#09160f';
+          ctx.fill();
+          ctx.strokeStyle = liveryCfg.outerBorder;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Draw Weighbar (Reversing) Shaft, Reach Rod stub, Lifting Arm & Suspension Hanger
+          const reachEndX = weighPivot.x - 15 * scaleFactor;
+          const reachEndY = weighPivot.y - 5 * scaleFactor;
+          drawSteelRod(weighPivot.x, weighPivot.y, reachEndX, reachEndY, 2.8, '#475569');
+          drawSteelRod(weighPivot.x, weighPivot.y, liftPivot.x, liftPivot.y, 3.4, '#64748b');
+          drawSteelRod(liftPivot.x, liftPivot.y, linkMidX, linkMidY, 2.4, '#94a3b8');
+          drawPin(weighPivot.x, weighPivot.y, 3.8, false);
+          drawPin(liftPivot.x, liftPivot.y, 2.5, false);
+
+          // Draw Curved Slotted Stephenson Expansion Link
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 8.0 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(stephTop.x, stephTop.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, stephBot.x, stephBot.y);
+          ctx.stroke();
+
+          // Milled inner slot
+          ctx.strokeStyle = '#09110d';
+          ctx.lineWidth = 3.4 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(stephTop.x + (linkDx / linkMag) * 3, stephTop.y + (linkDy / linkMag) * 3);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, stephBot.x - (linkDx / linkMag) * 3, stephBot.y - (linkDy / linkMag) * 3);
+          ctx.stroke();
+          ctx.restore();
+
+          // Draw Stationary Rocker Box / Mounting Bracket anchored to frame
+          ctx.fillStyle = '#1c2420';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(rockerPivotX - 8, rockerPivotY - 8.5, 16, 17, 3.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Draw Straight Rigid Transmission Bar (Die Block -> Lower Rocker Arm Pin)
+          drawSteelRod(diePos.x, diePos.y, rockerBot.x, rockerBot.y, 4.2, '#f1f5f9');
+
+          // Draw Valve Stem & Valve Rod (Upper Rocker Arm Pin -> Valve Crosshead -> Steam Chest)
+          drawSteelRod(valveCrosshead.x, valveCenterY, chestLeftX + 14, valveCenterY, 3.8, '#f1f5f9');
+          drawSteelRod(rockerTop.x, rockerTop.y, valveCrosshead.x, valveCenterY, 3.2, '#cbd5e1');
+
+          // Stationary Valve Stem Guide Bracket
+          const guideX = chestLeftX - 9 * scaleFactor;
+          ctx.fillStyle = '#334155';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(guideX - 2.5, valveCenterY - 5.5, 5, 11, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Draw Enlarged Vertical Rocker Arm (Lower Pin -> Central Rocker Pivot -> Upper Pin)
+          drawSteelRod(rockerBot.x, rockerBot.y, rockerTop.x, rockerTop.y, 6.2, '#e2e8f0');
+
+          // Central Rocker Shaft Boss & Pins
+          drawPin(rockerPivotX, rockerPivotY, 5.2, true);
+          drawPin(rockerBot.x, rockerBot.y, 3.5, true);
+          drawPin(rockerTop.x, rockerTop.y, 3.5, true);
+
+          // Valve Stem Crosshead Block & Pin
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(valveCrosshead.x - 3.5, valveCenterY - 4.5, 7, 9, 1.5);
+          ctx.fill();
+          ctx.stroke();
+          drawPin(valveCrosshead.x, valveCenterY, 2.2, false);
+
+          // Draw Die Block riding inside the curved slot
+          ctx.fillStyle = '#b87b32';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(diePos.x - 4, diePos.y - 4, 8, 8, 1.5);
+          ctx.fill();
+          ctx.stroke();
+          drawPin(diePos.x, diePos.y, 2.2, false);
+
+          // Draw Expansion Link Pins (Forward top pin, Reverse bottom pin, Saddle pin)
+          drawPin(stephTop.x, stephTop.y, 3.0, true);
+          drawPin(stephBot.x, stephBot.y, 3.0, false);
+          drawPin(linkMidX, linkMidY, 2.5, true);
+          ctx.restore();
+        }
       }
 
       ctx.restore();
@@ -2710,7 +3393,7 @@
       updateLocoTriggerDisplay();
       renderLocoDropdownList('');
       resizeCanvas();
-      applyLivery('green');
+      applyLivery('black');
       syncCadenceButtons();
       updateCalculations();
       requestAnimationFrame(drawKinematics);
