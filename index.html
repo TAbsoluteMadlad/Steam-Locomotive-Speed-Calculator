@@ -122,6 +122,25 @@
       background-color: var(--theme-inner-box);
       color: #f7f0cf;
     }
+
+    /* Custom Locomotive Dropdown Styling */
+    .loco-dropdown-menu {
+      background-color: var(--theme-inner-box);
+      border-color: var(--theme-outer-border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+    }
+    .loco-option-item:hover,
+    .loco-option-item.loco-option-active {
+      background-color: var(--theme-panel-bg);
+    }
+    .loco-company-header {
+      background-color: var(--theme-panel-bg);
+      border-color: color-mix(in srgb, var(--theme-secondary) 45%, transparent);
+    }
+    .loco-traffic-header {
+      background-color: color-mix(in srgb, var(--theme-inner-box) 85%, #000);
+      border-color: color-mix(in srgb, var(--theme-secondary) 25%, transparent);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -174,7 +193,7 @@
       </h2>
       <div class="space-y-2.5 text-xs sm:text-sm text-br-creammuted leading-relaxed">
         <p>
-          This tool was born out of a game development challenge back in 2023, while developing a heritage railway game on Rec Room (RIP). To make the wheel animations match the speed of the train, I needed a reliable way to match wheel rotation to train speed. That sparked a simple, once-niche formula that works just as well for estimating real-world steam locomotive speeds on the tracks today as it does in simulations.
+          This tool was born out of a game development challenge back in 2023, while developing a heritage railway game on Rec Room(RIP). To make the wheel animations match the speed of the train, I needed a reliable way to match wheel rotation to train speed. That sparked a simple, once-niche formula that works just as well for estimating real-world steam locomotive speeds on the tracks today as it does in simulations.
         </p>
         <p>
           Rather than keeping the technique under wraps, I’ve shared it here so fellow enthusiasts, modellers, and gamers can easily calculate a locomotive’s true speed in just a few quick steps.
@@ -199,7 +218,7 @@
             How to find the speed visually
           </h3>
           <p class="text-br-creammuted">
-            Imagine a steam locomotive going along at speed (or get a video up on your phone or computer if you are not imaginative) and keep your eye on the big end. Now imagine a beep goes off every time it reaches the bottommost point it can.
+            Imagine (or get a video up on your phone or computer if you are not imaginative) a steam locomotive going along at speed; now keep your eye on the big end, and imagine a beep goes off every time it reaches the bottommost point it can.
           </p>
           <p class="text-br-creammuted">
             Get a BPM counter, and that is the RPM of the driving wheel. To translate that wheel RPM into speed, select the locomotive you're currently trying to find the speed of on the Locomotive Class dropdown box, and it will automatically find the wheel diameter of the selected locomotive and translate the wheel RPM into speed using the wheel diameter.
@@ -221,9 +240,9 @@
             Then you need to listen out for its chuffs. Every steam locomotive exhaust has a certain beat to it, and it is what gives it its signature chuff chuff chuff noise.
           </p>
           <ul class="list-disc list-inside space-y-1 text-br-creammuted pl-1">
-            <li>With a 2 or 4-cylinder locomotive, there will be 4 chuffs in 1 wheel rotation, so all you need to do is find how frequently it chuffs and tap on a BPM counter (or, in this case, the RPM counter below) for every 4th chuff you will hear.</li>
-            <li>With 3-cylinder locomotives, there will be 6 chuffs in 1 wheel rotation; the same process is done as before, except you will need to count for every 6 chuffs instead of 4. Once you find how frequently it chuffs, as before, tap on a BPM counter for every 6th chuff you will hear.</li>
-            <li>With the SR Lord Nelson Class, there will be 8 chuffs in 1 wheel rotation, giving an unmistakable rapid, syncopated rhythm. As before, tap the RPM counter for every 8th chuff you hear (although it might be hard to distinguish at high speeds).</li>
+            <li>With a 2 or 4-cylinder locomotive, there will be 4 chuffs in 1 wheel rotation, so all you need to do is find how frequently it chuffs and tap on a BPM counter (or, in this case, the RPM counter below) for every 1st chuff out of the 4 you will hear.</li>
+            <li>With 3-cylinder locomotives, there will be 6 chuffs in 1 wheel rotation; the same process is done as before, except you will need to count for every 6 chuffs instead of 4. Once you find how frequently it chuffs, as before, tap on a BPM counter for every 1st chuff out of the 6 you will hear.</li>
+            <li>With the SR Lord Nelson Class, there will be 8 chuffs in 1 wheel rotation, giving an unmistakable rapid, syncopated rhythm. As before, tap the RPM counter for every 1st chuff out of the 8 you hear (although it might be hard to destignuish at high speeds).</li>
           </ul>
           <p class="text-xs font-medium pt-1" style="color: var(--theme-accent);">
             You can do this below with the Exhaust Beat Tapper or the <code class="font-mono">[C]</code> key or [Space].
@@ -237,7 +256,7 @@
           <span class="text-xs font-bold text-br-cream uppercase tracking-wide">Steam Locomotive Rods, Bearings, & Wheels Diagram</span>
         </div>
         <p class="text-[11px] text-br-creammuted">
-          Standard steam locomotive rod nomenclature
+          Irrespective of whether Walschaerts, Stephenson, or other valve gear is used, standard rod nomenclature remains identical:
         </p>
 
         <!-- Inverted Vector SVG Diagram -->
@@ -365,149 +384,38 @@
       <!-- Preset Select (8 Cols) -->
       <div class="md:col-span-8 rounded-xl p-3.5 sm:p-4 br-lined-panel space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <label for="locoPresetSelect" class="text-xs font-bold text-br-cream uppercase tracking-wider">
+          <label id="locoDropdownLabel" class="text-xs font-bold text-br-cream uppercase tracking-wider">
             Locomotive Class Selection (Preserved UK Standard Gauge)
           </label>
           <span class="text-[11px] text-br-cream font-mono font-semibold" id="presetStatsBadge">72 in (6ft 0in) · 4 chuffs/rev</span>
         </div>
-        <select id="locoPresetSelect" class="br-input w-full border rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none font-medium">
-          <optgroup label="LMS & Constituents">
-            <option value="cr_812">Caledonian Railway 812 Class 0-6-0 (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="hr_jonesgoods">Highland Railway Jones Goods 4-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lyr_23">L&YR Class 23 'Ironclad' 0-6-0 (61 in / 5ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lyr_27">L&YR Class 27 / 28 'Aspinall' 0-6-0 (61 in / 5ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lyr_pug">L&YR 'Pug' Class 21 0-4-0ST (37 in / 3ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_fairburn">LMS Fairburn 4MT 2-6-4T (69 in / 5ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_2f">LMS Fowler 2F 0-6-0 (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_3f_tender">LMS Fowler 3F 'Jinty' Tender 0-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_jinty">LMS Fowler 3F 'Jinty' 0-6-0T (55 in / 4ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_4f">LMS Fowler 4F 0-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_fowler_264t">LMS Fowler 4MT 2-6-4T (69 in / 5ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_crab">LMS Hughes/Fowler 'Crab' 2-6-0 (66 in / 5ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_ivatt2mt">LMS Ivatt Class 2MT 2-6-0 (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_ivatt2mt_tank">LMS Ivatt Class 2MT 2-6-2T (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_ivatt4mt">LMS Ivatt Class 4MT 'Flying Pig' 2-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_jubilee">LMS Jubilee Class 4-6-0 (81 in / 6ft 9in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lms_patriot">LMS Patriot Class 4-6-0 (81 in / 6ft 9in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lms_princessroyal">LMS Princess Royal Pacific (78 in / 6ft 6in) · 4-Cyl (4 chuffs/rev)</option>
-            <option value="lms_royalscot">LMS Royal Scot 4-6-0 (75 in / 6ft 3in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lms_8f">LMS Stanier 8F 2-8-0 (56.5 in / 4ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_black5" selected>LMS Stanier Class 5MT 'Black Five' (72 in / 6ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_duchess">LMS Stanier Coronation / Duchess (81 in / 6ft 9in) · 4-Cyl (4 chuffs/rev)</option>
-            <option value="lms_stanier4mt">LMS Stanier 4MT 2-6-4T (69 in / 5ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lms_mogul">LMS Stanier 5MT Mogul 2-6-0 (66 in / 5ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lnwr_coaltank">LNWR Webb Coal Tank 0-6-2T (53.5 in / 4ft 5.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lnwr_superd">LNWR 'Super D' G2A 0-8-0 (51.5 in / 4ft 3.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="mr_1f">Midland Railway 1F / Half-Cab 0-6-0T (50 in / 4ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="mr_483">Midland Railway 483 Class 4-4-0 (84 in / 7ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="mr_compound">Midland Railway 1000 Class Compound (84 in / 7ft 0in) · 3-Cyl (4 chuffs/rev)</option>
-            <option value="mr_spinner">Midland Railway 115 Class 'Spinner' 4-2-2 (93.5 in / 7ft 9.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sdjr_7f">S&DJR 7F 2-8-0 (55 in / 4ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-          </optgroup>
-          <optgroup label="LNER & Constituents">
-            <option value="gnr_c1">GNR Class C1 Large Atlantic 4-4-2 (80 in / 6ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gnr_sterling">GNR Stirling Single 4-2-2 (97 in / 8ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_a1">LNER Class A1 Peppercorn / Tornado (80 in / 6ft 8in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_a2">LNER Class A2 Peppercorn / Blue Peter (74 in / 6ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_a3">LNER Class A3 / Flying Scotsman (80 in / 6ft 8in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_a4">LNER Class A4 Pacific / Mallard (80 in / 6ft 8in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_b1">LNER Class B1 Thompson (74 in / 6ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_b12">LNER Class B12 Claud Hamilton / GER S69 (78 in / 6ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_d49">LNER Class D49 Shire / Hunt (80 in / 6ft 8in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_j15">LNER Class J15 GER Y14 (57 in / 4ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j21">LNER Class J21 NER C (57 in / 4ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j27">LNER Class J27 NER P3 (55 in / 4ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j36">LNER Class J36 NBR 18 (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j52">LNER Class J52 0-6-0ST (61 in / 5ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j72">LNER Class J72 Joem (49.5 in / 4ft 1.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_j94">LNER Class J94 Hunslet Austerity (51 in / 4ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_k1">LNER Class K1 Peppercorn Mogul (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_k4">LNER Class K4 Gresley Mogul (62 in / 5ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_o4">LNER Class O4 Robinson 2-8-0 (56 in / 4ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_q6">LNER Class Q6 NER T2 (55 in / 4ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lner_v2">LNER Class V2 Green Arrow (74 in / 6ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="lner_y7">LNER Class Y7 NER H 0-4-0T (37 in / 3ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-          </optgroup>
-          <optgroup label="GWR & Constituents">
-            <option value="gwr_cityoftruro">GWR 3700 City Class 'City of Truro' (80.5 in / 6ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_dukedog">GWR 3200 / 'Dukedog' Class (68.5 in / 5ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_1361">GWR 1361 Class 0-6-0ST (40 in / 3ft 4in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_1366">GWR 1366 Class 0-6-0PT (40 in / 3ft 4in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_1400">GWR 1400 Class Auto-Tank (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_2800">GWR 2800 / 2884 Class 2-8-0 (55.5 in / 4ft 7.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_saint">GWR 2900 Saint Class (80.5 in / 6ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_castle">GWR 4073 Castle Class (80.5 in / 6ft 8.5in) · 4-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_largeprairie">GWR 4100 / 5101 / 6100 'Large Prairie' (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_4200">GWR 4200 / 5205 Class 2-8-0T (55.5 in / 4ft 7.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_4300">GWR 4300 Mogul (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_4500">GWR 4500 'Small Prairie' (55.5 in / 4ft 7.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_4575">GWR 4575 'Small Prairie' (55.5 in / 4ft 7.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_hall">GWR 4900 Hall Class (72 in / 6ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_5600">GWR 5600 Class 0-6-2T (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_pannier">GWR 5700 Class Pannier Tank (52 in / 4ft 4in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_king">GWR 6000 King Class (78 in / 6ft 6in) · 4-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_6400">GWR 6400 Class Auto-Pannier (56 in / 4ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_grange">GWR 6800 Grange Class (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_modhall">GWR 6959 Modified Hall Class (72 in / 6ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_7200">GWR 7200 Class 2-8-2T (55.5 in / 4ft 7.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_7400">GWR 7400 Class Pannier (56 in / 4ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_manor">GWR 7800 Manor Class (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="gwr_8750">GWR 8750 Class Pannier Tank (52 in / 4ft 4in) · 2-Cyl (4 chuffs/rev)</option>
-          </optgroup>
-          <optgroup label="Southern Railway & Constituents">
-            <option value="lbscr_terrier">LB&SCR A1X 'Terrier' 0-6-0T (48 in / 4ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lbscr_e4">LB&SCR E4 Class 0-6-2T (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lswr_adams">LSWR Adams Radial Tank 4-4-2T (67 in / 5ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lswr_b4">LSWR B4 Class 0-4-0T (44 in / 3ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lswr_beattie">LSWR Beattie Well Tank 0-4-4WT (66.5 in / 5ft 6.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lswr_m7">LSWR M7 Class 0-4-4T (67 in / 5ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="lswr_t9">LSWR T9 'Greyhound' 4-4-0 (79 in / 6ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="secr_c">SECR C Class 0-6-0 (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="secr_h">SECR H Class 0-4-4T (66 in / 5ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="secr_o1">SECR O1 Class 0-6-0 (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="secr_p">SECR P Class 0-6-0T (45 in / 3ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_kingarthur">SR King Arthur / N15 4-6-0 (79 in / 6ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_lordnelson">SR Lord Nelson 4-6-0 (79 in / 6ft 7in) · 4-Cyl 135-deg offset (8 chuffs/rev)</option>
-            <option value="sr_mn">SR Bulleid Merchant Navy (74 in / 6ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="sr_nclass">SR Maunsell N Class Mogul (66 in / 5ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_qclass">SR Maunsell Q Class 0-6-0 (61 in / 5ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_q1">SR Bulleid Q1 'Austerity' 0-6-0 (61 in / 5ft 1in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_s15">SR Maunsell S15 Class 4-6-0 (67 in / 5ft 7in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_schools">SR Schools Class 4-4-0 (79 in / 6ft 7in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="sr_uclass">SR Maunsell U Class Mogul (72 in / 6ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_usa">SR USA Class 0-6-0T / Vulcan (53 in / 4ft 5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="sr_westcountry">SR West Country / Battle of Britain (74 in / 6ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-          </optgroup>
-          <optgroup label="British Railways Standard Classes">
-            <option value="br_2mt_260">BR Standard Class 2MT 2-6-0 (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_2mt_tank">BR Standard Class 2MT 2-6-2T (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_3mt_260">BR Standard Class 3MT 2-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_3mt_tank">BR Standard Class 3MT 2-6-2T (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_4mt_260">BR Standard Class 4MT 2-6-0 (63 in / 5ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_4mt_460">BR Standard Class 4MT 4-6-0 (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_4mt_tank">BR Standard Class 4MT 2-6-4T (68 in / 5ft 8in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_5mt">BR Standard Class 5MT (70 in / 5ft 10in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_6mt">BR Standard Class 6MT 'Clan' (74 in / 6ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_7mt">BR Standard Class 7MT 'Britannia' (74 in / 6ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="br_8p">BR Standard Class 8P 'Duke of Gloucester' (74 in / 6ft 2in) · 3-Cyl (6 chuffs/rev)</option>
-            <option value="br_9f">BR Standard Class 9F / Evening Star (60 in / 5ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-          </optgroup>
-          <optgroup label="Industrial, WD & Museum Pioneers">
-            <option value="ind_bagnall">Bagnall 0-4-0ST / 0-6-0ST (40 in / 3ft 4in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="ind_barclay">Barclay 0-4-0ST / 0-6-0ST (42 in / 3ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="wd_austerity">Hunslet 'Austerity' 0-6-0ST (51 in / 4ft 3in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="pioneer_ironduke">Iron Duke (Broad Gauge replica) 4-2-2 (96 in / 8ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="pioneer_locomotion">Locomotion No. 1 (Museum) 0-4-0 (48 in / 4ft 0in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="ind_mw">Manning Wardle 0-6-0ST (38 in / 3ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="ind_peckett">Peckett 0-4-0ST / 0-6-0ST (38 in / 3ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="ind_rsh">Robert Stephenson & Hawthorns (42 in / 3ft 6in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="pioneer_rocket">Stephenson's Rocket (Museum) 0-2-2 (56.5 in / 4ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="usatc_s160">USATC S160 2-8-0 (57 in / 4ft 9in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="wd_280">WD 'Longmoor' Austerity 2-8-0 (56.5 in / 4ft 8.5in) · 2-Cyl (4 chuffs/rev)</option>
-            <option value="wd_2100">WD Austerity 2-10-0 (62 in / 5ft 2in) · 2-Cyl (4 chuffs/rev)</option>
-          </optgroup>
-          <option value="custom">-- Custom Locomotive Specification --</option>
-        </select>
+
+        <!-- Custom Interactive Locomotive Dropdown -->
+        <div id="locoDropdownWrapper" class="relative">
+          <button type="button" id="locoDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="locoDropdownLabel"
+            class="br-input w-full border rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none font-medium flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span id="locoTriggerContent" class="flex items-center gap-2 min-w-0 truncate">
+              <!-- Populated by JS -->
+            </span>
+            <i id="locoDropdownChevron" class="fa-solid fa-chevron-down text-[11px] text-br-creammuted shrink-0 transition-transform duration-150"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="locoDropdownMenu" role="listbox" class="hidden loco-dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl border z-40 overflow-hidden">
+            <!-- Search / Filter Input -->
+            <div class="p-2 border-b" style="border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-[11px] text-br-creammuted pointer-events-none"></i>
+                <input type="text" id="locoSearchInput" placeholder="Filter by class, name, power class (e.g. 8P, 5MT, Black Five)..."
+                  class="br-input w-full border rounded-lg pl-8 pr-3 py-1.5 text-xs focus:outline-none">
+              </div>
+            </div>
+            <!-- Scrollable Options Container -->
+            <div id="locoDropdownList" class="max-h-80 sm:max-h-96 overflow-y-auto divide-y divide-white/5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Wheel Diameter Input (4 Cols) -->
@@ -850,6 +758,37 @@
 
     </div>
 
+    <!-- Reasoning for Speed Restriction on Mainline -->
+    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2.5">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+        <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
+          Reasoning for Speed Restriction on Mainline
+        </h3>
+        <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">75 MPH Mainline Limit</span>
+      </div>
+      <div class="space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed">
+        <p>
+          The reason steam locomotives don't run at speeds above 75mph on the mainline without special approval is because of wear and tear and safety, especially when you're dealing with possibly 120+ tons of locomotive.
+        </p>
+        <p>
+          Operators of steam locomotives on the mainline limit their locomotive to just under the 333 RPM average (if they can help it) and aim for something lower, not incredibly low so they can still try to keep up with modern traffic, but so they can balance the two: not cause wear and tear, but still keep up with the traffic of the railway.
+        </p>
+        <p>
+          That is why you see locomotives such as these running at the following speed:
+        </p>
+        <ul class="list-disc list-inside space-y-1 pl-1 text-br-cream/90">
+          <li>LMS 5MT "Black Five": 60mph; 75mph if double-heading</li>
+          <li>LMS 6P "Jubilee": 75mph</li>
+          <li>LMS 8F: 45mph</li>
+          <li>LNER A3 &amp; A4: 75mph</li>
+          <li>LNER B1: 60mph</li>
+          <li>GWR 7P "Castle": 75mph</li>
+          <li>GWR 8P "King": 75mph (although the Kings are close to 333 RPM at 75mph)</li>
+          <li>SR Bulleid Pacifics: 75mph</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Historical Benchmark Card (Underneath Cadence & Timing Deck) -->
     <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2">
       <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
@@ -859,10 +798,10 @@
         <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">333 Typical · 500 Theoretical</span>
       </div>
       <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        The average RPM of a steam locomotive's wheels in steam days was usually seen as 333, and theoretical RPM was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
+        The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
       </p>
       <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 530 RPM).
+        333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
       </p>
     </section>
 
@@ -885,6 +824,11 @@
               <option value="5">5 Pairs (Ten-Coupled - 9F 2-10-0)</option>
             </select>
           </div>
+
+          <!-- Inside Cylinders Mode Toggle -->
+          <button id="insideCylToggleBtn" class="px-2.5 py-1 rounded border text-br-cream transition cursor-pointer text-[11px] sm:text-xs font-mono" style="background-color: var(--theme-panel-bg); border-color: color-mix(in srgb, var(--theme-secondary) 50%, transparent);">
+            Inside Cylinders: Off
+          </button>
         </div>
 
         <div class="flex items-center gap-2.5 text-xs font-mono">
@@ -911,148 +855,313 @@
 
   <!-- Script Implementation -->
   <script>
-    // --- Complete Preserved Standard Gauge UK Locomotive Database ---
-    const LOCO_PRESETS = {
-      // LNER & Constituents (Alphabetical)
-      lner_a1: { name: "LNER Class A1 Peppercorn / Tornado", diameter: 80, chuffs: 6, wheels: 3 },
-      lner_a2: { name: "LNER Class A2 Peppercorn / Blue Peter", diameter: 74, chuffs: 6, wheels: 3 },
-      lner_a3: { name: "LNER Class A3 / Flying Scotsman", diameter: 80, chuffs: 6, wheels: 3 },
-      lner_a4: { name: "LNER Class A4 Pacific / Mallard", diameter: 80, chuffs: 6, wheels: 3 },
-      lner_b1: { name: "LNER Class B1 Thompson", diameter: 74, chuffs: 4, wheels: 3 },
-      lner_b12: { name: "LNER Class B12 Claud Hamilton / GER S69", diameter: 78, chuffs: 4, wheels: 3 },
-      lner_d49: { name: "LNER Class D49 Shire / Hunt", diameter: 80, chuffs: 6, wheels: 2 },
-      gnr_sterling: { name: "GNR Stirling Single 4-2-2", diameter: 97, chuffs: 4, wheels: 1 },
-      gnr_c1: { name: "GNR Class C1 Large Atlantic 4-4-2", diameter: 80, chuffs: 4, wheels: 2 },
-      lner_j15: { name: "LNER Class J15 GER Y14", diameter: 57, chuffs: 4, wheels: 3 },
-      lner_j21: { name: "LNER Class J21 NER C", diameter: 57, chuffs: 4, wheels: 3 },
-      lner_j27: { name: "LNER Class J27 NER P3", diameter: 55, chuffs: 4, wheels: 3 },
-      lner_j36: { name: "LNER Class J36 NBR 18", diameter: 62, chuffs: 4, wheels: 3 },
-      lner_j52: { name: "LNER Class J52 0-6-0ST", diameter: 61, chuffs: 4, wheels: 3 },
-      lner_j72: { name: "LNER Class J72 Joem", diameter: 49.5, chuffs: 4, wheels: 3 },
-      lner_j94: { name: "LNER Class J94 Hunslet Austerity", diameter: 51, chuffs: 4, wheels: 3 },
-      lner_k1: { name: "LNER Class K1 Peppercorn Mogul", diameter: 62, chuffs: 4, wheels: 3 },
-      lner_k4: { name: "LNER Class K4 Gresley Mogul", diameter: 62, chuffs: 6, wheels: 3 },
-      lner_o4: { name: "LNER Class O4 Robinson 2-8-0", diameter: 56, chuffs: 4, wheels: 4 },
-      lner_q6: { name: "LNER Class Q6 NER T2", diameter: 55, chuffs: 4, wheels: 4 },
-      lner_v2: { name: "LNER Class V2 Green Arrow", diameter: 74, chuffs: 6, wheels: 3 },
-      lner_y7: { name: "LNER Class Y7 NER H 0-4-0T", diameter: 37, chuffs: 4, wheels: 2 },
-
-      // LMS & Constituents (Alphabetical)
-      cr_812: { name: "Caledonian Railway 812 Class 0-6-0", diameter: 60, chuffs: 4, wheels: 3 },
-      hr_jonesgoods: { name: "Highland Railway Jones Goods 4-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      lyr_23: { name: "L&YR Class 23 'Ironclad' 0-6-0", diameter: 61, chuffs: 4, wheels: 3 },
-      lyr_27: { name: "L&YR Class 27 / 28 'Aspinall' 0-6-0", diameter: 61, chuffs: 4, wheels: 3 },
-      lyr_pug: { name: "L&YR 'Pug' Class 21 0-4-0ST", diameter: 37, chuffs: 4, wheels: 2 },
-      lms_fairburn: { name: "LMS Fairburn 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3 },
-      lms_2f: { name: "LMS Fowler 2F 0-6-0", diameter: 62, chuffs: 4, wheels: 3 },
-      lms_3f_tender: { name: "LMS Fowler 3F 'Jinty' Tender 0-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      lms_jinty: { name: "LMS Fowler 3F 'Jinty' 0-6-0T", diameter: 55, chuffs: 4, wheels: 3 },
-      lms_4f: { name: "LMS Fowler 4F 0-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      lms_fowler_264t: { name: "LMS Fowler 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3 },
-      lms_crab: { name: "LMS Hughes/Fowler 'Crab'", diameter: 66, chuffs: 4, wheels: 3 },
-      lms_ivatt2mt: { name: "LMS Ivatt Class 2MT 2-6-0", diameter: 60, chuffs: 4, wheels: 3 },
-      lms_ivatt2mt_tank: { name: "LMS Ivatt Class 2MT 2-6-2T", diameter: 60, chuffs: 4, wheels: 3 },
-      lms_ivatt4mt: { name: "LMS Ivatt Class 4MT 'Flying Pig' 2-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      lms_jubilee: { name: "LMS Jubilee Class", diameter: 81, chuffs: 6, wheels: 3 },
-      lms_patriot: { name: "LMS Patriot Class", diameter: 81, chuffs: 6, wheels: 3 },
-      lms_princessroyal: { name: "LMS Princess Royal Pacific", diameter: 78, chuffs: 4, wheels: 3 },
-      lms_royalscot: { name: "LMS Royal Scot", diameter: 75, chuffs: 6, wheels: 3 },
-      lms_8f: { name: "LMS Stanier 8F 2-8-0", diameter: 56.5, chuffs: 4, wheels: 4 },
-      lms_black5: { name: "LMS Stanier Class 5MT 'Black Five'", diameter: 72, chuffs: 4, wheels: 3 },
-      lms_duchess: { name: "LMS Stanier Coronation / Duchess", diameter: 81, chuffs: 4, wheels: 3 },
-      lms_stanier4mt: { name: "LMS Stanier 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3 },
-      lms_mogul: { name: "LMS Stanier 5MT Mogul 2-6-0", diameter: 66, chuffs: 4, wheels: 3 },
-      lnwr_coaltank: { name: "LNWR Webb Coal Tank 0-6-2T", diameter: 53.5, chuffs: 4, wheels: 3 },
-      lnwr_superd: { name: "LNWR 'Super D' G2A 0-8-0", diameter: 51.5, chuffs: 4, wheels: 4 },
-      mr_1f: { name: "Midland Railway 1F / Half-Cab 0-6-0T", diameter: 50, chuffs: 4, wheels: 3 },
-      mr_483: { name: "Midland Railway 483 Class 4-4-0", diameter: 84, chuffs: 4, wheels: 2 },
-      mr_compound: { name: "Midland Railway 1000 Class Compound", diameter: 84, chuffs: 4, wheels: 2 },
-      mr_spinner: { name: "Midland Railway 115 Class 'Spinner' 4-2-2", diameter: 93.5, chuffs: 4, wheels: 1 },
-      sdjr_7f: { name: "S&DJR 7F 2-8-0", diameter: 55, chuffs: 4, wheels: 4 },
-
-      // GWR & Constituents (Alphabetical)
-      gwr_cityoftruro: { name: "GWR 3700 City Class 'City of Truro'", diameter: 80.5, chuffs: 4, wheels: 2 },
-      gwr_dukedog: { name: "GWR 3200 / 'Dukedog' Class", diameter: 68.5, chuffs: 4, wheels: 2 },
-      gwr_1361: { name: "GWR 1361 Class 0-6-0ST", diameter: 40, chuffs: 4, wheels: 3 },
-      gwr_1366: { name: "GWR 1366 Class 0-6-0PT", diameter: 40, chuffs: 4, wheels: 3 },
-      gwr_1400: { name: "GWR 1400 Class Auto-Tank", diameter: 62, chuffs: 4, wheels: 2 },
-      gwr_2800: { name: "GWR 2800 / 2884 Class 2-8-0", diameter: 55.5, chuffs: 4, wheels: 4 },
-      gwr_saint: { name: "GWR 2900 Saint Class", diameter: 80.5, chuffs: 4, wheels: 3 },
-      gwr_castle: { name: "GWR 4073 Castle Class", diameter: 80.5, chuffs: 4, wheels: 3 },
-      gwr_largeprairie: { name: "GWR 4100 / 5101 / 6100 'Large Prairie'", diameter: 68, chuffs: 4, wheels: 3 },
-      gwr_4200: { name: "GWR 4200 / 5205 Class 2-8-0T", diameter: 55.5, chuffs: 4, wheels: 4 },
-      gwr_4300: { name: "GWR 4300 Mogul", diameter: 68, chuffs: 4, wheels: 3 },
-      gwr_4500: { name: "GWR 4500 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3 },
-      gwr_4575: { name: "GWR 4575 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3 },
-      gwr_hall: { name: "GWR 4900 Hall Class", diameter: 72, chuffs: 4, wheels: 3 },
-      gwr_5600: { name: "GWR 5600 Class 0-6-2T", diameter: 62, chuffs: 4, wheels: 3 },
-      gwr_pannier: { name: "GWR 5700 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3 },
-      gwr_king: { name: "GWR 6000 King Class", diameter: 78, chuffs: 4, wheels: 3 },
-      gwr_6400: { name: "GWR 6400 Class Auto-Pannier", diameter: 56, chuffs: 4, wheels: 3 },
-      gwr_grange: { name: "GWR 6800 Grange Class", diameter: 68, chuffs: 4, wheels: 3 },
-      gwr_modhall: { name: "GWR 6959 Modified Hall Class", diameter: 72, chuffs: 4, wheels: 3 },
-      gwr_7200: { name: "GWR 7200 Class 2-8-2T", diameter: 55.5, chuffs: 4, wheels: 4 },
-      gwr_7400: { name: "GWR 7400 Class Pannier", diameter: 56, chuffs: 4, wheels: 3 },
-      gwr_manor: { name: "GWR 7800 Manor Class", diameter: 68, chuffs: 4, wheels: 3 },
-      gwr_8750: { name: "GWR 8750 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3 },
-
-      // Southern Railway & Constituents (Alphabetical)
-      lbscr_terrier: { name: "LB&SCR A1X 'Terrier' 0-6-0T", diameter: 48, chuffs: 4, wheels: 3 },
-      lbscr_e4: { name: "LB&SCR E4 Class 0-6-2T", diameter: 60, chuffs: 4, wheels: 3 },
-      lswr_adams: { name: "LSWR Adams Radial Tank 4-4-2T", diameter: 67, chuffs: 4, wheels: 2 },
-      lswr_b4: { name: "LSWR B4 Class 0-4-0T", diameter: 44, chuffs: 4, wheels: 2 },
-      lswr_beattie: { name: "LSWR Beattie Well Tank 0-4-4WT", diameter: 66.5, chuffs: 4, wheels: 2 },
-      lswr_m7: { name: "LSWR M7 Class 0-4-4T", diameter: 67, chuffs: 4, wheels: 2 },
-      lswr_t9: { name: "LSWR T9 'Greyhound' 4-4-0", diameter: 79, chuffs: 4, wheels: 2 },
-      secr_c: { name: "SECR C Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3 },
-      secr_h: { name: "SECR H Class 0-4-4T", diameter: 66, chuffs: 4, wheels: 2 },
-      secr_o1: { name: "SECR O1 Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3 },
-      secr_p: { name: "SECR P Class 0-6-0T", diameter: 45, chuffs: 4, wheels: 3 },
-      sr_kingarthur: { name: "SR King Arthur / N15 4-6-0", diameter: 79, chuffs: 4, wheels: 3 },
-      sr_lordnelson: { name: "SR Lord Nelson 4-6-0", diameter: 79, chuffs: 8, wheels: 3 },
-      sr_mn: { name: "SR Bulleid Merchant Navy", diameter: 74, chuffs: 6, wheels: 3 },
-      sr_nclass: { name: "SR Maunsell N Class Mogul", diameter: 66, chuffs: 4, wheels: 3 },
-      sr_qclass: { name: "SR Maunsell Q Class 0-6-0", diameter: 61, chuffs: 4, wheels: 3 },
-      sr_q1: { name: "SR Bulleid Q1 'Austerity' 0-6-0", diameter: 61, chuffs: 4, wheels: 3 },
-      sr_s15: { name: "SR Maunsell S15 Class 4-6-0", diameter: 67, chuffs: 4, wheels: 3 },
-      sr_schools: { name: "SR Schools Class 4-4-0", diameter: 79, chuffs: 6, wheels: 2 },
-      sr_uclass: { name: "SR Maunsell U Class Mogul", diameter: 72, chuffs: 4, wheels: 3 },
-      sr_usa: { name: "SR USA Class 0-6-0T / Vulcan", diameter: 53, chuffs: 4, wheels: 3 },
-      sr_westcountry: { name: "SR West Country / Battle of Britain", diameter: 74, chuffs: 6, wheels: 3 },
-
-      // BR Standard Classes (Alphabetical)
-      br_2mt_260: { name: "BR Standard Class 2MT 2-6-0", diameter: 60, chuffs: 4, wheels: 3 },
-      br_2mt_tank: { name: "BR Standard Class 2MT 2-6-2T", diameter: 60, chuffs: 4, wheels: 3 },
-      br_3mt_260: { name: "BR Standard Class 3MT 2-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      br_3mt_tank: { name: "BR Standard Class 3MT 2-6-2T", diameter: 63, chuffs: 4, wheels: 3 },
-      br_4mt_260: { name: "BR Standard Class 4MT 2-6-0", diameter: 63, chuffs: 4, wheels: 3 },
-      br_4mt_460: { name: "BR Standard Class 4MT 4-6-0", diameter: 68, chuffs: 4, wheels: 3 },
-      br_4mt_tank: { name: "BR Standard Class 4MT 2-6-4T", diameter: 68, chuffs: 4, wheels: 3 },
-      br_5mt: { name: "BR Standard Class 5MT", diameter: 70, chuffs: 4, wheels: 3 },
-      br_6mt: { name: "BR Standard Class 6MT 'Clan'", diameter: 74, chuffs: 4, wheels: 3 },
-      br_7mt: { name: "BR Standard Class 7MT 'Britannia'", diameter: 74, chuffs: 4, wheels: 3 },
-      br_8p: { name: "BR Standard Class 8P 'Duke of Gloucester'", diameter: 74, chuffs: 6, wheels: 3 },
-      br_9f: { name: "BR Standard Class 9F / Evening Star", diameter: 60, chuffs: 4, wheels: 5 },
-
-      // Industrial, WD & Museum Pioneers (Alphabetical)
-      ind_bagnall: { name: "Bagnall 0-4-0ST / 0-6-0ST", diameter: 40, chuffs: 4, wheels: 2 },
-      ind_barclay: { name: "Barclay 0-4-0ST / 0-6-0ST", diameter: 42, chuffs: 4, wheels: 2 },
-      wd_austerity: { name: "Hunslet 'Austerity' 0-6-0ST", diameter: 51, chuffs: 4, wheels: 3 },
-      pioneer_ironduke: { name: "Iron Duke (Broad Gauge replica) 4-2-2", diameter: 96, chuffs: 4, wheels: 1 },
-      pioneer_locomotion: { name: "Locomotion No. 1 (Museum) 0-4-0", diameter: 48, chuffs: 4, wheels: 2 },
-      ind_mw: { name: "Manning Wardle 0-6-0ST", diameter: 38, chuffs: 4, wheels: 3 },
-      ind_peckett: { name: "Peckett 0-4-0ST / 0-6-0ST", diameter: 38, chuffs: 4, wheels: 2 },
-      ind_rsh: { name: "Robert Stephenson & Hawthorns", diameter: 42, chuffs: 4, wheels: 2 },
-      pioneer_rocket: { name: "Stephenson's Rocket (Museum) 0-2-2", diameter: 56.5, chuffs: 4, wheels: 1 },
-      usatc_s160: { name: "USATC S160 2-8-0", diameter: 57, chuffs: 4, wheels: 4 },
-      wd_280: { name: "WD 'Longmoor' Austerity 2-8-0", diameter: 56.5, chuffs: 4, wheels: 4 },
-      wd_2100: { name: "WD Austerity 2-10-0", diameter: 62, chuffs: 4, wheels: 5 },
-
-      custom: { name: "Custom Locomotive", diameter: 72, chuffs: 4 }
+    // --- Company Metadata & Logos ---
+    const COMPANY_META = {
+      lner: {
+        label: 'LNER & Constituents',
+        short: 'LNER',
+        logo: 'LNER.png',
+        fallbackBg: '#1d4d2c',
+        fallbackBorder: '#f7f0cf'
+      },
+      lms: {
+        label: 'LMS & Constituents',
+        short: 'LMS',
+        logo: 'LMS.png',
+        fallbackBg: '#6b1d26',
+        fallbackBorder: '#caa24b'
+      },
+      gwr: {
+        label: 'GWR & Constituents',
+        short: 'GWR',
+        logo: 'GWR.png',
+        fallbackBg: '#1a432e',
+        fallbackBorder: '#caa24b'
+      },
+      sr: {
+        label: 'SR & Constituents',
+        short: 'SR',
+        logo: 'SR.png',
+        fallbackBg: '#1b5e36',
+        fallbackBorder: '#f5d033'
+      },
+      br: {
+        label: 'British Railways Standard Classes',
+        short: 'BR',
+        logo: 'BR.png',
+        fallbackBg: '#183e2b',
+        fallbackBorder: '#caa24b'
+      },
+      industrial: {
+        label: 'Industrial, WD & Museum Pioneers',
+        short: 'IND',
+        logo: null,
+        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="#f7f0cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+      },
+      custom: {
+        label: 'Custom',
+        short: 'CUSTOM',
+        logo: null,
+        svg: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="none" stroke="#e86227" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2.5" fill="#f7f0cf"/></svg>'
+      }
     };
+
+    // --- Organized Preserved Standard Gauge UK Locomotive Database ---
+    const LOCO_GROUPS = [
+      {
+        company: 'lner',
+        sections: [
+          {
+            title: 'Passenger',
+            items: [
+              { id: 'gnr_sterling', powerClass: '', name: "GNR Stirling Single 4-2-2", diameter: 97, chuffs: 4, wheels: 1, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gnr_c1', powerClass: '4P', name: "GNR Class C1 Large Atlantic 4-4-2", diameter: 80, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_b12', powerClass: '4P', name: "LNER Class B12 Claud Hamilton / GER S69", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_d49', powerClass: '4P', name: "LNER Class D49 Shire / Hunt", diameter: 80, chuffs: 6, wheels: 2, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lner_a3', powerClass: '7P', name: "LNER Class A3 / Flying Scotsman", diameter: 80, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lner_a1', powerClass: '8P', name: "LNER Class A1 Peppercorn / Tornado", diameter: 80, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lner_a2', powerClass: '8P', name: "LNER Class A2 Peppercorn / Blue Peter", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lner_a4', powerClass: '8P', name: "LNER Class A4 Pacific / Mallard", diameter: 80, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Mixed Traffic',
+            items: [
+              { id: 'lner_k1', powerClass: '4MT', name: "LNER Class K1 Peppercorn Mogul", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_k4', powerClass: '4MT', name: "LNER Class K4 Gresley Mogul", diameter: 62, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lner_b1', powerClass: '5MT', name: "LNER Class B1 Thompson", diameter: 74, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_v2', powerClass: '6MT', name: "LNER Class V2 Green Arrow", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight',
+            items: [
+              { id: 'lner_y7', powerClass: '0F', name: "LNER Class Y7 NER H 0-4-0T", diameter: 37, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j15', powerClass: '1F', name: "LNER Class J15 GER Y14", diameter: 57, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j72', powerClass: '1F', name: "LNER Class J72 Joem", diameter: 49.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j21', powerClass: '2F', name: "LNER Class J21 NER C", diameter: 57, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j36', powerClass: '2F', name: "LNER Class J36 NBR 18", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j52', powerClass: '2F', name: "LNER Class J52 0-6-0ST", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j27', powerClass: '3F', name: "LNER Class J27 NER P3", diameter: 55, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j94', powerClass: '4F', name: "LNER Class J94 Hunslet Austerity", diameter: 51, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_q6', powerClass: '6F', name: "LNER Class Q6 NER T2", diameter: 55, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_o4', powerClass: '8F', name: "LNER Class O4 Robinson 2-8-0", diameter: 56, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      },
+      {
+        company: 'lms',
+        sections: [
+          {
+            title: 'Passenger',
+            items: [
+              { id: 'mr_spinner', powerClass: '', name: "Midland Railway 115 Class 'Spinner' 4-2-2", diameter: 93.5, chuffs: 4, wheels: 1, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'mr_483', powerClass: '2P', name: "Midland Railway 483 Class 4-4-0", diameter: 84, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'mr_compound', powerClass: '4P', name: "Midland Railway 1000 Class Compound", diameter: 84, chuffs: 4, wheels: 2, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lms_jubilee', powerClass: '6P', name: "LMS Jubilee Class 4-6-0", diameter: 81, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lms_patriot', powerClass: '6P', name: "LMS Patriot Class 4-6-0", diameter: 81, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lms_royalscot', powerClass: '7P', name: "LMS Royal Scot 4-6-0", diameter: 75, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'lms_princessroyal', powerClass: '8P', name: "LMS Princess Royal Pacific", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false },
+              { id: 'lms_duchess', powerClass: '8P', name: "LMS Stanier Coronation / Duchess", diameter: 81, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Mixed Traffic',
+            items: [
+              { id: 'lms_ivatt2mt', powerClass: '2MT', name: "LMS Ivatt Class 2MT 2-6-0", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_ivatt2mt_tank', powerClass: '2MT', name: "LMS Ivatt Class 2MT 2-6-2T", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_fairburn', powerClass: '4MT', name: "LMS Fairburn 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_fowler_264t', powerClass: '4MT', name: "LMS Fowler 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_ivatt4mt', powerClass: '4MT', name: "LMS Ivatt Class 4MT 'Flying Pig' 2-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_stanier4mt', powerClass: '4MT', name: "LMS Stanier 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_crab', powerClass: '5MT', name: "LMS Hughes/Fowler 'Crab' 2-6-0", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_black5', powerClass: '5MT', name: "LMS Stanier 'Black Five' 4-6-0", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_mogul', powerClass: '5MT', name: "LMS Stanier Mogul 2-6-0", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight',
+            items: [
+              { id: 'hr_jonesgoods', powerClass: '', name: "Highland Railway Jones Goods 4-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lyr_pug', powerClass: '0F', name: "L&YR 'Pug' Class 21 0-4-0ST", diameter: 37, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lnwr_coaltank', powerClass: '1F', name: "LNWR Webb Coal Tank 0-6-2T", diameter: 53.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'mr_1f', powerClass: '1F', name: "Midland Railway 1F / Half-Cab 0-6-0T", diameter: 50, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lyr_23', powerClass: '2F', name: "L&YR Class 23 'Ironclad' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lms_2f', powerClass: '2F', name: "LMS Fowler 2F 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'cr_812', powerClass: '3F', name: "Caledonian Railway 812 Class 0-6-0", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lyr_27', powerClass: '3F', name: "L&YR Class 27 / 28 'Aspinall' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lms_jinty', powerClass: '3F', name: "LMS Fowler 3F 'Jinty' 0-6-0T", diameter: 55, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lms_3f_tender', powerClass: '3F', name: "LMS Fowler 3F 'Jinty' Tender 0-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lms_4f', powerClass: '4F', name: "LMS Fowler 4F 0-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lnwr_superd', powerClass: '7F', name: "LNWR 'Super D' G2A 0-8-0", diameter: 51.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sdjr_7f', powerClass: '7F', name: "S&DJR 7F 2-8-0", diameter: 55, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_8f', powerClass: '8F', name: "LMS Stanier 8F 2-8-0", diameter: 56.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      },
+      {
+        company: 'gwr',
+        sections: [
+          {
+            title: 'Passenger',
+            items: [
+              { id: 'gwr_cityoftruro', powerClass: '', name: "GWR 3700 City Class 'City of Truro'", diameter: 80.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_1400', powerClass: '1P', name: "GWR 1400 Class Auto-Tank", diameter: 62, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_dukedog', powerClass: '3P', name: "GWR 3200 / 'Dukedog' Class", diameter: 68.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_saint', powerClass: '5P', name: "GWR 2900 Saint Class", diameter: 80.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_castle', powerClass: '7P', name: "GWR 4073 Castle Class", diameter: 80.5, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false },
+              { id: 'gwr_king', powerClass: '8P', name: "GWR 6000 King Class", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Mixed Traffic',
+            items: [
+              { id: 'gwr_6400', powerClass: '2MT', name: "GWR 6400 Class Auto-Pannier", diameter: 56, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_largeprairie', powerClass: '4MT', name: "GWR 4100 / 5101 / 6100 'Large Prairie'", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4300', powerClass: '4MT', name: "GWR 4300 Mogul", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4500', powerClass: '4MT', name: "GWR 4500 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4575', powerClass: '4MT', name: "GWR 4575 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_hall', powerClass: '5MT', name: "GWR 4900 Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_grange', powerClass: '5MT', name: "GWR 6800 Grange Class", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_modhall', powerClass: '5MT', name: "GWR 6959 Modified Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_manor', powerClass: '5MT', name: "GWR 7800 Manor Class", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight',
+            items: [
+              { id: 'gwr_1361', powerClass: '2F', name: "GWR 1361 Class 0-6-0ST", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_1366', powerClass: '2F', name: "GWR 1366 Class 0-6-0PT", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_7400', powerClass: '2F', name: "GWR 7400 Class Pannier", diameter: 56, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_pannier', powerClass: '3F', name: "GWR 5700 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_8750', powerClass: '3F', name: "GWR 8750 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_5600', powerClass: '5F', name: "GWR 5600 Class 0-6-2T", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_2800', powerClass: '8F', name: "GWR 2800 / 2884 Class 2-8-0", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4200', powerClass: '8F', name: "GWR 4200 / 5205 Class 2-8-0T", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_7200', powerClass: '8F', name: "GWR 7200 Class 2-8-2T", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      },
+      {
+        company: 'sr',
+        sections: [
+          {
+            title: 'Passenger',
+            items: [
+              { id: 'lbscr_terrier', powerClass: '0P', name: "LB&SCR A1X 'Terrier' 0-6-0T", diameter: 48, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lswr_beattie', powerClass: '0P', name: "LSWR Beattie Well Tank 0-4-4WT", diameter: 66.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lswr_adams', powerClass: '1P', name: "LSWR Adams Radial Tank 4-4-2T", diameter: 67, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'secr_h', powerClass: '1P', name: "SECR H Class 0-4-4T", diameter: 66, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lswr_m7', powerClass: '2P', name: "LSWR M7 Class 0-4-4T", diameter: 67, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lswr_t9', powerClass: '3P', name: "LSWR T9 'Greyhound' 4-4-0", diameter: 79, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sr_kingarthur', powerClass: '5P', name: "SR King Arthur / N15 4-6-0", diameter: 79, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'sr_schools', powerClass: '5P', name: "SR Schools Class 4-4-0", diameter: 79, chuffs: 6, wheels: 2, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'sr_lordnelson', powerClass: '7P', name: "SR Lord Nelson 4-6-0", diameter: 79, chuffs: 8, wheels: 3, cylLabel: '4-Cyl 135-deg', insideCyl: false },
+              { id: 'sr_westcountry', powerClass: '7P', name: "SR West Country / Battle of Britain", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
+              { id: 'sr_mn', powerClass: '8P', name: "SR Bulleid Merchant Navy", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Mixed Traffic',
+            items: [
+              { id: 'lbscr_e4', powerClass: '2MT', name: "LB&SCR E4 Class 0-6-2T", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sr_nclass', powerClass: '4MT', name: "SR Maunsell N Class Mogul", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'sr_uclass', powerClass: '4MT', name: "SR Maunsell U Class Mogul", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight',
+            items: [
+              { id: 'lswr_b4', powerClass: '0F', name: "LSWR B4 Class 0-4-0T", diameter: 44, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'secr_p', powerClass: '0F', name: "SECR P Class 0-6-0T", diameter: 45, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'secr_o1', powerClass: '1F', name: "SECR O1 Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'secr_c', powerClass: '2F', name: "SECR C Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sr_usa', powerClass: '3F', name: "SR USA Class 0-6-0T / Vulcan", diameter: 53, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'sr_qclass', powerClass: '4F', name: "SR Maunsell Q Class 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sr_q1', powerClass: '5F', name: "SR Bulleid Q1 'Austerity' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'sr_s15', powerClass: '6F', name: "SR Maunsell S15 Class 4-6-0", diameter: 67, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      },
+      {
+        company: 'br',
+        sections: [
+          {
+            title: 'Passenger',
+            items: [
+              { id: 'br_8p', powerClass: '8P', name: "BR Standard Class 8P 'Duke of Gloucester'", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Mixed Traffic',
+            items: [
+              { id: 'br_2mt_260', powerClass: '2MT', name: "BR Standard Class 2MT 2-6-0", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_2mt_tank', powerClass: '2MT', name: "BR Standard Class 2MT 2-6-2T", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_3mt_260', powerClass: '3MT', name: "BR Standard Class 3MT 2-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_3mt_tank', powerClass: '3MT', name: "BR Standard Class 3MT 2-6-2T", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_4mt_260', powerClass: '4MT', name: "BR Standard Class 4MT 2-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_4mt_460', powerClass: '4MT', name: "BR Standard Class 4MT 4-6-0", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_4mt_tank', powerClass: '4MT', name: "BR Standard Class 4MT 2-6-4T", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_5mt', powerClass: '5MT', name: "BR Standard Class 5MT", diameter: 70, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_6mt', powerClass: '6MT', name: "BR Standard Class 6MT 'Clan'", diameter: 74, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'br_7mt', powerClass: '7MT', name: "BR Standard Class 7MT 'Britannia'", diameter: 74, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight',
+            items: [
+              { id: 'br_9f', powerClass: '9F', name: "BR Standard Class 9F / Evening Star", diameter: 60, chuffs: 4, wheels: 5, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      },
+      {
+        company: 'industrial',
+        sections: [
+          {
+            title: 'Museum Pioneers',
+            items: [
+              { id: 'pioneer_ironduke', powerClass: '', name: "Iron Duke (Broad Gauge replica) 4-2-2", diameter: 96, chuffs: 4, wheels: 1, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'pioneer_locomotion', powerClass: '', name: "Locomotion No. 1 (Museum) 0-4-0", diameter: 48, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'pioneer_rocket', powerClass: '', name: "Stephenson's Rocket (Museum) 0-2-2", diameter: 56.5, chuffs: 4, wheels: 1, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          },
+          {
+            title: 'Freight & Industrial',
+            items: [
+              { id: 'ind_bagnall', powerClass: '', name: "Bagnall 0-4-0ST / 0-6-0ST", diameter: 40, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'ind_barclay', powerClass: '', name: "Barclay 0-4-0ST / 0-6-0ST", diameter: 42, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'ind_mw', powerClass: '', name: "Manning Wardle 0-6-0ST", diameter: 38, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'ind_peckett', powerClass: '', name: "Peckett 0-4-0ST / 0-6-0ST", diameter: 38, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'ind_rsh', powerClass: '', name: "Robert Stephenson & Hawthorns", diameter: 42, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'wd_austerity', powerClass: '4F', name: "Hunslet 'Austerity' 0-6-0ST", diameter: 51, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'usatc_s160', powerClass: '8F', name: "USATC S160 2-8-0", diameter: 57, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'wd_280', powerClass: '8F', name: "WD 'Longmoor' Austerity 2-8-0", diameter: 56.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'wd_2100', powerClass: '8F', name: "WD Austerity 2-10-0", diameter: 62, chuffs: 4, wheels: 5, cylLabel: '2-Cyl', insideCyl: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Flatten lookup map for fast access
+    const LOCO_PRESETS = {};
+    LOCO_GROUPS.forEach(group => {
+      group.sections.forEach(sec => {
+        sec.items.forEach(item => {
+          LOCO_PRESETS[item.id] = { ...item, company: group.company, traffic: sec.title };
+        });
+      });
+    });
+    LOCO_PRESETS.custom = { id: 'custom', company: 'custom', powerClass: '', name: 'Custom Locomotive Specification', diameter: 72, chuffs: 4, cylLabel: 'Custom' };
 
     // --- State Object ---
     const state = {
+      selectedPresetId: 'lms_black5',
       livery: 'green',
       diameterInches: 72,
       unitMode: 'inches',
@@ -1061,6 +1170,7 @@
       wheelRpm: 117,
       chuffsPerRev: 4,
       drivingWheelPairs: 3,
+      insideCylinders: false,
       speedUnit: 'mph',
       playbackSpeed: 1.0,
       isPaused: false,
@@ -1079,7 +1189,13 @@
     }
 
     // --- DOM Elements ---
-    const locoPresetSelect = document.getElementById('locoPresetSelect');
+    const locoDropdownWrapper = document.getElementById('locoDropdownWrapper');
+    const locoDropdownTrigger = document.getElementById('locoDropdownTrigger');
+    const locoTriggerContent = document.getElementById('locoTriggerContent');
+    const locoDropdownChevron = document.getElementById('locoDropdownChevron');
+    const locoDropdownMenu = document.getElementById('locoDropdownMenu');
+    const locoSearchInput = document.getElementById('locoSearchInput');
+    const locoDropdownList = document.getElementById('locoDropdownList');
     const presetStatsBadge = document.getElementById('presetStatsBadge');
     const wheelDiameterInput = document.getElementById('wheelDiameterInput');
     const wheelDiaFtInput = document.getElementById('wheelDiaFtInput');
@@ -1136,6 +1252,7 @@
     const chuffVolumeSlider = document.getElementById('chuffVolumeSlider');
     const chuffVolPercent = document.getElementById('chuffVolPercent');
     const wheelCountSelect = document.getElementById('wheelCountSelect');
+    const insideCylToggleBtn = document.getElementById('insideCylToggleBtn');
     const liverySelect = document.getElementById('liverySelect');
 
     // --- Livery Theme Engine ---
@@ -1223,9 +1340,190 @@
         soundToggleBtn.style.borderColor = cfg.outerBorder;
         soundToggleBtn.style.backgroundColor = 'color-mix(in srgb, ' + cfg.accent + ' 25%, transparent)';
       }
+      syncInsideCylButton();
       setUnitMode(state.unitMode);
       setSpeedDisplayMode(state.speedDisplayMode);
     }
+
+    function syncInsideCylButton() {
+      const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
+      if (state.insideCylinders) {
+        insideCylToggleBtn.textContent = 'Inside Cylinders: On';
+        insideCylToggleBtn.style.borderColor = cfg.outerBorder;
+        insideCylToggleBtn.style.backgroundColor = `color-mix(in srgb, ${cfg.accent} 25%, transparent)`;
+      } else {
+        insideCylToggleBtn.textContent = 'Inside Cylinders: Off';
+        insideCylToggleBtn.style.borderColor = `color-mix(in srgb, ${cfg.secondary} 50%, transparent)`;
+        insideCylToggleBtn.style.backgroundColor = cfg.panelBg;
+      }
+    }
+
+    // --- Custom Locomotive Dropdown Engine ---
+    function renderCompanyLogoHtml(companyKey, sizeClass = 'h-4 max-w-[34px]') {
+      const meta = COMPANY_META[companyKey] || COMPANY_META.custom;
+      if (meta.logo) {
+        return `<img src="${meta.logo}" alt="${meta.short}" class="${sizeClass} w-auto object-contain rounded-[2px] shrink-0" onerror="this.style.display='none'">`;
+      }
+      return meta.svg || '';
+    }
+
+    function updateLocoTriggerDisplay() {
+      const preset = LOCO_PRESETS[state.selectedPresetId] || LOCO_PRESETS.custom;
+      const logoHtml = renderCompanyLogoHtml(preset.company, 'h-4 max-w-[36px]');
+      const powerHtml = preset.powerClass
+        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border" style="background-color: var(--theme-panel-bg); border-color: color-mix(in srgb, var(--theme-secondary) 60%, transparent); color: #f7f0cf;">${preset.powerClass}</span>`
+        : '';
+      const specHtml = preset.id !== 'custom'
+        ? `<span class="text-[11px] font-mono text-br-creammuted hidden sm:inline shrink-0">(${preset.diameter} in · ${preset.cylLabel})</span>`
+        : '';
+
+      locoTriggerContent.innerHTML = `${logoHtml}${powerHtml}<span class="truncate text-br-cream">${preset.name}</span>${specHtml}`;
+    }
+
+    function renderLocoDropdownList(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      let html = '';
+
+      LOCO_GROUPS.forEach(group => {
+        const meta = COMPANY_META[group.company];
+        let groupSectionsHtml = '';
+
+        group.sections.forEach(sec => {
+          const matchedItems = sec.items.filter(item => {
+            if (!q) return true;
+            const hay = `${meta.label} ${meta.short} ${sec.title} ${item.powerClass} ${item.name} ${item.cylLabel} ${item.diameter}`.toLowerCase();
+            return hay.includes(q);
+          });
+
+          if (matchedItems.length === 0) return;
+
+          groupSectionsHtml += `<div class="loco-traffic-header px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-br-creammuted border-y">${sec.title}</div>`;
+
+          matchedItems.forEach(item => {
+            const isSelected = item.id === state.selectedPresetId;
+            const powerBadge = item.powerClass
+              ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border" style="background-color: var(--theme-panel-bg); border-color: color-mix(in srgb, var(--theme-secondary) 55%, transparent); color: #f7f0cf;">${item.powerClass}</span>`
+              : '';
+            const ft = Math.floor(item.diameter / 12);
+            const remIn = (item.diameter % 12).toFixed(1).replace('.0', '');
+
+            const itemHtml = `<button type="button" role="option" aria-selected="${isSelected}" data-loco-id="${item.id}"
+              class="loco-option-item w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition cursor-pointer ${isSelected ? 'loco-option-active' : ''}">
+              <span class="flex items-center gap-2 min-w-0">
+                ${renderCompanyLogoHtml(group.company, 'h-4 max-w-[30px]')}
+                ${powerBadge}
+                <span class="text-xs sm:text-sm text-br-cream truncate font-medium">${item.name}</span>
+              </span>
+              <span class="text-[10px] font-mono text-br-creammuted shrink-0 whitespace-nowrap">${item.diameter} in (${ft}ft ${remIn}in) · ${item.cylLabel} · ${item.chuffs} chuffs/rev</span>
+            </button>`;
+            groupSectionsHtml += itemHtml;
+          });
+        });
+
+        if (groupSectionsHtml) {
+          html += `<div class="loco-company-block">
+            <div class="loco-company-header px-3 py-2 flex items-center gap-2.5 border-b sticky top-0 z-10">
+              ${renderCompanyLogoHtml(group.company, 'h-5 max-w-[44px]')}
+              <span class="text-xs font-bold uppercase tracking-wider text-br-cream">${meta.label}</span>
+            </div>
+            ${groupSectionsHtml}
+          </div>`;
+        }
+      });
+
+      // Custom Locomotive Specification option at bottom
+      if (!q || 'custom locomotive specification'.includes(q)) {
+        const isCustom = state.selectedPresetId === 'custom';
+        html += `<div class="loco-company-block">
+          <button type="button" role="option" aria-selected="${isCustom}" data-loco-id="custom"
+            class="loco-option-item w-full px-3 py-2.5 text-left flex items-center gap-2 transition cursor-pointer ${isCustom ? 'loco-option-active' : ''}">
+            ${renderCompanyLogoHtml('custom', 'h-4 w-4')}
+            <span class="text-xs sm:text-sm text-br-cream font-bold">Custom Locomotive Specification</span>
+          </button>
+        </div>`;
+      }
+
+      if (!html) {
+        html = `<div class="px-3 py-4 text-center text-xs text-br-creammuted">No locomotives match "${filterText}".</div>`;
+      }
+
+      locoDropdownList.innerHTML = html;
+    }
+
+    function openLocoDropdown() {
+      locoDropdownMenu.classList.remove('hidden');
+      locoDropdownTrigger.setAttribute('aria-expanded', 'true');
+      locoDropdownChevron.style.transform = 'rotate(180deg)';
+      locoSearchInput.value = '';
+      renderLocoDropdownList('');
+      setTimeout(() => locoSearchInput.focus(), 10);
+    }
+
+    function closeLocoDropdown() {
+      locoDropdownMenu.classList.add('hidden');
+      locoDropdownTrigger.setAttribute('aria-expanded', 'false');
+      locoDropdownChevron.style.transform = 'rotate(0deg)';
+    }
+
+    function selectLocoPreset(key) {
+      const preset = LOCO_PRESETS[key];
+      if (!preset) return;
+      state.selectedPresetId = key;
+      updateLocoTriggerDisplay();
+      closeLocoDropdown();
+
+      if (key !== 'custom') {
+        state.diameterInches = preset.diameter;
+        state.chuffsPerRev = preset.chuffs;
+
+        if (preset.wheels) {
+          state.drivingWheelPairs = preset.wheels;
+          wheelCountSelect.value = preset.wheels;
+        }
+
+        // Auto-sync Inside Cylinders mode to the real-world locomotive layout
+        state.insideCylinders = !!preset.insideCyl;
+        syncInsideCylButton();
+
+        syncDiameterInputsFromState();
+        presetStatsBadge.textContent = `${formatFeetInches(preset.diameter)} · ${preset.chuffs} chuffs/rev`;
+        syncCadenceButtons();
+        resetAllTaps();
+        updateCalculations('preset');
+      }
+    }
+
+    locoDropdownTrigger.addEventListener('click', () => {
+      if (locoDropdownMenu.classList.contains('hidden')) {
+        openLocoDropdown();
+      } else {
+        closeLocoDropdown();
+      }
+    });
+
+    locoSearchInput.addEventListener('input', (e) => {
+      renderLocoDropdownList(e.target.value);
+    });
+
+    locoDropdownList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-loco-id]');
+      if (btn) {
+        selectLocoPreset(btn.dataset.locoId);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!locoDropdownWrapper.contains(e.target)) {
+        closeLocoDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !locoDropdownMenu.classList.contains('hidden')) {
+        closeLocoDropdown();
+        locoDropdownTrigger.focus();
+      }
+    });
 
     // --- Smiths Speedometer Mode Toggle & Dial Construction ---
     function setSpeedDisplayMode(mode) {
@@ -1751,28 +2049,6 @@
       }
     }
 
-    locoPresetSelect.addEventListener('change', (e) => {
-      const key = e.target.value;
-      const preset = LOCO_PRESETS[key];
-      if (preset) {
-        state.diameterInches = preset.diameter;
-        state.chuffsPerRev = preset.chuffs;
-
-        // Auto-sync Motion Visualizer wheel pairs for non-custom presets
-        if (key !== 'custom' && preset.wheels) {
-          state.drivingWheelPairs = preset.wheels;
-          wheelCountSelect.value = preset.wheels;
-        }
-
-        syncDiameterInputsFromState();
-
-        presetStatsBadge.textContent = `${formatFeetInches(preset.diameter)} · ${preset.chuffs} chuffs/rev`;
-        syncCadenceButtons();
-        resetAllTaps();
-        updateCalculations('preset');
-      }
-    });
-
     function setUnitMode(mode) {
       state.unitMode = mode;
       const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
@@ -1827,7 +2103,8 @@
       wheelDiaFtInput.value = ft;
       wheelDiaInInput.value = remIn;
 
-      locoPresetSelect.value = 'custom';
+      state.selectedPresetId = 'custom';
+      updateLocoTriggerDisplay();
       presetStatsBadge.textContent = `${state.diameterInches.toFixed(1)} in · ${state.chuffsPerRev} chuffs/rev`;
       updateCalculations('diameterChange');
     });
@@ -1838,7 +2115,8 @@
       state.diameterInches = (ft * 12) + remIn;
       wheelDiameterInput.value = parseFloat(state.diameterInches.toFixed(2));
 
-      locoPresetSelect.value = 'custom';
+      state.selectedPresetId = 'custom';
+      updateLocoTriggerDisplay();
       presetStatsBadge.textContent = `${state.diameterInches.toFixed(1)} in · ${state.chuffsPerRev} chuffs/rev`;
       updateCalculations('diameterChange');
     }
@@ -1886,6 +2164,11 @@
 
     wheelCountSelect.addEventListener('change', (e) => {
       state.drivingWheelPairs = parseInt(e.target.value, 10);
+    });
+
+    insideCylToggleBtn.addEventListener('click', () => {
+      state.insideCylinders = !state.insideCylinders;
+      syncInsideCylButton();
     });
 
     pauseToggleBtn.addEventListener('click', () => {
@@ -2011,7 +2294,9 @@
 
       const wheelbaseLength = (numWheels - 1) * wheelSpan;
       const frontAxleToCylinder = wheelRadius * 2.4;
-      const totalLocoWidth = wheelRadius + wheelbaseLength + frontAxleToCylinder + cylinderWidth - 20;
+      const totalLocoWidth = state.insideCylinders
+        ? (wheelRadius * 2) + wheelbaseLength
+        : wheelRadius + wheelbaseLength + frontAxleToCylinder + cylinderWidth - 20;
 
       // Centered X coordinate anchor
       const rearAxleX = (w - totalLocoWidth) / 2 + wheelRadius;
@@ -2021,7 +2306,9 @@
       // Responsive zoom factor so the entire locomotive fits cleanly on phone screens
       const availW = Math.max(120, w - 32);
       const zoomX = availW / Math.max(1, totalLocoWidth);
-      const locoHeightAboveRail = wheelRadius * 2.45 + 16;
+      const locoHeightAboveRail = state.insideCylinders
+        ? (wheelRadius * 2) + 20
+        : (wheelRadius * 2.45) + 16;
       const availH = Math.max(100, railY - 44);
       const zoomY = availH / Math.max(1, locoHeightAboveRail);
       const zoom = Math.max(0.28, Math.min(1.0, zoomX, zoomY));
@@ -2091,70 +2378,72 @@
       ctx.scale(zoom, zoom);
       ctx.translate(-w / 2, -railY);
 
-      // 2. Blast Pipe & Chimney
-      const chimneyBaseY = cylinderCenterY - (cylinderHeight / 2) - 4;
+      // 2. Blast Pipe & Chimney (Hidden in Inside Cylinders mode)
+      if (!state.insideCylinders) {
+        const chimneyBaseY = cylinderCenterY - (cylinderHeight / 2) - 4;
 
-      ctx.save();
-      ctx.strokeStyle = '#1d2a22';
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(chimneyAnchor.x, cylinderCenterY - (cylinderHeight / 2));
-      ctx.lineTo(chimneyAnchor.x, chimneyBaseY);
-      ctx.stroke();
-
-      ctx.fillStyle = '#0a140f';
-      ctx.beginPath();
-      ctx.moveTo(chimneyAnchor.x - 14, chimneyBaseY);
-      ctx.lineTo(chimneyAnchor.x - 11, chimneyAnchor.y);
-      ctx.lineTo(chimneyAnchor.x + 11, chimneyAnchor.y);
-      ctx.lineTo(chimneyAnchor.x + 14, chimneyBaseY);
-      ctx.closePath();
-      ctx.fill();
-
-      if (state.livery === 'blue') {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.5;
+        ctx.save();
+        ctx.strokeStyle = '#1d2a22';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(chimneyAnchor.x, cylinderCenterY - (cylinderHeight / 2));
+        ctx.lineTo(chimneyAnchor.x, chimneyBaseY);
         ctx.stroke();
-      } else if (state.livery === 'black') {
-        ctx.strokeStyle = '#dc2626';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else if (state.livery === 'maroon') {
-        ctx.strokeStyle = '#caa24b';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else {
-        ctx.strokeStyle = '#e86227';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      }
 
-      ctx.fillStyle = '#b87b32';
-      ctx.beginPath();
-      ctx.ellipse(chimneyAnchor.x, chimneyAnchor.y, 14, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#d4af37';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
+        ctx.fillStyle = '#0a140f';
+        ctx.beginPath();
+        ctx.moveTo(chimneyAnchor.x - 14, chimneyBaseY);
+        ctx.lineTo(chimneyAnchor.x - 11, chimneyAnchor.y);
+        ctx.lineTo(chimneyAnchor.x + 11, chimneyAnchor.y);
+        ctx.lineTo(chimneyAnchor.x + 14, chimneyBaseY);
+        ctx.closePath();
+        ctx.fill();
 
-      // 3. Steam Particles
-      for (let i = steamParticles.length - 1; i >= 0; i--) {
-        const p = steamParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.radius += p.growth;
-        p.opacity -= 0.012;
-
-        if (p.opacity <= 0) {
-          steamParticles.splice(i, 1);
-          continue;
+        if (state.livery === 'blue') {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else if (state.livery === 'black') {
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else if (state.livery === 'maroon') {
+          ctx.strokeStyle = '#caa24b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#e86227';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
         }
 
-        ctx.fillStyle = `rgba(247, 240, 207, ${p.opacity.toFixed(3)})`;
+        ctx.fillStyle = '#b87b32';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.ellipse(chimneyAnchor.x, chimneyAnchor.y, 14, 4, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Steam Particles
+        for (let i = steamParticles.length - 1; i >= 0; i--) {
+          const p = steamParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.radius += p.growth;
+          p.opacity -= 0.012;
+
+          if (p.opacity <= 0) {
+            steamParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.fillStyle = `rgba(247, 240, 207, ${p.opacity.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // 4. Wheels
@@ -2261,152 +2550,155 @@
         ctx.fill();
       });
 
-      // 6. Slide Bars & Motion Bracket
-      ctx.save();
-      ctx.fillStyle = '#1c2420';
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(motionBracketX - 8, cylinderCenterY - 26);
-      ctx.lineTo(motionBracketX + 8, cylinderCenterY - 26);
-      ctx.lineTo(motionBracketX + 8, cylinderCenterY + 26);
-      ctx.lineTo(motionBracketX - 8, cylinderCenterY + 26);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(motionBracketX, cylinderCenterY - 14);
-      ctx.lineTo(slideBarRightX, cylinderCenterY - 14);
-      ctx.moveTo(motionBracketX, cylinderCenterY + 14);
-      ctx.lineTo(slideBarRightX, cylinderCenterY + 14);
-      ctx.stroke();
-
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(motionBracketX - 3, cylinderCenterY - 17, 6, 6);
-      ctx.fillRect(motionBracketX - 3, cylinderCenterY + 11, 6, 6);
-      ctx.fillRect(slideBarRightX - 3, cylinderCenterY - 17, 6, 6);
-      ctx.fillRect(slideBarRightX - 3, cylinderCenterY + 11, 6, 6);
-      ctx.restore();
-
-      // 7. Piston Rod & Crosshead
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(crossheadPin.x, cylinderCenterY);
-      ctx.lineTo(cylinderX + 28, cylinderCenterY);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(crossheadPin.x - 14, cylinderCenterY - 15, 28, 30, 2);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#64748b';
-      ctx.fillRect(crossheadPin.x - 14, cylinderCenterY - 15, 28, 4);
-      ctx.fillRect(crossheadPin.x - 14, cylinderCenterY + 11, 28, 4);
-      ctx.restore();
-
-      // 8. Cylinder Block
-      ctx.fillStyle = liveryCfg.cylinderColor;
-      ctx.beginPath();
-      ctx.roundRect(cylinderX - 20, cylinderCenterY - cylinderHeight / 2, cylinderWidth, cylinderHeight, 4);
-      ctx.fill();
-
-      if (state.livery === 'blue') {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.5;
+      // 6-9. External Motion (Slide Bars, Crosshead, Cylinder Block & Connecting Rod)
+      if (!state.insideCylinders) {
+        // 6. Slide Bars & Motion Bracket
+        ctx.save();
+        ctx.fillStyle = '#1c2420';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(motionBracketX - 8, cylinderCenterY - 26);
+        ctx.lineTo(motionBracketX + 8, cylinderCenterY - 26);
+        ctx.lineTo(motionBracketX + 8, cylinderCenterY + 26);
+        ctx.lineTo(motionBracketX - 8, cylinderCenterY + 26);
+        ctx.closePath();
+        ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = '#050914';
+        ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 17, cylinderCenterY - cylinderHeight / 2 + 3, cylinderWidth - 6, cylinderHeight - 6, 2);
+        ctx.moveTo(motionBracketX, cylinderCenterY - 14);
+        ctx.lineTo(slideBarRightX, cylinderCenterY - 14);
+        ctx.moveTo(motionBracketX, cylinderCenterY + 14);
+        ctx.lineTo(slideBarRightX, cylinderCenterY + 14);
         ctx.stroke();
 
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(motionBracketX - 3, cylinderCenterY - 17, 6, 6);
+        ctx.fillRect(motionBracketX - 3, cylinderCenterY + 11, 6, 6);
+        ctx.fillRect(slideBarRightX - 3, cylinderCenterY - 17, 6, 6);
+        ctx.fillRect(slideBarRightX - 3, cylinderCenterY + 11, 6, 6);
+        ctx.restore();
+
+        // 7. Piston Rod & Crosshead
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 14, cylinderCenterY - cylinderHeight / 2 + 6, cylinderWidth - 12, cylinderHeight - 12, 1.5);
-        ctx.stroke();
-      } else if (state.livery === 'black') {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2.5;
+        ctx.moveTo(crossheadPin.x, cylinderCenterY);
+        ctx.lineTo(cylinderX + 28, cylinderCenterY);
         ctx.stroke();
 
-        ctx.strokeStyle = '#dc2626';
-        ctx.lineWidth = 1.5;
+        ctx.save();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 16, cylinderCenterY - cylinderHeight / 2 + 4, cylinderWidth - 8, cylinderHeight - 8, 2);
-        ctx.stroke();
-      } else if (state.livery === 'maroon') {
-        ctx.strokeStyle = '#000000';
-        ctx.lineWidth = 2.5;
+        ctx.roundRect(crossheadPin.x - 14, cylinderCenterY - 15, 28, 30, 2);
+        ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = '#caa24b';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(crossheadPin.x - 14, cylinderCenterY - 15, 28, 4);
+        ctx.fillRect(crossheadPin.x - 14, cylinderCenterY + 11, 28, 4);
+        ctx.restore();
+
+        // 8. Cylinder Block
+        ctx.fillStyle = liveryCfg.cylinderColor;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 18, cylinderCenterY - cylinderHeight / 2 + 2, cylinderWidth - 4, cylinderHeight - 4, 3);
-        ctx.stroke();
-      } else {
-        ctx.strokeStyle = '#e86227';
-        ctx.lineWidth = 1;
+        ctx.roundRect(cylinderX - 20, cylinderCenterY - cylinderHeight / 2, cylinderWidth, cylinderHeight, 4);
+        ctx.fill();
+
+        if (state.livery === 'blue') {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#050914';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 17, cylinderCenterY - cylinderHeight / 2 + 3, cylinderWidth - 6, cylinderHeight - 6, 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 14, cylinderCenterY - cylinderHeight / 2 + 6, cylinderWidth - 12, cylinderHeight - 12, 1.5);
+          ctx.stroke();
+        } else if (state.livery === 'black') {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 16, cylinderCenterY - cylinderHeight / 2 + 4, cylinderWidth - 8, cylinderHeight - 8, 2);
+          ctx.stroke();
+        } else if (state.livery === 'maroon') {
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#caa24b';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 18, cylinderCenterY - cylinderHeight / 2 + 2, cylinderWidth - 4, cylinderHeight - 4, 3);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#e86227';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#050a07';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 17, cylinderCenterY - cylinderHeight / 2 + 3, cylinderWidth - 6, cylinderHeight - 6, 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#e86227';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(cylinderX - 14, cylinderCenterY - cylinderHeight / 2 + 6, cylinderWidth - 12, cylinderHeight - 12, 1.5);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#0f1712';
+        ctx.fillRect(cylinderX + cylinderWidth - 25, cylinderCenterY - cylinderHeight / 2 + 2, 8, cylinderHeight - 4);
+        ctx.fillRect(cylinderX - 20, cylinderCenterY - cylinderHeight / 2 + 2, 6, cylinderHeight - 4);
+
+        // 9. Connecting Rod
+        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(crankPinMain.x + 2, crankPinMain.y + 2);
+        ctx.lineTo(crossheadPin.x + 2, crossheadPin.y + 2);
         ctx.stroke();
 
-        ctx.strokeStyle = '#050a07';
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 6.5;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 17, cylinderCenterY - cylinderHeight / 2 + 3, cylinderWidth - 6, cylinderHeight - 6, 2);
+        ctx.moveTo(crankPinMain.x, crankPinMain.y);
+        ctx.lineTo(crossheadPin.x, crossheadPin.y);
         ctx.stroke();
 
-        ctx.strokeStyle = '#e86227';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.roundRect(cylinderX - 14, cylinderCenterY - cylinderHeight / 2 + 6, cylinderWidth - 12, cylinderHeight - 12, 1.5);
+        ctx.moveTo(crankPinMain.x + 10, crankPinMain.y);
+        ctx.lineTo(crossheadPin.x - 10, crossheadPin.y);
         ctx.stroke();
+
+        ctx.fillStyle = '#a36f2b';
+        ctx.beginPath();
+        ctx.arc(crossheadPin.x, crossheadPin.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f1712';
+        ctx.beginPath();
+        ctx.arc(crossheadPin.x, crossheadPin.y, 2, 0, Math.PI * 2);
+        ctx.fill();
       }
-
-      ctx.fillStyle = '#0f1712';
-      ctx.fillRect(cylinderX + cylinderWidth - 25, cylinderCenterY - cylinderHeight / 2 + 2, 8, cylinderHeight - 4);
-      ctx.fillRect(cylinderX - 20, cylinderCenterY - cylinderHeight / 2 + 2, 6, cylinderHeight - 4);
-
-      // 9. Connecting Rod
-      ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(crankPinMain.x + 2, crankPinMain.y + 2);
-      ctx.lineTo(crossheadPin.x + 2, crossheadPin.y + 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 6.5;
-      ctx.beginPath();
-      ctx.moveTo(crankPinMain.x, crankPinMain.y);
-      ctx.lineTo(crossheadPin.x, crossheadPin.y);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(crankPinMain.x + 10, crankPinMain.y);
-      ctx.lineTo(crossheadPin.x - 10, crossheadPin.y);
-      ctx.stroke();
-
-      ctx.fillStyle = '#a36f2b';
-      ctx.beginPath();
-      ctx.arc(crossheadPin.x, crossheadPin.y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#0f1712';
-      ctx.beginPath();
-      ctx.arc(crossheadPin.x, crossheadPin.y, 2, 0, Math.PI * 2);
-      ctx.fill();
 
       ctx.restore();
 
@@ -2415,6 +2707,8 @@
 
     window.addEventListener('load', () => {
       buildSmithsDialMarkings();
+      updateLocoTriggerDisplay();
+      renderLocoDropdownList('');
       resizeCanvas();
       applyLivery('green');
       syncCadenceButtons();
