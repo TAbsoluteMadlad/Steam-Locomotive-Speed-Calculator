@@ -760,6 +760,22 @@
 
     </div>
 
+    <!-- Historical Benchmark Card (Underneath Cadence & Timing Deck) -->
+    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+        <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
+          Historical Operational Benchmarks
+        </h3>
+        <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">333 Typical · 500 Theoretical</span>
+      </div>
+      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
+        The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
+      </p>
+      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
+        333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
+      </p>
+    </section>
+
     <!-- Reasoning for Speed Restriction on Mainline -->
     <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2.5">
       <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
@@ -789,22 +805,6 @@
           <li>SR Bulleid Pacifics: 75mph</li>
         </ul>
       </div>
-    </section>
-
-    <!-- Historical Benchmark Card (Underneath Cadence & Timing Deck) -->
-    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-        <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
-          Historical Operational Benchmarks
-        </h3>
-        <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">333 Typical · 500 Theoretical</span>
-      </div>
-      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
-      </p>
-      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
-      </p>
     </section>
 
     <!-- Kinematic Motion Visualizer (Engineering Cross-Section) -->
@@ -941,7 +941,7 @@
             title: 'Passenger',
             items: [
               { id: 'gnr_sterling', powerClass: '', name: "GNR Stirling Single 4-2-2", diameter: 97, chuffs: 4, wheels: 1, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gnr_c1', powerClass: '4P', name: "GNR Class C1 Large Atlantic 4-4-2", diameter: 80, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gnr_c1', powerClass: '2P', name: "GNR Class C1 Large Atlantic 4-4-2", diameter: 80, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lner_b12', powerClass: '4P', name: "LNER Class B12 Claud Hamilton / GER S69", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_d49', powerClass: '4P', name: "LNER Class D49 Shire / Hunt", diameter: 80, chuffs: 6, wheels: 2, cylLabel: '3-Cyl', insideCyl: false },
               { id: 'lner_a3', powerClass: '7P', name: "LNER Class A3 / Flying Scotsman", diameter: 80, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
@@ -953,9 +953,9 @@
           {
             title: 'Mixed Traffic',
             items: [
-              { id: 'lner_k1', powerClass: '4MT', name: "LNER Class K1 Peppercorn Mogul", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'lner_k4', powerClass: '4MT', name: "LNER Class K4 Gresley Mogul", diameter: 62, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
               { id: 'lner_b1', powerClass: '5MT', name: "LNER Class B1 Thompson", diameter: 74, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_k1', powerClass: '6MT', name: "LNER Class K1 Peppercorn Mogul", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lner_k4', powerClass: '6MT', name: "LNER Class K4 Gresley Mogul", diameter: 62, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
               { id: 'lner_v2', powerClass: '6MT', name: "LNER Class V2 Green Arrow", diameter: 74, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false }
             ]
           },
@@ -963,15 +963,15 @@
             title: 'Freight',
             items: [
               { id: 'lner_y7', powerClass: '0F', name: "LNER Class Y7 NER H 0-4-0T", diameter: 37, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lner_j15', powerClass: '1F', name: "LNER Class J15 GER Y14", diameter: 57, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lner_j72', powerClass: '1F', name: "LNER Class J72 Joem", diameter: 49.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j15', powerClass: '2F', name: "LNER Class J15 GER Y14", diameter: 57, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_j21', powerClass: '2F', name: "LNER Class J21 NER C", diameter: 57, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_j36', powerClass: '2F', name: "LNER Class J36 NBR 18", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lner_j52', powerClass: '2F', name: "LNER Class J52 0-6-0ST", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j72', powerClass: '2F', name: "LNER Class J72 Joem", diameter: 49.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_j27', powerClass: '3F', name: "LNER Class J27 NER P3", diameter: 55, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lner_j52', powerClass: '3F', name: "LNER Class J52 0-6-0ST", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_j94', powerClass: '4F', name: "LNER Class J94 Hunslet Austerity", diameter: 51, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lner_q6', powerClass: '6F', name: "LNER Class Q6 NER T2", diameter: 55, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'lner_o4', powerClass: '8F', name: "LNER Class O4 Robinson 2-8-0", diameter: 56, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
+              { id: 'lner_o4', powerClass: '7F', name: "LNER Class O4 Robinson 2-8-0", diameter: 56, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
             ]
           }
         ]
@@ -988,8 +988,8 @@
               { id: 'lms_jubilee', powerClass: '6P', name: "LMS Jubilee Class 4-6-0", diameter: 81, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
               { id: 'lms_patriot', powerClass: '6P', name: "LMS Patriot Class 4-6-0", diameter: 81, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
               { id: 'lms_royalscot', powerClass: '7P', name: "LMS Royal Scot 4-6-0", diameter: 75, chuffs: 6, wheels: 3, cylLabel: '3-Cyl', insideCyl: false },
-              { id: 'lms_princessroyal', powerClass: '8P', name: "LMS Princess Royal Pacific", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false },
-              { id: 'lms_duchess', powerClass: '8P', name: "LMS Stanier Coronation / Duchess", diameter: 81, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false }
+              { id: 'lms_duchess', powerClass: '8P', name: "LMS Stanier Coronation / Duchess", diameter: 81, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false },
+              { id: 'lms_princessroyal', powerClass: '8P', name: "LMS Princess Royal Pacific", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false }
             ]
           },
           {
@@ -1001,8 +1001,8 @@
               { id: 'lms_fowler_264t', powerClass: '4MT', name: "LMS Fowler 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lms_ivatt4mt', powerClass: '4MT', name: "LMS Ivatt Class 4MT 'Flying Pig' 2-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lms_stanier4mt', powerClass: '4MT', name: "LMS Stanier 4MT 2-6-4T", diameter: 69, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'lms_crab', powerClass: '5MT', name: "LMS Hughes/Fowler 'Crab' 2-6-0", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lms_black5', powerClass: '5MT', name: "LMS Stanier 'Black Five' 4-6-0", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'lms_crab', powerClass: '5MT', name: "LMS Hughes/Fowler 'Crab' 2-6-0", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lms_mogul', powerClass: '5MT', name: "LMS Stanier Mogul 2-6-0", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
             ]
           },
@@ -1011,14 +1011,14 @@
             items: [
               { id: 'hr_jonesgoods', powerClass: '', name: "Highland Railway Jones Goods 4-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lyr_pug', powerClass: '0F', name: "L&YR 'Pug' Class 21 0-4-0ST", diameter: 37, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'lnwr_coaltank', powerClass: '1F', name: "LNWR Webb Coal Tank 0-6-2T", diameter: 53.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'mr_1f', powerClass: '1F', name: "Midland Railway 1F / Half-Cab 0-6-0T", diameter: 50, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lyr_23', powerClass: '2F', name: "L&YR Class 23 'Ironclad' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lms_2f', powerClass: '2F', name: "LMS Fowler 2F 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lnwr_coaltank', powerClass: '2F', name: "LNWR Webb Coal Tank 0-6-2T", diameter: 53.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lyr_23', powerClass: '2F', name: "L&YR Class 23 'Ironclad' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'cr_812', powerClass: '3F', name: "Caledonian Railway 812 Class 0-6-0", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lyr_27', powerClass: '3F', name: "L&YR Class 27 / 28 'Aspinall' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'lms_jinty', powerClass: '3F', name: "LMS Fowler 3F 'Jinty' 0-6-0T", diameter: 55, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lms_3f_tender', powerClass: '3F', name: "LMS Fowler 3F 'Jinty' Tender 0-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lms_jinty', powerClass: '3F', name: "LMS Fowler 3F 'Jinty' 0-6-0T", diameter: 55, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lyr_27', powerClass: '3F', name: "L&YR Class 27 / 28 'Aspinall' 0-6-0", diameter: 61, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lms_4f', powerClass: '4F', name: "LMS Fowler 4F 0-6-0", diameter: 63, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lnwr_superd', powerClass: '7F', name: "LNWR 'Super D' G2A 0-8-0", diameter: 51.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'sdjr_7f', powerClass: '7F', name: "S&DJR 7F 2-8-0", diameter: 55, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
@@ -1035,8 +1035,9 @@
             items: [
               { id: 'gwr_cityoftruro', powerClass: '', name: "GWR 3700 City Class 'City of Truro'", diameter: 80.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'gwr_1400', powerClass: '1P', name: "GWR 1400 Class Auto-Tank", diameter: 62, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'gwr_dukedog', powerClass: '3P', name: "GWR 3200 / 'Dukedog' Class", diameter: 68.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'gwr_saint', powerClass: '5P', name: "GWR 2900 Saint Class", diameter: 80.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_6400', powerClass: '2P', name: "GWR 6400 Class Auto-Pannier", diameter: 56, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_dukedog', powerClass: '2P', name: "GWR 3200 / 'Dukedog' Class", diameter: 68.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_saint', powerClass: '4P', name: "GWR 2900 Saint Class", diameter: 80.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'gwr_castle', powerClass: '7P', name: "GWR 4073 Castle Class", diameter: 80.5, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false },
               { id: 'gwr_king', powerClass: '8P', name: "GWR 6000 King Class", diameter: 78, chuffs: 4, wheels: 3, cylLabel: '4-Cyl', insideCyl: false }
             ]
@@ -1044,28 +1045,27 @@
           {
             title: 'Mixed Traffic',
             items: [
-              { id: 'gwr_6400', powerClass: '2MT', name: "GWR 6400 Class Auto-Pannier", diameter: 56, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'gwr_largeprairie', powerClass: '4MT', name: "GWR 4100 / 5101 / 6100 'Large Prairie'", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4500', powerClass: '3MT', name: "GWR 4500 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_4575', powerClass: '3MT', name: "GWR 4575 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'gwr_4300', powerClass: '4MT', name: "GWR 4300 Mogul", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_4500', powerClass: '4MT', name: "GWR 4500 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_4575', powerClass: '4MT', name: "GWR 4575 'Small Prairie'", diameter: 55.5, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_hall', powerClass: '5MT', name: "GWR 4900 Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_largeprairie', powerClass: '4MT', name: "GWR 4100 / 5101 / 6100 'Large Prairie'", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_5600', powerClass: '5MT', name: "GWR 5600 Class 0-6-2T", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'gwr_grange', powerClass: '5MT', name: "GWR 6800 Grange Class", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_modhall', powerClass: '5MT', name: "GWR 6959 Modified Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_manor', powerClass: '5MT', name: "GWR 7800 Manor Class", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
+              { id: 'gwr_hall', powerClass: '5MT', name: "GWR 4900 Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_manor', powerClass: '5MT', name: "GWR 7800 Manor Class", diameter: 68, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_modhall', powerClass: '5MT', name: "GWR 6959 Modified Hall Class", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
             ]
           },
           {
             title: 'Freight',
             items: [
-              { id: 'gwr_1361', powerClass: '2F', name: "GWR 1361 Class 0-6-0ST", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_1366', powerClass: '2F', name: "GWR 1366 Class 0-6-0PT", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_1361', powerClass: '0F', name: "GWR 1361 Class 0-6-0ST", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'gwr_1366', powerClass: '1F', name: "GWR 1366 Class 0-6-0PT", diameter: 40, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'gwr_7400', powerClass: '2F', name: "GWR 7400 Class Pannier", diameter: 56, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'gwr_pannier', powerClass: '3F', name: "GWR 5700 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'gwr_8750', powerClass: '3F', name: "GWR 8750 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'gwr_5600', powerClass: '5F', name: "GWR 5600 Class 0-6-2T", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_pannier', powerClass: '3F', name: "GWR 5700 Class Pannier Tank", diameter: 52, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'gwr_4200', powerClass: '7F', name: "GWR 4200 / 5205 Class 2-8-0T", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'gwr_2800', powerClass: '8F', name: "GWR 2800 / 2884 Class 2-8-0", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'gwr_4200', powerClass: '8F', name: "GWR 4200 / 5205 Class 2-8-0T", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'gwr_7200', powerClass: '8F', name: "GWR 7200 Class 2-8-2T", diameter: 55.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false }
             ]
           }
@@ -1081,6 +1081,7 @@
               { id: 'lswr_beattie', powerClass: '0P', name: "LSWR Beattie Well Tank 0-4-4WT", diameter: 66.5, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'lswr_adams', powerClass: '1P', name: "LSWR Adams Radial Tank 4-4-2T", diameter: 67, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'secr_h', powerClass: '1P', name: "SECR H Class 0-4-4T", diameter: 66, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lbscr_e4', powerClass: '2P', name: "LB&SCR E4 Class 0-6-2T", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lswr_m7', powerClass: '2P', name: "LSWR M7 Class 0-4-4T", diameter: 67, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'lswr_t9', powerClass: '3P', name: "LSWR T9 'Greyhound' 4-4-0", diameter: 79, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'sr_kingarthur', powerClass: '5P', name: "SR King Arthur / N15 4-6-0", diameter: 79, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
@@ -1093,7 +1094,6 @@
           {
             title: 'Mixed Traffic',
             items: [
-              { id: 'lbscr_e4', powerClass: '2MT', name: "LB&SCR E4 Class 0-6-2T", diameter: 60, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'sr_nclass', powerClass: '4MT', name: "SR Maunsell N Class Mogul", diameter: 66, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'sr_uclass', powerClass: '4MT', name: "SR Maunsell U Class Mogul", diameter: 72, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false }
             ]
@@ -1101,8 +1101,8 @@
           {
             title: 'Freight',
             items: [
-              { id: 'lswr_b4', powerClass: '0F', name: "LSWR B4 Class 0-4-0T", diameter: 44, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'secr_p', powerClass: '0F', name: "SECR P Class 0-6-0T", diameter: 45, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
+              { id: 'lswr_b4', powerClass: '1F', name: "LSWR B4 Class 0-4-0T", diameter: 44, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'secr_o1', powerClass: '1F', name: "SECR O1 Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'secr_c', powerClass: '2F', name: "SECR C Class 0-6-0", diameter: 62, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'sr_usa', powerClass: '3F', name: "SR USA Class 0-6-0T / Vulcan", diameter: 53, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: false },
@@ -1164,8 +1164,8 @@
               { id: 'ind_mw', powerClass: '', name: "Manning Wardle 0-6-0ST", diameter: 38, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'ind_peckett', powerClass: '', name: "Peckett 0-4-0ST / 0-6-0ST", diameter: 38, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'ind_rsh', powerClass: '', name: "Robert Stephenson & Hawthorns", diameter: 42, chuffs: 4, wheels: 2, cylLabel: '2-Cyl', insideCyl: false },
-              { id: 'wd_austerity', powerClass: '4F', name: "Hunslet 'Austerity' 0-6-0ST", diameter: 51, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
-              { id: 'usatc_s160', powerClass: '8F', name: "USATC S160 2-8-0", diameter: 57, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'usatc_s160', powerClass: '', name: "USATC S160 2-8-0", diameter: 57, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
+              { id: 'wd_austerity', powerClass: '', name: "Hunslet 'Austerity' 0-6-0ST", diameter: 51, chuffs: 4, wheels: 3, cylLabel: '2-Cyl', insideCyl: true },
               { id: 'wd_280', powerClass: '8F', name: "WD 'Longmoor' Austerity 2-8-0", diameter: 56.5, chuffs: 4, wheels: 4, cylLabel: '2-Cyl', insideCyl: false },
               { id: 'wd_2100', powerClass: '8F', name: "WD Austerity 2-10-0", diameter: 62, chuffs: 4, wheels: 5, cylLabel: '2-Cyl', insideCyl: false }
             ]
