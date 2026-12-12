@@ -186,14 +186,14 @@
   </header>
 
   <!-- Main Body Content -->
-  <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 flex-1 space-y-4 sm:space-y-6">
+  <main class="max-w-7xl mx-auto w-full px-2.5 sm:px-6 py-3 sm:py-5 flex-1 space-y-3 sm:space-y-4">
 
     <!-- Welcome & Origins Story Section -->
-    <section class="rounded-xl p-4 sm:p-6 br-lined-panel space-y-2.5 sm:space-y-3">
-      <h2 class="text-base sm:text-lg font-bold text-br-cream tracking-wide flex items-center gap-2">
+    <section class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-2 sm:space-y-3">
+      <h2 class="text-sm sm:text-lg font-bold text-br-cream tracking-wide flex items-center gap-2">
         Welcome to the British Railways Steam Locomotive Speed Calculator!
       </h2>
-      <div class="space-y-2.5 text-xs sm:text-sm text-br-creammuted leading-relaxed">
+      <div class="space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed">
         <p>
           This tool was born out of a game development challenge back in 2023, while developing a heritage railway game on Rec Room(RIP). To make the wheel animations match the speed of the train, I needed a reliable way to match wheel rotation to train speed. That sparked a simple, once-niche formula that works just as well for estimating real-world steam locomotive speeds on the tracks today as it does in simulations.
         </p>
@@ -204,8 +204,8 @@
     </section>
 
     <!-- Information & Guide Section: How to find Speed by Vision & Sound -->
-    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-2.5 gap-1" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+    <section class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-3 sm:space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-2 gap-1" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
         <h2 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
           How to Calculate Locomotive Speed & Wheel RPM
         </h2>
@@ -213,10 +213,10 @@
       </div>
 
       <!-- Explanatory Text Columns -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs leading-relaxed text-br-cream">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4 text-xs leading-relaxed text-br-cream">
         <!-- Visual Method -->
-        <div class="br-inner-box p-3.5 sm:p-4 rounded-lg border space-y-2">
-          <h3 class="font-bold text-sm text-br-cream">
+        <div class="br-inner-box p-2.5 sm:p-4 rounded-lg border space-y-1.5 sm:space-y-2">
+          <h3 class="font-bold text-xs sm:text-sm text-br-cream">
             How to find the speed visually
           </h3>
           <p class="text-br-creammuted">
@@ -225,14 +225,14 @@
           <p class="text-br-creammuted">
             Get a BPM counter, and that is the RPM of the driving wheel. To translate that wheel RPM into speed, select the locomotive you're currently trying to find the speed of on the Locomotive Class dropdown box, and it will automatically find the wheel diameter of the selected locomotive and translate the wheel RPM into speed using the wheel diameter.
           </p>
-          <p class="text-xs font-medium pt-1" style="color: var(--theme-accent);">
+          <p class="text-[11px] sm:text-xs font-medium pt-0.5 sm:pt-1" style="color: var(--theme-accent);">
             You can do this below with the RPM Tapper or the <code class="font-mono">[R]</code> key.
           </p>
         </div>
 
         <!-- Sound Method -->
-        <div class="br-inner-box p-3.5 sm:p-4 rounded-lg border space-y-2">
-          <h3 class="font-bold text-sm text-br-cream">
+        <div class="br-inner-box p-2.5 sm:p-4 rounded-lg border space-y-1.5 sm:space-y-2">
+          <h3 class="font-bold text-xs sm:text-sm text-br-cream">
             How to find the speed by sound
           </h3>
           <p class="text-br-creammuted">
@@ -241,19 +241,19 @@
           <p class="text-br-creammuted">
             Then you need to listen out for its chuffs. Every steam locomotive exhaust has a certain beat to it, and it is what gives it its signature chuff chuff chuff noise.
           </p>
-          <ul class="list-disc list-inside space-y-1 text-br-creammuted pl-1">
+          <ul class="list-disc list-inside space-y-1 text-br-creammuted pl-0.5 sm:pl-1">
             <li>With a 2 or 4-cylinder locomotive, there will be 4 chuffs in 1 wheel rotation, so all you need to do is find how frequently it chuffs and tap on a BPM counter (or, in this case, the RPM counter below) for every 1st chuff out of the 4 you will hear.</li>
             <li>With 3-cylinder locomotives, there will be 6 chuffs in 1 wheel rotation; the same process is done as before, except you will need to count for every 6 chuffs instead of 4. Once you find how frequently it chuffs, as before, tap on a BPM counter for every 1st chuff out of the 6 you will hear.</li>
             <li>With the SR Lord Nelson Class, there will be 8 chuffs in 1 wheel rotation, giving an unmistakable rapid, syncopated rhythm. As before, tap the RPM counter for every 1st chuff out of the 8 you hear (although it might be hard to destignuish at high speeds).</li>
           </ul>
-          <p class="text-xs font-medium pt-1" style="color: var(--theme-accent);">
+          <p class="text-[11px] sm:text-xs font-medium pt-0.5 sm:pt-1" style="color: var(--theme-accent);">
             You can do this below with the Exhaust Beat Tapper or the <code class="font-mono">[C]</code> key or [Space].
           </p>
         </div>
       </div>
 
       <!-- Inverted High-Resolution Technical Diagram (Rods & Big Ends) -->
-      <div class="br-inner-box p-3.5 sm:p-4 rounded-lg border space-y-2.5">
+      <div class="br-inner-box p-2.5 sm:p-4 rounded-lg border space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-br-cream uppercase tracking-wide">Steam Locomotive Rods, Bearings, & Wheels Diagram</span>
         </div>
@@ -381,10 +381,10 @@
     </section>
 
     <!-- Top Row: Preset & Unit Configuration -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4">
       
       <!-- Preset Select (8 Cols) -->
-      <div class="md:col-span-8 rounded-xl p-3.5 sm:p-4 br-lined-panel space-y-2">
+      <div class="md:col-span-8 rounded-xl p-3 sm:p-4 br-lined-panel space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <label id="locoDropdownLabel" class="text-xs font-bold text-br-cream uppercase tracking-wider">
             Locomotive Class Selection (Preserved UK Standard Gauge)
@@ -396,7 +396,7 @@
         <div id="locoDropdownWrapper" class="relative">
           <button type="button" id="locoDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="locoDropdownLabel"
             class="br-input w-full border rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none font-medium flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span id="locoTriggerContent" class="flex items-center gap-2 min-w-0 truncate">
+            <span id="locoTriggerContent" class="flex items-center gap-2 min-w-0 flex-1">
               <!-- Populated by JS -->
             </span>
             <i id="locoDropdownChevron" class="fa-solid fa-chevron-down text-[11px] text-br-creammuted shrink-0 transition-transform duration-150"></i>
@@ -421,7 +421,7 @@
       </div>
 
       <!-- Wheel Diameter Input (4 Cols) -->
-      <div class="md:col-span-4 rounded-xl p-3.5 sm:p-4 br-lined-panel space-y-2">
+      <div class="md:col-span-4 rounded-xl p-3 sm:p-4 br-lined-panel space-y-2">
         <div class="flex items-center justify-between">
           <label id="diaLabel" for="wheelDiameterInput" class="text-xs font-bold text-br-cream uppercase tracking-wider">
             Wheel Diameter
@@ -458,102 +458,111 @@
     </div>
 
     <!-- Cadence Buttons: 4, 6 & 8 Chuffs Per Revolution -->
-    <div class="rounded-xl p-3.5 sm:p-5 br-lined-panel space-y-3">
+    <div class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-2 sm:space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <h2 class="text-xs font-bold text-br-cream uppercase tracking-wider">
           Chuffs Per Revolution (Cylinder Configuration)
         </h2>
         <span class="text-[11px] sm:text-xs text-br-creammuted font-mono">Standard British Railways 2, 3, or 4 cylinder layout</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <button data-chuffs="4" class="chuff-mode-btn cadence-active text-left p-3.5 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer shadow-md">
-          <div class="cadence-title text-base sm:text-xl font-bold font-mono tracking-tight text-br-cream mb-1">4 Chuffs / Rev</div>
-          <div class="cadence-desc text-xs text-br-cream leading-relaxed">Standard 2 & 4 Cylinder Engines (BR Standards, Black 5, Castle, King, Hall, 8F, 9F, Tanks)</div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <button data-chuffs="4" class="chuff-mode-btn cadence-active text-left p-2.5 sm:p-4 rounded-xl border transition-all duration-200 cursor-pointer shadow-md">
+          <div class="cadence-title text-xs sm:text-xl font-bold font-mono tracking-tight text-br-cream mb-1">4 Chuffs / Rev</div>
+          <div class="cadence-desc text-[10px] sm:text-xs text-br-cream leading-tight sm:leading-relaxed">Standard 2 & 4 Cylinder Engines (BR Standards, Black 5, Castle, King, Hall, 8F, 9F, Tanks)</div>
         </button>
 
-        <button data-chuffs="6" class="chuff-mode-btn text-left p-3.5 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer" style="background-color: var(--theme-inner-box); border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-          <div class="cadence-title text-base sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1">6 Chuffs / Rev</div>
-          <div class="cadence-desc text-xs text-br-creammuted leading-relaxed">3-Cylinder Engines (LNER A4 Pacific, A3 Flying Scotsman, SR Merchant Navy, Schools, Royal Scot)</div>
+        <button data-chuffs="6" class="chuff-mode-btn text-left p-2.5 sm:p-4 rounded-xl border transition-all duration-200 cursor-pointer" style="background-color: var(--theme-inner-box); border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <div class="cadence-title text-xs sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1">6 Chuffs / Rev</div>
+          <div class="cadence-desc text-[10px] sm:text-xs text-br-creammuted leading-tight sm:leading-relaxed">3-Cylinder Engines (LNER A4 Pacific, A3 Flying Scotsman, SR Merchant Navy, Schools, Royal Scot)</div>
         </button>
 
-        <button data-chuffs="8" class="chuff-mode-btn text-left p-3.5 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer sm:col-span-2 lg:col-span-1" style="background-color: var(--theme-inner-box); border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-          <div class="cadence-title text-base sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1">8 Chuffs / Rev</div>
-          <div class="cadence-desc text-xs text-br-creammuted leading-relaxed">4-Cylinder 135-degree offset (SR Lord Nelson Class, rapid syncopated exhaust beat)</div>
+        <button data-chuffs="8" class="chuff-mode-btn text-left p-2.5 sm:p-4 rounded-xl border transition-all duration-200 cursor-pointer" style="background-color: var(--theme-inner-box); border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <div class="cadence-title text-xs sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1">8 Chuffs / Rev</div>
+          <div class="cadence-desc text-[10px] sm:text-xs text-br-creammuted leading-tight sm:leading-relaxed">4-Cylinder 135-degree offset (SR Lord Nelson Class, rapid syncopated exhaust beat)</div>
         </button>
       </div>
     </div>
 
     <!-- Middle Row: Interactive Tap Deck & Speed Readout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
 
       <!-- Left Column: The Dual Tap Deck (Chuff BPM vs Wheel RPM) (7 Cols) -->
-      <div class="lg:col-span-7 rounded-xl p-4 sm:p-5 br-lined-panel space-y-4 sm:space-y-5">
+      <div class="lg:col-span-7 rounded-xl p-3 sm:p-4 br-lined-panel space-y-3 sm:space-y-4">
         
-        <!-- Header -->
-        <div class="border-b pb-2.5 sm:pb-3" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-          <h2 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wide">Cadence & Timing Deck</h2>
-          <p class="text-[11px] sm:text-xs text-br-creammuted">Tap either individual exhaust chuffs or full wheel revolutions</p>
+        <!-- Header & Keep Speed / Keep RPM Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2 sm:pb-3" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wide">Cadence & Timing Deck</h2>
+            <p class="text-[11px] sm:text-xs text-br-creammuted">Tap either individual exhaust chuffs or full wheel revolutions</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] text-br-creammuted font-semibold">On Loco/Wheel Change:</span>
+            <div class="br-inner-box flex rounded p-0.5 border text-[10px]">
+              <button type="button" id="lockSpeedBtn" class="px-2 py-0.5 rounded font-bold transition cursor-pointer" style="background-color: var(--theme-secondary); color: #fff;">Keep Speed</button>
+              <button type="button" id="lockRpmBtn" class="px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer">Keep RPM</button>
+            </div>
+          </div>
         </div>
 
         <!-- The Two Tap Buttons Side-by-Side -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
           
           <!-- Tap 1: TAP CHUFF (BPM) -->
-          <div class="br-inner-box p-3.5 sm:p-4 rounded-xl border flex flex-col justify-between space-y-2.5 sm:space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-br-cream uppercase tracking-wider">Tap Chuff (BPM)</span>
-              <span id="chuffTapCount" class="text-[11px] font-mono text-br-creammuted">0 taps</span>
+          <div class="br-inner-box p-2.5 sm:p-4 rounded-xl border flex flex-col justify-between space-y-2 sm:space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-xs font-bold text-br-cream uppercase tracking-wider">Tap Chuff (BPM)</span>
+              <span id="chuffTapCount" class="text-[10px] sm:text-[11px] font-mono text-br-creammuted shrink-0">0 taps</span>
             </div>
 
-            <div class="text-center py-1">
-              <div id="displayChuffBpm" class="text-3xl font-mono font-bold numerals-br">480</div>
-              <div class="text-[11px] text-br-creammuted uppercase">Chuffs per Minute</div>
+            <div class="text-center py-0.5 sm:py-1">
+              <div id="displayChuffBpm" class="text-2xl sm:text-3xl font-mono font-bold numerals-br">480</div>
+              <div class="text-[10px] sm:text-[11px] text-br-creammuted uppercase">Chuffs per Minute</div>
             </div>
 
-            <button id="tapChuffBtn" class="tap-btn w-full py-3 sm:py-3.5 px-4 rounded-lg bg-br-cream hover:bg-white text-br-deepest font-bold text-xs sm:text-sm shadow-md flex items-center justify-center select-none cursor-pointer transition border" style="border-color: var(--theme-outer-border);">
+            <button id="tapChuffBtn" class="tap-btn w-full py-2.5 sm:py-3.5 px-2 sm:px-4 rounded-lg bg-br-cream hover:bg-white text-br-deepest font-bold text-[11px] sm:text-sm shadow-md flex items-center justify-center select-none cursor-pointer transition border" style="border-color: var(--theme-outer-border);">
               TAP EXHAUST BEAT
             </button>
-            <div class="text-center text-[10px] text-br-creammuted">Shortcut: Press [Space] or [C]</div>
+            <div class="text-center text-[9px] sm:text-[10px] text-br-creammuted">Shortcut: Press [Space] or [C]</div>
           </div>
 
           <!-- Tap 2: TAP WHEEL RPM -->
-          <div class="br-inner-box p-3.5 sm:p-4 rounded-xl border flex flex-col justify-between space-y-2.5 sm:space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-br-creammuted uppercase tracking-wider">Tap Wheel (RPM)</span>
-              <span id="rpmTapCount" class="text-[11px] font-mono text-br-creammuted">0 taps</span>
+          <div class="br-inner-box p-2.5 sm:p-4 rounded-xl border flex flex-col justify-between space-y-2 sm:space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-xs font-bold text-br-creammuted uppercase tracking-wider">Tap Wheel (RPM)</span>
+              <span id="rpmTapCount" class="text-[10px] sm:text-[11px] font-mono text-br-creammuted shrink-0">0 taps</span>
             </div>
 
-            <div class="text-center py-1">
-              <div id="displayWheelRpmVal" class="text-3xl font-mono font-bold numerals-br">120</div>
-              <div class="text-[11px] text-br-creammuted uppercase">Revolutions per Minute</div>
+            <div class="text-center py-0.5 sm:py-1">
+              <div id="displayWheelRpmVal" class="text-2xl sm:text-3xl font-mono font-bold numerals-br">120</div>
+              <div class="text-[10px] sm:text-[11px] text-br-creammuted uppercase">Revolutions per Minute</div>
             </div>
 
-            <button id="tapRpmBtn" class="tap-btn w-full py-3 sm:py-3.5 px-4 rounded-lg bg-br-creammuted hover:bg-white text-br-deepest font-bold text-xs sm:text-sm shadow-md flex items-center justify-center select-none cursor-pointer transition border" style="border-color: var(--theme-outer-border);">
+            <button id="tapRpmBtn" class="tap-btn w-full py-2.5 sm:py-3.5 px-2 sm:px-4 rounded-lg bg-br-creammuted hover:bg-white text-br-deepest font-bold text-[11px] sm:text-sm shadow-md flex items-center justify-center select-none cursor-pointer transition border" style="border-color: var(--theme-outer-border);">
               TAP 1 FULL WHEEL REV
             </button>
-            <div class="text-center text-[10px] text-br-creammuted">Shortcut: Press [R]</div>
+            <div class="text-center text-[9px] sm:text-[10px] text-br-creammuted">Shortcut: Press [R]</div>
           </div>
 
         </div>
 
         <!-- Manual Direct Inputs -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1 text-xs">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1 text-[10px] sm:text-xs">
           <div>
-            <label for="directRpmInput" class="block font-semibold text-br-creammuted mb-1">Direct Wheel RPM</label>
+            <label for="directRpmInput" class="block font-semibold text-br-creammuted mb-1 leading-tight">Direct Wheel RPM</label>
             <input type="number" id="directRpmInput" min="0" max="600" step="1" value="117"
-              class="br-input w-full border rounded-lg px-2.5 py-1.5 font-mono focus:outline-none">
+              class="br-input w-full border rounded-lg px-2 sm:px-2.5 py-1.5 font-mono focus:outline-none">
           </div>
 
           <div>
-            <label for="directChuffInput" class="block font-semibold text-br-creammuted mb-1">Direct Chuff CPM / BPM</label>
+            <label for="directChuffInput" class="block font-semibold text-br-creammuted mb-1 leading-tight">Direct Chuff CPM / BPM</label>
             <input type="number" id="directChuffInput" min="0" max="2400" step="1" value="468"
-              class="br-input w-full border rounded-lg px-2.5 py-1.5 font-mono focus:outline-none">
+              class="br-input w-full border rounded-lg px-2 sm:px-2.5 py-1.5 font-mono focus:outline-none">
           </div>
 
           <div>
-            <label for="targetSpeedInput" class="block font-semibold text-br-creammuted mb-1">Target Speed (Sets RPM)</label>
+            <label for="targetSpeedInput" class="block font-semibold text-br-creammuted mb-1 leading-tight">Target Speed (Sets RPM)</label>
             <input type="number" id="targetSpeedInput" min="0" max="140" step="0.5" value="25.0"
-              class="br-input w-full border rounded-lg px-2.5 py-1.5 font-mono focus:outline-none">
+              class="br-input w-full border rounded-lg px-2 sm:px-2.5 py-1.5 font-mono focus:outline-none">
           </div>
         </div>
 
@@ -570,7 +579,7 @@
 
         <!-- Big Red Reset Button -->
         <div>
-          <button id="resetTapsBtn" class="w-full py-3.5 sm:py-4 px-4 rounded-xl bg-red-700 hover:bg-red-600 active:bg-red-800 text-white font-bold text-xs sm:text-sm border-2 border-red-500/80 shadow-lg tracking-wider uppercase transition duration-150 cursor-pointer">
+          <button id="resetTapsBtn" class="w-full py-2.5 sm:py-3.5 px-4 rounded-xl bg-red-700 hover:bg-red-600 active:bg-red-800 text-white font-bold text-xs sm:text-sm border-2 border-red-500/80 shadow-lg tracking-wider uppercase transition duration-150 cursor-pointer">
             RESET TAP COUNTERS
           </button>
         </div>
@@ -578,11 +587,11 @@
       </div>
 
       <!-- Right Column: Speedometer Readout & Cadence Telemetry (5 Cols) -->
-      <div class="lg:col-span-5 rounded-xl p-4 sm:p-6 br-lined-panel flex flex-col justify-between space-y-4 sm:space-y-6">
+      <div class="lg:col-span-5 rounded-xl p-3 sm:p-4 br-lined-panel flex flex-col justify-between space-y-3 sm:space-y-4">
         
         <div>
           <!-- Header, Mode Toggle and Speed Unit Selector -->
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 sm:pb-3" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2 sm:pb-3" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-br-cream uppercase tracking-wider">Speed Readout</span>
               <div class="br-inner-box flex rounded p-0.5 border text-[10px]">
@@ -600,18 +609,18 @@
           </div>
 
           <!-- Giant Digital Speed Display (Default) -->
-          <div id="digitalSpeedView" class="my-6 sm:my-8 text-center">
-            <div id="mainSpeedDisplay" class="font-bold text-6xl sm:text-8xl numerals-br tracking-tight leading-none">
+          <div id="digitalSpeedView" class="my-4 sm:my-6 text-center">
+            <div id="mainSpeedDisplay" class="font-bold text-5xl sm:text-8xl numerals-br tracking-tight leading-none">
               25.0
             </div>
-            <div id="mainSpeedUnitDisplay" class="text-xs sm:text-sm font-bold tracking-widest text-br-cream uppercase mt-3 sm:mt-4">
+            <div id="mainSpeedUnitDisplay" class="text-xs sm:text-sm font-bold tracking-widest text-br-cream uppercase mt-2 sm:mt-4">
               MILES PER HOUR (MPH)
             </div>
           </div>
 
           <!-- Authentic British Railways Smiths 0-100 MPH Speedometer View -->
-          <div id="smithsDialView" class="hidden my-3 flex items-center justify-center">
-            <svg id="smithsSpeedoSvg" viewBox="0 0 360 360" class="w-full max-w-[290px] sm:max-w-[320px] h-auto drop-shadow-2xl select-none" xmlns="http://www.w3.org/2000/svg">
+          <div id="smithsDialView" class="hidden my-2 sm:my-3 flex items-center justify-center">
+            <svg id="smithsSpeedoSvg" viewBox="0 0 360 360" class="w-full max-w-[260px] sm:max-w-[320px] h-auto drop-shadow-2xl select-none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <!-- Cast-iron painted outer flange -->
                 <radialGradient id="smithsFlangeGrad" cx="42%" cy="38%" r="65%">
@@ -730,26 +739,26 @@
         </div>
 
         <!-- Telemetry Data Cards -->
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 text-left">
-          <div class="br-inner-box p-2.5 sm:p-3 rounded-lg border">
+        <div class="grid grid-cols-2 gap-2 sm:gap-3 text-left">
+          <div class="br-inner-box p-2 sm:p-3 rounded-lg border">
             <div class="text-[10px] sm:text-[11px] text-br-creammuted">Exhaust Rate</div>
             <div id="statChuffSec" class="text-sm sm:text-base font-mono font-bold text-br-cream mt-0.5">8.00 chuffs/s</div>
             <div id="statChuffMin" class="text-[10px] text-br-creammuted font-mono">480 chuffs/min</div>
           </div>
 
-          <div class="br-inner-box p-2.5 sm:p-3 rounded-lg border">
+          <div class="br-inner-box p-2 sm:p-3 rounded-lg border">
             <div class="text-[10px] sm:text-[11px] text-br-creammuted">Revolutions</div>
             <div id="statRevSec" class="text-sm sm:text-base font-mono font-bold text-br-cream mt-0.5">2.00 rev/s (Hz)</div>
             <div id="statSecRev" class="text-[10px] text-br-creammuted font-mono">0.50 s / revolution</div>
           </div>
 
-          <div class="br-inner-box p-2.5 sm:p-3 rounded-lg border">
+          <div class="br-inner-box p-2 sm:p-3 rounded-lg border">
             <div id="statEquivLabel" class="text-[10px] sm:text-[11px] text-br-creammuted">Metric Equivalent</div>
             <div id="statKmh" class="text-xs sm:text-sm font-mono font-bold text-br-cream mt-0.5">41.4 km/h</div>
             <div id="statMs" class="text-[10px] text-br-creammuted font-mono">11.5 m/s</div>
           </div>
 
-          <div class="br-inner-box p-2.5 sm:p-3 rounded-lg border">
+          <div class="br-inner-box p-2 sm:p-3 rounded-lg border">
             <div class="text-[10px] sm:text-[11px] text-br-creammuted">Distance per Turn</div>
             <div id="statDistanceTurn" class="text-xs sm:text-sm font-mono font-bold text-br-cream mt-0.5">18.85 ft</div>
             <div id="statDistanceTurnM" class="text-[10px] text-br-creammuted font-mono">5.75 metres</div>
@@ -760,56 +769,59 @@
 
     </div>
 
-    <!-- Historical Benchmark Card (Underneath Cadence & Timing Deck) -->
-    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-        <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
-          Historical Operational Benchmarks
-        </h3>
-        <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">333 Typical · 500 Theoretical</span>
-      </div>
-      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
-      </p>
-      <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
-      </p>
-    </section>
+    <!-- Benchmarks & Mainline Speed Restriction (Equal-width side-by-side) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+      <!-- Historical Benchmark Card -->
+      <section class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 border-b pb-1.5 sm:pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
+            Historical Operational Benchmarks
+          </h3>
+          <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">333 Typical · 500 Theoretical</span>
+        </div>
+        <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
+          The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
+        </p>
+        <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
+          333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
+        </p>
+      </section>
 
-    <!-- Reasoning for Speed Restriction on Mainline -->
-    <section class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-2.5">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-        <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
-          Reasoning for Speed Restriction on Mainline
-        </h3>
-        <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">75 MPH Mainline Limit</span>
-      </div>
-      <div class="space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed">
-        <p>
-          The reason steam locomotives don't run at speeds above 75mph on the mainline without special approval is because of wear and tear and safety, especially when you're dealing with possibly 120+ tons of locomotive.
-        </p>
-        <p>
-          Operators of steam locomotives on the mainline limit their locomotive to just under the 333 RPM average (if they can help it) and aim for something lower, not incredibly low so they can still try to keep up with modern traffic, but so they can balance the two: not cause wear and tear, but still keep up with the traffic of the railway.
-        </p>
-        <p>
-          That is why you see locomotives such as these running at the following speed:
-        </p>
-        <ul class="list-disc list-inside space-y-1 pl-1 text-br-cream/90">
-          <li>LMS 5MT "Black Five": 60mph; 75mph if double-heading</li>
-          <li>LMS 6P "Jubilee": 75mph</li>
-          <li>LMS 8F: 45mph</li>
-          <li>LNER A3 &amp; A4: 75mph</li>
-          <li>LNER B1: 60mph</li>
-          <li>GWR 7P "Castle": 75mph</li>
-          <li>GWR 8P "King": 75mph (although the Kings are close to 333 RPM at 75mph)</li>
-          <li>SR Bulleid Pacifics: 75mph</li>
-        </ul>
-      </div>
-    </section>
+      <!-- Reasoning for Speed Restriction on Mainline -->
+      <section class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 border-b pb-1.5 sm:pb-2" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+          <h3 class="text-xs sm:text-sm font-bold text-br-cream uppercase tracking-wider">
+            Reasoning for Speed Restriction on Mainline
+          </h3>
+          <span class="text-[10px] sm:text-[11px] text-br-creammuted font-mono">75 MPH Mainline Limit</span>
+        </div>
+        <div class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed">
+          <p>
+            The reason steam locomotives don't run at speeds above 75mph on the mainline without special approval is because of wear and tear and safety, especially when you're dealing with possibly 120+ tons of locomotive.
+          </p>
+          <p>
+            Operators of steam locomotives on the mainline limit their locomotive to just under the 333 RPM average (if they can help it) and aim for something lower, not incredibly low so they can still try to keep up with modern traffic, but so they can balance the two: not cause wear and tear, but still keep up with the traffic of the railway.
+          </p>
+          <p>
+            That is why you see locomotives such as these running at the following speed:
+          </p>
+          <ul class="list-disc list-inside space-y-0.5 sm:space-y-1 pl-0.5 sm:pl-1 text-br-cream/90">
+            <li>LMS 5MT "Black Five": 60mph; 75mph if double-heading</li>
+            <li>LMS 6P "Jubilee": 75mph</li>
+            <li>LMS 8F: 45mph</li>
+            <li>LNER A3 &amp; A4: 75mph</li>
+            <li>LNER B1: 60mph</li>
+            <li>GWR 7P "Castle": 75mph</li>
+            <li>GWR 8P "King": 75mph (although the Kings are close to 333 RPM at 75mph)</li>
+            <li>SR Bulleid Pacifics: 75mph</li>
+          </ul>
+        </div>
+      </section>
+    </div>
 
     <!-- Kinematic Motion Visualizer (Engineering Cross-Section) -->
-    <div class="rounded-xl p-4 sm:p-5 br-lined-panel space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="rounded-xl p-3 sm:p-4 br-lined-panel space-y-2.5 sm:space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center flex-wrap gap-2 sm:gap-4">
           <h2 class="text-xs sm:text-base font-bold text-br-cream">
             Motion Visualizer
@@ -853,7 +865,7 @@
       </div>
 
       <!-- Canvas Box -->
-      <div class="relative w-full h-[280px] sm:h-[400px] rounded-lg border overflow-hidden shadow-inner" style="background-color: var(--theme-body-bg); border-color: color-mix(in srgb, var(--theme-secondary) 40%, transparent);">
+      <div class="relative w-full h-[230px] sm:h-[380px] rounded-lg border overflow-hidden shadow-inner" style="background-color: var(--theme-body-bg); border-color: color-mix(in srgb, var(--theme-secondary) 40%, transparent);">
         <canvas id="kinematicCanvas" class="w-full h-full block"></canvas>
 
         <!-- Overlay Dimension Indicator -->
@@ -1191,6 +1203,7 @@
       livery: 'black',
       diameterInches: 72,
       unitMode: 'inches',
+      lockModeOnLocoChange: 'speed', // 'speed' or 'rpm'
       speedDisplayMode: 'number', // 'number' or 'dial'
       speedMph: 25.0,
       wheelRpm: 117,
@@ -1248,6 +1261,8 @@
     const directChuffInput = document.getElementById('directChuffInput');
     const targetSpeedInput = document.getElementById('targetSpeedInput');
     const wheelRpmSlider = document.getElementById('wheelRpmSlider');
+    const lockSpeedBtn = document.getElementById('lockSpeedBtn');
+    const lockRpmBtn = document.getElementById('lockRpmBtn');
 
     const mainSpeedDisplay = document.getElementById('mainSpeedDisplay');
     const mainSpeedUnitDisplay = document.getElementById('mainSpeedUnitDisplay');
@@ -1369,9 +1384,36 @@
         soundToggleBtn.style.backgroundColor = 'color-mix(in srgb, ' + cfg.accent + ' 25%, transparent)';
       }
       syncInsideCylButton();
+      setLockModeOnLocoChange(state.lockModeOnLocoChange);
       setUnitMode(state.unitMode);
       setSpeedDisplayMode(state.speedDisplayMode);
     }
+
+    function setLockModeOnLocoChange(mode) {
+      state.lockModeOnLocoChange = mode;
+      const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
+
+      if (mode === 'rpm') {
+        lockRpmBtn.style.backgroundColor = cfg.secondary;
+        lockRpmBtn.style.color = '#ffffff';
+        lockRpmBtn.className = 'px-2 py-0.5 rounded font-bold transition cursor-pointer';
+
+        lockSpeedBtn.style.backgroundColor = 'transparent';
+        lockSpeedBtn.style.color = '#d5cca7';
+        lockSpeedBtn.className = 'px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer';
+      } else {
+        lockSpeedBtn.style.backgroundColor = cfg.secondary;
+        lockSpeedBtn.style.color = '#ffffff';
+        lockSpeedBtn.className = 'px-2 py-0.5 rounded font-bold transition cursor-pointer';
+
+        lockRpmBtn.style.backgroundColor = 'transparent';
+        lockRpmBtn.style.color = '#d5cca7';
+        lockRpmBtn.className = 'px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer';
+      }
+    }
+
+    lockSpeedBtn.addEventListener('click', () => setLockModeOnLocoChange('speed'));
+    lockRpmBtn.addEventListener('click', () => setLockModeOnLocoChange('rpm'));
 
     function syncInsideCylButton() {
       const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
@@ -1420,7 +1462,7 @@
         ? `<span class="text-[11px] font-mono text-br-creammuted hidden sm:inline shrink-0">(${preset.diameter} in · ${preset.cylLabel})</span>`
         : '';
 
-      locoTriggerContent.innerHTML = `${logoHtml}${powerHtml}<span class="truncate text-br-cream">${preset.name}</span>${specHtml}`;
+      locoTriggerContent.innerHTML = `${logoHtml}${powerHtml}<span class="whitespace-normal sm:truncate leading-snug text-br-cream">${preset.name}</span>${specHtml}`;
     }
 
     function renderTrafficIconHtml(title) {
@@ -1467,11 +1509,11 @@
             const remIn = (item.diameter % 12).toFixed(1).replace('.0', '');
 
             const itemHtml = `<button type="button" role="option" aria-selected="${isSelected}" data-loco-id="${item.id}"
-              class="loco-option-item w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition cursor-pointer ${isSelected ? 'loco-option-active' : ''}">
+              class="loco-option-item w-full px-3 py-2 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 transition cursor-pointer ${isSelected ? 'loco-option-active' : ''}">
               <span class="flex items-center gap-2 min-w-0">
                 ${renderCompanyLogoHtml(group.company, 'item')}
                 ${powerBadge}
-                <span class="text-xs sm:text-sm text-br-cream truncate font-medium">${item.name}</span>
+                <span class="text-xs sm:text-sm text-br-cream whitespace-normal sm:truncate leading-snug font-medium">${item.name}</span>
               </span>
               <span class="text-[10px] font-mono text-br-creammuted shrink-0 whitespace-nowrap">${item.diameter} in (${ft}ft ${remIn}in) · ${item.cylLabel} · ${item.chuffs} chuffs/rev</span>
             </button>`;
@@ -1907,9 +1949,17 @@
     function updateCalculations(source = null) {
       const diameterInches = state.diameterInches;
 
-      if (source === 'preset' || source === 'targetSpeed' || source === 'diameterChange') {
+      if (source === 'targetSpeed') {
         if (diameterInches > 0) {
           state.wheelRpm = Math.max(0, Math.min(600, Math.round((state.speedMph * 63360) / (Math.PI * diameterInches * 60))));
+        }
+      } else if (source === 'preset' || source === 'diameterChange') {
+        if (state.lockModeOnLocoChange === 'speed') {
+          if (diameterInches > 0) {
+            state.wheelRpm = Math.max(0, Math.min(600, Math.round((state.speedMph * 63360) / (Math.PI * diameterInches * 60))));
+          }
+        } else {
+          state.speedMph = (state.wheelRpm * Math.PI * diameterInches * 60) / 63360;
         }
       } else {
         state.speedMph = (state.wheelRpm * Math.PI * diameterInches * 60) / 63360;
@@ -2085,14 +2135,14 @@
           btn.style.background = cfg.panelBg;
           btn.style.borderColor = cfg.accent;
           btn.style.boxShadow = `0 0 0 2px color-mix(in srgb, ${cfg.secondary} 60%, transparent)`;
-          if (title) title.className = 'cadence-title text-base sm:text-xl font-bold font-mono tracking-tight text-br-cream mb-1';
-          if (desc) desc.className = 'cadence-desc text-xs text-br-cream leading-relaxed';
+          if (title) title.className = 'cadence-title text-xs sm:text-xl font-bold font-mono tracking-tight text-br-cream mb-1';
+          if (desc) desc.className = 'cadence-desc text-[10px] sm:text-xs text-br-cream leading-tight sm:leading-relaxed';
         } else {
           btn.style.background = cfg.innerBox;
           btn.style.borderColor = `color-mix(in srgb, ${cfg.secondary} 30%, transparent)`;
           btn.style.boxShadow = 'none';
-          if (title) title.className = 'cadence-title text-base sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1';
-          if (desc) desc.className = 'cadence-desc text-xs text-br-creammuted leading-relaxed';
+          if (title) title.className = 'cadence-title text-xs sm:text-xl font-bold font-mono tracking-tight text-br-creammuted mb-1';
+          if (desc) desc.className = 'cadence-desc text-[10px] sm:text-xs text-br-creammuted leading-tight sm:leading-relaxed';
         }
       });
     }
