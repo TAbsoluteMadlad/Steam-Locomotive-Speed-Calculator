@@ -116,7 +116,7 @@
     /* Cadence selector styling */
     .cadence-active {
       background: var(--theme-panel-bg);
-      border-color: var(--theme-accent) !important;
+      border-color: var(--theme-accent);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-secondary) 60%, transparent);
     }
 
@@ -207,6 +207,30 @@
 
   <!-- Main Body Content -->
   <main class="max-w-7xl mx-auto w-full px-2.5 sm:px-6 py-2.5 sm:py-5 flex-1 space-y-2.5 sm:space-y-4">
+
+    <!-- Introduction & Origins Story -->
+    <details class="mobile-accordion rounded-xl br-lined-panel" open>
+      <summary class="p-2.5 sm:p-4 cursor-pointer select-none flex items-center justify-between gap-2">
+        <h2 class="text-xs sm:text-base font-bold text-br-cream tracking-wide">
+          Introduction to the British Railways Steam Locomotive Speed Calculator
+        </h2>
+        <span class="inline-flex items-center gap-1.5 text-[10px] text-br-creammuted font-mono shrink-0">
+          <span class="sm:hidden">About</span>
+          <i class="fa-solid fa-chevron-down accordion-chevron text-[11px] transition-transform duration-150"></i>
+        </span>
+      </summary>
+      <div class="px-2.5 pb-2.5 sm:px-4 sm:pb-4 space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed border-t pt-2.5" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
+        <div class="flex justify-center pb-1">
+          <img src="RecRoom.png" alt="Rec Room Heritage Railway Game" class="w-full max-w-md sm:max-w-lg max-h-64 sm:max-h-72 object-contain rounded-lg border shadow-md" style="border-color: color-mix(in srgb, var(--theme-secondary) 50%, transparent);" onerror="this.style.display='none'">
+        </div>
+        <p>
+          This tool was born out of a game development challenge back in 2023, while developing a heritage railway game on Rec Room (RIP). To make the wheel animations match the speed of the train, I needed a reliable way to match wheel rotation to train speed. That sparked a simple, once-niche formula that works just as well for estimating real-world steam locomotive speeds on the tracks today as it does in simulations.
+        </p>
+        <p>
+          Rather than keeping the technique under wraps, I’ve shared it here so fellow enthusiasts, modellers, and gamers can easily calculate a locomotive’s true speed in just a few quick steps.
+        </p>
+      </div>
+    </details>
 
     <!-- 1. Top Row: Locomotive Class & Wheel Diameter Configuration -->
     <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4">
@@ -647,31 +671,7 @@
     </section>
 
     <!-- 4. Reference & Reading Sections (Logical Narrative Order, Collapsible on Mobile) -->
-    <!-- 4a. Introduction & Origins Story -->
-    <details class="mobile-accordion rounded-xl br-lined-panel" open>
-      <summary class="p-2.5 sm:p-4 cursor-pointer select-none flex items-center justify-between gap-2">
-        <h2 class="text-xs sm:text-base font-bold text-br-cream tracking-wide">
-          Introduction to the British Railways Steam Locomotive Speed Calculator
-        </h2>
-        <span class="inline-flex items-center gap-1.5 text-[10px] text-br-creammuted font-mono shrink-0">
-          <span class="sm:hidden">About</span>
-          <i class="fa-solid fa-chevron-down accordion-chevron text-[11px] transition-transform duration-150"></i>
-        </span>
-      </summary>
-      <div class="px-2.5 pb-2.5 sm:px-4 sm:pb-4 space-y-2 text-xs sm:text-sm text-br-creammuted leading-relaxed border-t pt-2.5" style="border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);">
-        <div class="flex justify-center pb-1">
-          <img src="RecRoom.png" alt="Rec Room Heritage Railway Game" class="w-full max-w-md sm:max-w-lg max-h-64 sm:max-h-72 object-contain rounded-lg border shadow-md" style="border-color: color-mix(in srgb, var(--theme-secondary) 50%, transparent);" onerror="this.style.display='none'">
-        </div>
-        <p>
-          This tool was born out of a game development challenge back in 2023, while developing a heritage railway game on Rec Room (RIP). To make the wheel animations match the speed of the train, I needed a reliable way to match wheel rotation to train speed. That sparked a simple, once-niche formula that works just as well for estimating real-world steam locomotive speeds on the tracks today as it does in simulations.
-        </p>
-        <p>
-          Rather than keeping the technique under wraps, I’ve shared it here so fellow enthusiasts, modellers, and gamers can easily calculate a locomotive’s true speed in just a few quick steps.
-        </p>
-      </div>
-    </details>
-
-    <!-- 4b. Field Guide: How to Calculate Speed Visually & By Sound + Diagram -->
+    <!-- 4a. Field Guide: How to Calculate Speed Visually & By Sound + Diagram -->
     <details class="mobile-accordion rounded-xl br-lined-panel" open>
       <summary class="p-2.5 sm:p-4 cursor-pointer select-none flex items-center justify-between gap-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-3 flex-1 min-w-0">
@@ -852,7 +852,7 @@
             The average rpm of a steam locomotives wheels in steam days was usually seen as 333, and theoretical rpm was 500 (This is not always the case, don't expect that most locomotives can reach high speeds because of these RPM figures).
           </p>
           <p class="text-xs sm:text-sm text-br-creammuted leading-relaxed">
-            333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously approached during Mallard's 1938 world record run at approximately 504 RPM).
+            333 RPM represented sustained, efficient main-line express passenger running, while 500 RPM pushed the absolute boundary of mechanical stress (famously surpassed during Mallard's 1938 world record run at approximately 529 RPM).
           </p>
         </div>
       </details>
@@ -2178,8 +2178,11 @@
         const c = parseInt(btn.dataset.chuffs, 10);
         const title = btn.querySelector('.cadence-title');
         const desc = btn.querySelector('.cadence-desc');
+        const isActive = c === state.chuffsPerRev;
 
-        if (c === state.chuffsPerRev) {
+        btn.classList.toggle('cadence-active', isActive);
+
+        if (isActive) {
           btn.style.background = cfg.panelBg;
           btn.style.borderColor = cfg.accent;
           btn.style.boxShadow = `0 0 0 2px color-mix(in srgb, ${cfg.secondary} 60%, transparent)`;
