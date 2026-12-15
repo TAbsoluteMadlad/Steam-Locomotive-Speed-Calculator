@@ -3319,18 +3319,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Reversing Shaft & Lifting Arm
-          const revShaftX = trunnionX - 18 * scaleFactor;
-          const revShaftY = trunnionY - 22 * scaleFactor;
-          const liftArmEndX = trunnionX + 4 * scaleFactor;
-          const liftArmEndY = trunnionY - 20 * scaleFactor;
-          drawSteelRod(revShaftX, revShaftY, liftArmEndX, liftArmEndY, 3.2, '#64748b');
-          const liftAttachX = diePos.x + (combTop.x - diePos.x) * 0.16;
-          const liftAttachY = diePos.y + (combTop.y - diePos.y) * 0.16;
-          drawSteelRod(liftArmEndX, liftArmEndY, liftAttachX, liftAttachY, 2.4, '#94a3b8');
-          drawPin(revShaftX, revShaftY, 3.6, false);
-          drawPin(liftArmEndX, liftArmEndY, 2.4, false);
-
           // Curved Slotted Expansion Link
           ctx.save();
           ctx.translate(trunnionX, trunnionY);
@@ -3440,14 +3428,6 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
-          const reachEndX = weighPivot.x - 15 * scaleFactor;
-          const reachEndY = weighPivot.y - 5 * scaleFactor;
-          drawSteelRod(weighPivot.x, weighPivot.y, reachEndX, reachEndY, 2.8, '#475569');
-          drawSteelRod(weighPivot.x, weighPivot.y, liftPivot.x, liftPivot.y, 3.4, '#64748b');
-          drawSteelRod(liftPivot.x, liftPivot.y, linkMidX, linkMidY, 2.4, '#94a3b8');
-          drawPin(weighPivot.x, weighPivot.y, 3.8, false);
-          drawPin(liftPivot.x, liftPivot.y, 2.5, false);
-
           ctx.save();
           ctx.lineCap = 'round';
           ctx.strokeStyle = '#cbd5e1';
@@ -3512,7 +3492,6 @@
 
           drawPin(stephTop.x, stephTop.y, 3.0, true);
           drawPin(stephBot.x, stephBot.y, 3.0, false);
-          drawPin(linkMidX, linkMidY, 2.5, true);
           ctx.restore();
         }
       }
