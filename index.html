@@ -181,6 +181,12 @@
 
       <!-- Quick Audio, Canvas & Livery Controls -->
       <div class="flex items-center flex-wrap gap-1.5 sm:gap-2 text-xs">
+        <!-- Simple / Advanced Mode Toggle -->
+        <div class="br-inner-box flex items-center gap-1 border p-0.5 rounded">
+          <button type="button" id="uiModeSimpleBtn" class="px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs font-bold transition cursor-pointer" style="background-color: var(--theme-secondary); color: #fff;">Simple</button>
+          <button type="button" id="uiModeAdvancedBtn" class="px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs text-br-creammuted hover:text-white transition cursor-pointer">Advanced</button>
+        </div>
+
         <!-- Livery Theme Selector -->
         <div class="br-inner-box flex items-center gap-1.5 border px-2 py-1 sm:px-2.5 sm:py-1.5 rounded">
           <label for="liverySelect" class="text-br-creammuted select-none font-bold text-[11px] sm:text-xs">Livery:</label>
@@ -235,8 +241,8 @@
     <!-- 1. Top Row: Locomotive Class & Wheel Diameter Configuration -->
     <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4">
       
-      <!-- Preset Select (8 Cols) -->
-      <div class="md:col-span-8 rounded-xl p-2.5 sm:p-4 br-lined-panel space-y-1.5 sm:space-y-2">
+      <!-- Preset Select (8 Cols in Advanced, 12 Cols in Simple) -->
+      <div id="locoSelectPanel" class="md:col-span-8 rounded-xl p-2.5 sm:p-4 br-lined-panel space-y-1.5 sm:space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-1">
           <label id="locoDropdownLabel" class="text-[11px] sm:text-xs font-bold text-br-cream uppercase tracking-wider">
             Locomotive Class Selection (Preserved UK Standard Gauge)
@@ -244,19 +250,15 @@
           <span class="text-[10px] sm:text-[11px] text-br-cream font-mono font-semibold" id="presetStatsBadge">72 in (6ft 0in) · 4 chuffs/rev</span>
         </div>
 
-        <!-- Custom Interactive Locomotive Dropdown -->
+        <!-- Custom Searchable Locomotive Dropdown with Company Logos & Power Classes -->
         <div id="locoDropdownWrapper" class="relative">
           <button type="button" id="locoDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="locoDropdownLabel"
-            class="br-input w-full border rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none font-medium flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span id="locoTriggerContent" class="flex items-center gap-2 min-w-0 flex-1">
-              <!-- Populated by JS -->
-            </span>
+            class="br-input w-full border rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none font-medium flex items-center justify-between gap-2 text-left cursor-pointer transition">
+            <span id="locoTriggerContent" class="flex items-center gap-2 min-w-0 flex-1"></span>
             <i id="locoDropdownChevron" class="fa-solid fa-chevron-down text-[11px] text-br-creammuted shrink-0 transition-transform duration-150"></i>
           </button>
 
-          <!-- Dropdown Menu -->
           <div id="locoDropdownMenu" role="listbox" class="hidden loco-dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl border z-40 overflow-hidden">
-            <!-- Search / Filter Input -->
             <div class="p-2 border-b" style="border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">
               <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-[11px] text-br-creammuted pointer-events-none"></i>
@@ -264,16 +266,13 @@
                   class="br-input w-full border rounded-lg pl-8 pr-3 py-1.5 text-xs focus:outline-none">
               </div>
             </div>
-            <!-- Scrollable Options Container -->
-            <div id="locoDropdownList" class="max-h-80 sm:max-h-96 overflow-y-auto divide-y divide-white/5">
-              <!-- Populated by JS -->
-            </div>
+            <div id="locoDropdownList" class="max-h-80 sm:max-h-96 overflow-y-auto divide-y divide-white/5"></div>
           </div>
         </div>
       </div>
 
-      <!-- Wheel Diameter Input (4 Cols) -->
-      <div class="md:col-span-4 rounded-xl p-2.5 sm:p-4 br-lined-panel space-y-1.5 sm:space-y-2">
+      <!-- Wheel Diameter & Tyre Mode Input (4 Cols, Advanced Mode Only) -->
+      <div id="wheelDiaPanel" class="md:col-span-4 rounded-xl p-2.5 sm:p-4 br-lined-panel space-y-1.5 sm:space-y-2">
         <div class="flex items-center justify-between gap-1">
           <label id="diaLabel" for="wheelDiameterInput" class="text-[11px] sm:text-xs font-bold text-br-cream uppercase tracking-wider">
             Wheel Diameter (Ft + In)
@@ -286,23 +285,38 @@
         </div>
 
         <!-- Single Numeric Field (Inches / Metric) -->
-        <div id="singleDiaInputContainer" class="hidden relative">
-          <input type="number" id="wheelDiameterInput" step="0.5" min="20" max="115" value="72"
-            class="br-input w-full border rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold">
-          <span id="unitSuffix" class="absolute right-3 top-2 sm:top-2.5 text-xs text-br-creammuted font-mono">in</span>
+        <div id="singleDiaInputContainer" class="hidden">
+          <div class="br-input border rounded-lg flex items-center overflow-hidden focus-within:ring-2" style="--tw-ring-color: var(--theme-focus-ring);">
+            <input type="number" id="wheelDiameterInput" step="0.5" min="20" max="115" value="72"
+              class="w-full min-w-0 bg-transparent px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold text-br-cream">
+            <span id="unitSuffix" class="px-2.5 py-1.5 sm:py-2 text-xs text-br-creammuted font-mono font-bold border-l shrink-0 select-none bg-black/25" style="border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">in</span>
+          </div>
         </div>
 
         <!-- Dual Input Fields (Feet + Inches Mode) -->
         <div id="dualDiaInputContainer" class="grid grid-cols-2 gap-2">
-          <div class="relative">
+          <div class="br-input border rounded-lg flex items-center overflow-hidden focus-within:ring-2" style="--tw-ring-color: var(--theme-focus-ring);">
             <input type="number" id="wheelDiaFtInput" min="1" max="9" step="1" value="6"
-              class="br-input w-full border rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold">
-            <span class="absolute right-3 top-2 sm:top-2.5 text-xs text-br-creammuted font-mono">ft</span>
+              class="w-full min-w-0 bg-transparent px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold text-br-cream">
+            <span class="px-2 py-1.5 sm:py-2 text-xs text-br-creammuted font-mono font-bold border-l shrink-0 select-none bg-black/25" style="border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">ft</span>
           </div>
-          <div class="relative">
+          <div class="br-input border rounded-lg flex items-center overflow-hidden focus-within:ring-2" style="--tw-ring-color: var(--theme-focus-ring);">
             <input type="number" id="wheelDiaInInput" min="0" max="11.875" step="0.5" value="0"
-              class="br-input w-full border rounded-lg px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold">
-            <span class="absolute right-3 top-2 sm:top-2.5 text-xs text-br-creammuted font-mono">in</span>
+              class="w-full min-w-0 bg-transparent px-2.5 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base font-mono focus:outline-none font-bold text-br-cream">
+            <span class="px-2 py-1.5 sm:py-2 text-xs text-br-creammuted font-mono font-bold border-l shrink-0 select-none bg-black/25" style="border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">in</span>
+          </div>
+        </div>
+
+        <!-- Wheel Tyre Wear / Thickness Mode (Advanced) -->
+        <div class="pt-1 border-t space-y-1" style="border-color: color-mix(in srgb, var(--theme-secondary) 25%, transparent);">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-bold text-br-creammuted uppercase tracking-wider">Wheel Tyre Mode</span>
+            <span id="tyreThicknessNote" class="font-mono text-br-cream/90">3.0" New (0")</span>
+          </div>
+          <div class="br-inner-box grid grid-cols-3 rounded p-0.5 border text-[10px] gap-0.5">
+            <button type="button" id="tyreModeNewBtn" class="px-1.5 py-1 rounded font-bold transition cursor-pointer" style="background-color: var(--theme-secondary); color: #fff;">New</button>
+            <button type="button" id="tyreModeHalfBtn" class="px-1.5 py-1 rounded text-br-creammuted hover:text-white transition cursor-pointer">Half-Worn</button>
+            <button type="button" id="tyreModeMinBtn" class="px-1.5 py-1 rounded text-br-creammuted hover:text-white transition cursor-pointer">Last Turn</button>
           </div>
         </div>
       </div>
@@ -336,6 +350,7 @@
             <select id="valveGearSelect" class="bg-transparent text-br-cream font-mono font-bold text-[10px] sm:text-xs focus:outline-none cursor-pointer">
               <option value="walschaerts" selected>Walschaerts</option>
               <option value="stephenson">Stephenson</option>
+              <option value="caprotti">British-Caprotti</option>
               <option value="none">Simple (None)</option>
             </select>
           </div>
@@ -397,10 +412,10 @@
           </div>
 
           <!-- Fully Detailed British Railways Smiths 0-100 MPH Speedometer & Telemetry -->
-          <div class="grid grid-cols-12 lg:grid-cols-1 gap-2.5 items-center">
+          <div class="grid grid-cols-12 lg:grid-cols-1 gap-2.5 items-center flex-1">
             <!-- Authentic Fully Detailed British Railways Smiths 0-100 MPH Speedometer -->
-            <div class="col-span-5 sm:col-span-5 lg:col-span-1 flex items-center justify-center">
-              <svg id="smithsSpeedoSvg" viewBox="0 0 360 360" class="w-full max-w-[140px] sm:max-w-[190px] lg:max-w-[230px] h-auto drop-shadow-2xl select-none" xmlns="http://www.w3.org/2000/svg">
+            <div id="smithsDialContainer" class="col-span-5 sm:col-span-5 lg:col-span-1 flex items-center justify-center">
+              <svg id="smithsSpeedoSvg" viewBox="0 0 360 360" class="w-full max-w-[140px] sm:max-w-[190px] lg:max-w-[230px] h-auto drop-shadow-2xl select-none transition-all duration-200" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <!-- Cast-iron painted outer flange -->
                   <radialGradient id="smithsFlangeGrad" cx="42%" cy="38%" r="65%">
@@ -518,7 +533,7 @@
             </div>
 
             <!-- Telemetry Data Cards (2x2 Grid beside dial on phone, below dial on desktop) -->
-            <div class="col-span-7 sm:col-span-7 lg:col-span-1 grid grid-cols-2 gap-1.5 sm:gap-2 text-left">
+            <div id="telemetryCardsGrid" class="col-span-7 sm:col-span-7 lg:col-span-1 grid grid-cols-2 gap-1.5 sm:gap-2 text-left">
               <div class="p-1.5 sm:p-2 rounded border" style="background-color: var(--theme-body-bg); border-color: color-mix(in srgb, var(--theme-secondary) 35%, transparent);">
                 <div class="text-[9px] sm:text-[10px] text-br-creammuted leading-tight">Exhaust Rate</div>
                 <div id="statChuffSec" class="text-[11px] sm:text-xs font-mono font-bold text-br-cream mt-0.5 leading-tight">8.00 beats/s</div>
@@ -567,7 +582,7 @@
       </div>
 
       <!-- Chuffs Per Revolution Selector (3 Equal Columns) -->
-      <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+      <div id="chuffButtonsGrid" class="grid grid-cols-3 gap-1.5 sm:gap-3">
         <button data-chuffs="4" class="chuff-mode-btn cadence-active text-center sm:text-left p-2 sm:p-3 rounded-xl border transition-all duration-200 cursor-pointer shadow-md">
           <div class="cadence-title text-xs sm:text-lg font-bold font-mono tracking-tight text-br-cream">4 Chuffs / Rev</div>
           <div class="text-[10px] text-br-creammuted sm:hidden mt-0.5">2 &amp; 4-Cyl</div>
@@ -1216,6 +1231,8 @@
 
     // --- State Object ---
     const state = {
+      uiMode: 'simple', // 'simple' or 'advanced'
+      tyreMode: 'new',    // 'new', 'half', or 'min'
       selectedPresetId: 'lms_black5',
       livery: 'black',
       diameterInches: 72,
@@ -1225,7 +1242,7 @@
       wheelRpm: 117,
       chuffsPerRev: 4,
       drivingWheelPairs: 3,
-      valveGearMode: 'walschaerts', // 'walschaerts', 'stephenson', or 'none'
+      valveGearMode: 'walschaerts', // 'walschaerts', 'stephenson', 'caprotti', or 'none'
       insideCylinders: false,
       speedUnit: 'mph',
       playbackSpeed: 1.0,
@@ -1238,6 +1255,17 @@
       rpmResetTimer: null
     };
 
+    const TYRE_MODES = {
+      new:  { label: 'New',       note: '3.0" New (0")',        deltaInches: 0,    rimWidth: 5.5 },
+      half: { label: 'Half-Worn', note: '2.25" Half (-1.5")',   deltaInches: -1.5, rimWidth: 4.0 },
+      min:  { label: 'Last Turn', note: '1.5" Min (-3.0")',     deltaInches: -3.0, rimWidth: 2.5 }
+    };
+
+    function getEffectiveDiameterInches() {
+      const cfg = TYRE_MODES[state.tyreMode] || TYRE_MODES.new;
+      return Math.max(12, state.diameterInches + cfg.deltaInches);
+    }
+
     function formatFeetInches(inches) {
       const ft = Math.floor(inches / 12);
       const remIn = (inches % 12).toFixed(1).replace('.0', '');
@@ -1245,6 +1273,19 @@
     }
 
     // --- DOM Elements ---
+    const uiModeSimpleBtn = document.getElementById('uiModeSimpleBtn');
+    const uiModeAdvancedBtn = document.getElementById('uiModeAdvancedBtn');
+    const locoSelectPanel = document.getElementById('locoSelectPanel');
+    const wheelDiaPanel = document.getElementById('wheelDiaPanel');
+    const tyreThicknessNote = document.getElementById('tyreThicknessNote');
+    const tyreModeNewBtn = document.getElementById('tyreModeNewBtn');
+    const tyreModeHalfBtn = document.getElementById('tyreModeHalfBtn');
+    const tyreModeMinBtn = document.getElementById('tyreModeMinBtn');
+    const smithsDialContainer = document.getElementById('smithsDialContainer');
+    const smithsSpeedoSvg = document.getElementById('smithsSpeedoSvg');
+    const telemetryCardsGrid = document.getElementById('telemetryCardsGrid');
+    const chuffButtonsGrid = document.getElementById('chuffButtonsGrid');
+
     const locoDropdownWrapper = document.getElementById('locoDropdownWrapper');
     const locoDropdownTrigger = document.getElementById('locoDropdownTrigger');
     const locoTriggerContent = document.getElementById('locoTriggerContent');
@@ -1407,7 +1448,86 @@
       syncInsideCylButton();
       setLockModeOnLocoChange(state.lockModeOnLocoChange);
       setUnitMode(state.unitMode);
+      setUiMode(state.uiMode);
+      setTyreMode(state.tyreMode, false);
     }
+
+    function setUiMode(mode) {
+      state.uiMode = mode;
+      const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
+      const isSimple = mode === 'simple';
+
+      if (isSimple) {
+        uiModeSimpleBtn.style.backgroundColor = cfg.secondary;
+        uiModeSimpleBtn.style.color = '#ffffff';
+        uiModeSimpleBtn.className = 'px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs font-bold transition cursor-pointer';
+        uiModeAdvancedBtn.style.backgroundColor = 'transparent';
+        uiModeAdvancedBtn.style.color = '#d5cca7';
+        uiModeAdvancedBtn.className = 'px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs text-br-creammuted hover:text-white transition cursor-pointer';
+      } else {
+        uiModeAdvancedBtn.style.backgroundColor = cfg.secondary;
+        uiModeAdvancedBtn.style.color = '#ffffff';
+        uiModeAdvancedBtn.className = 'px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs font-bold transition cursor-pointer';
+        uiModeSimpleBtn.style.backgroundColor = 'transparent';
+        uiModeSimpleBtn.style.color = '#d5cca7';
+        uiModeSimpleBtn.className = 'px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs text-br-creammuted hover:text-white transition cursor-pointer';
+      }
+
+      // Toggle Wheel Diameter box & expand Locomotive Class box
+      wheelDiaPanel.classList.toggle('hidden', isSimple);
+      locoSelectPanel.classList.toggle('md:col-span-12', isSimple);
+      locoSelectPanel.classList.toggle('md:col-span-8', !isSimple);
+
+      // Toggle Chuff Buttons
+      chuffButtonsGrid.classList.toggle('hidden', isSimple);
+
+      // Toggle Telemetry Cards & enlarge Smiths Dial in Simple mode
+      telemetryCardsGrid.classList.toggle('hidden', isSimple);
+      if (isSimple) {
+        smithsDialContainer.className = 'col-span-12 lg:col-span-1 flex items-center justify-center py-2';
+        smithsSpeedoSvg.className = 'w-full max-w-[240px] sm:max-w-[290px] lg:max-w-[330px] h-auto drop-shadow-2xl select-none transition-all duration-200';
+      } else {
+        smithsDialContainer.className = 'col-span-5 sm:col-span-5 lg:col-span-1 flex items-center justify-center';
+        smithsSpeedoSvg.className = 'w-full max-w-[140px] sm:max-w-[190px] lg:max-w-[230px] h-auto drop-shadow-2xl select-none transition-all duration-200';
+      }
+      setTimeout(resizeCanvas, 20);
+    }
+
+    function setTyreMode(mode, recalculate = true) {
+      state.tyreMode = TYRE_MODES[mode] ? mode : 'new';
+      const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
+      const tyreCfg = TYRE_MODES[state.tyreMode];
+
+      tyreThicknessNote.textContent = tyreCfg.note;
+      const tyreBtns = [
+        { btn: tyreModeNewBtn, id: 'new' },
+        { btn: tyreModeHalfBtn, id: 'half' },
+        { btn: tyreModeMinBtn, id: 'min' }
+      ];
+      tyreBtns.forEach(({ btn, id }) => {
+        if (id === state.tyreMode) {
+          btn.style.backgroundColor = cfg.secondary;
+          btn.style.color = '#ffffff';
+          btn.className = 'px-1.5 py-1 rounded font-bold transition cursor-pointer';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = '#d5cca7';
+          btn.className = 'px-1.5 py-1 rounded text-br-creammuted hover:text-white transition cursor-pointer';
+        }
+      });
+
+      if (recalculate) {
+        updateCalculations('diameterChange');
+      }
+      const effDia = getEffectiveDiameterInches();
+      presetStatsBadge.textContent = `${formatFeetInches(parseFloat(effDia.toFixed(1)))} · ${state.chuffsPerRev} chuffs/rev`;
+    }
+
+    uiModeSimpleBtn.addEventListener('click', () => setUiMode('simple'));
+    uiModeAdvancedBtn.addEventListener('click', () => setUiMode('advanced'));
+    tyreModeNewBtn.addEventListener('click', () => setTyreMode('new'));
+    tyreModeHalfBtn.addEventListener('click', () => setTyreMode('half'));
+    tyreModeMinBtn.addEventListener('click', () => setTyreMode('min'));
 
     function syncInsideCylButton() {
       const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
@@ -1425,27 +1545,27 @@
     function setLockModeOnLocoChange(mode) {
       state.lockModeOnLocoChange = mode;
       const cfg = LIVERY_CONFIGS[state.livery] || LIVERY_CONFIGS.green;
-      if (mode === 'rpm') {
-        lockRpmBtn.style.backgroundColor = cfg.secondary;
-        lockRpmBtn.style.color = '#ffffff';
-        lockRpmBtn.className = 'px-2 py-0.5 rounded font-bold transition cursor-pointer';
-        lockSpeedBtn.style.backgroundColor = 'transparent';
-        lockSpeedBtn.style.color = '#d5cca7';
-        lockSpeedBtn.className = 'px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer';
-      } else {
+      if (mode === 'speed') {
         lockSpeedBtn.style.backgroundColor = cfg.secondary;
         lockSpeedBtn.style.color = '#ffffff';
         lockSpeedBtn.className = 'px-2 py-0.5 rounded font-bold transition cursor-pointer';
         lockRpmBtn.style.backgroundColor = 'transparent';
         lockRpmBtn.style.color = '#d5cca7';
         lockRpmBtn.className = 'px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer';
+      } else {
+        lockRpmBtn.style.backgroundColor = cfg.secondary;
+        lockRpmBtn.style.color = '#ffffff';
+        lockRpmBtn.className = 'px-2 py-0.5 rounded font-bold transition cursor-pointer';
+        lockSpeedBtn.style.backgroundColor = 'transparent';
+        lockSpeedBtn.style.color = '#d5cca7';
+        lockSpeedBtn.className = 'px-2 py-0.5 rounded text-br-creammuted hover:text-white transition cursor-pointer';
       }
     }
 
     lockSpeedBtn.addEventListener('click', () => setLockModeOnLocoChange('speed'));
     lockRpmBtn.addEventListener('click', () => setLockModeOnLocoChange('rpm'));
 
-    // --- Custom Locomotive Dropdown Engine ---
+    // --- Custom Locomotive Dropdown Rendering & Company Styling ---
     function getCompanyBg(companyKey) {
       const meta = COMPANY_META[companyKey] || COMPANY_META.custom;
       if (meta.headerStyle) {
@@ -1481,10 +1601,10 @@
       const meta = COMPANY_META[preset.company] || COMPANY_META.custom;
       const logoHtml = renderCompanyLogoHtml(preset.company, 'trigger');
       const powerHtml = preset.powerClass
-        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border" style="background-color: rgba(0, 0, 0, 0.35); border-color: color-mix(in srgb, var(--theme-secondary) 60%, transparent); color: #f7f0cf;">${preset.powerClass}</span>`
+        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border" style="background-color: rgba(0, 0, 0, 0.35); border-color: color-mix(in srgb, var(--theme-secondary) 55%, transparent); color: #f7f0cf;">${preset.powerClass}</span>`
         : '';
       const specHtml = preset.id !== 'custom'
-        ? `<span class="text-[11px] font-mono text-br-cream/85 hidden sm:inline shrink-0">(${preset.diameter} in · ${preset.cylLabel})</span>`
+        ? `<span class="hidden sm:inline text-[11px] font-mono text-br-cream/85 shrink-0 ml-auto">${preset.diameter} in · ${preset.cylLabel}</span>`
         : '';
 
       locoDropdownTrigger.style.background = getCompanyBg(preset.company);
@@ -1659,6 +1779,15 @@
         // Auto-sync Inside Cylinders mode to the real-world locomotive layout
         state.insideCylinders = !!preset.insideCyl;
         syncInsideCylButton();
+
+        // Auto-select British-Caprotti valve gear for BR Standard Class 8P 'Duke of Gloucester'
+        if (key === 'br_8p') {
+          state.valveGearMode = 'caprotti';
+          valveGearSelect.value = 'caprotti';
+        } else if (state.valveGearMode === 'caprotti') {
+          state.valveGearMode = 'walschaerts';
+          valveGearSelect.value = 'walschaerts';
+        }
 
         syncDiameterInputsFromState();
         presetStatsBadge.textContent = `${formatFeetInches(preset.diameter)} · ${preset.chuffs} chuffs/rev`;
@@ -1983,21 +2112,22 @@
     // --- Visualizer Wheel Diameter Readout (Matches Currently Selected Unit) ---
     function updateCanvasWheelDiaDisplay() {
       if (!canvasWheelDiaText) return;
-      const d = state.diameterInches;
+      const d = getEffectiveDiameterInches();
+      const tyreSuffix = state.tyreMode !== 'new' ? ` (${TYRE_MODES[state.tyreMode].label})` : '';
       if (state.unitMode === 'ftin') {
         const ft = Math.floor(d / 12);
         const remIn = (d % 12).toFixed(1).replace('.0', '');
-        canvasWheelDiaText.textContent = `${ft}ft ${remIn}in`;
+        canvasWheelDiaText.textContent = `${ft}ft ${remIn}in${tyreSuffix}`;
       } else if (state.unitMode === 'metric') {
-        canvasWheelDiaText.textContent = `${Math.round(d * 25.4)} mm`;
+        canvasWheelDiaText.textContent = `${Math.round(d * 25.4)} mm${tyreSuffix}`;
       } else {
-        canvasWheelDiaText.textContent = `${parseFloat(d.toFixed(2))} in`;
+        canvasWheelDiaText.textContent = `${parseFloat(d.toFixed(2))} in${tyreSuffix}`;
       }
     }
 
     // --- Math Calculations ---
     function updateCalculations(source = null) {
-      const diameterInches = state.diameterInches;
+      const diameterInches = getEffectiveDiameterInches();
 
       const preserveSpeed = source === 'targetSpeed' ||
         ((source === 'preset' || source === 'diameterChange') && state.lockModeOnLocoChange === 'speed');
@@ -2081,7 +2211,7 @@
     }
 
     function setRpmFromTargetSpeed(speedVal) {
-      if (state.diameterInches <= 0) return;
+      if (getEffectiveDiameterInches() <= 0) return;
 
       let mph = speedVal;
       if (state.speedUnit === 'kmh') mph = speedVal / 1.609344;
@@ -2269,9 +2399,13 @@
       wheelDiaFtInput.value = ft;
       wheelDiaInInput.value = remIn;
 
-      state.selectedPresetId = 'custom';
-      updateLocoTriggerDisplay();
-      presetStatsBadge.textContent = `${state.diameterInches.toFixed(1)} in · ${state.chuffsPerRev} chuffs/rev`;
+      const currentPreset = LOCO_PRESETS[state.selectedPresetId];
+      if (state.selectedPresetId !== 'custom' && (!currentPreset || Math.abs(currentPreset.diameter - state.diameterInches) > 0.01)) {
+        state.selectedPresetId = 'custom';
+        updateLocoTriggerDisplay();
+      }
+      const effDia = getEffectiveDiameterInches();
+      presetStatsBadge.textContent = `${formatFeetInches(parseFloat(effDia.toFixed(1)))} · ${state.chuffsPerRev} chuffs/rev`;
       updateCalculations('diameterChange');
     });
 
@@ -2281,9 +2415,13 @@
       state.diameterInches = (ft * 12) + remIn;
       wheelDiameterInput.value = parseFloat(state.diameterInches.toFixed(2));
 
-      state.selectedPresetId = 'custom';
-      updateLocoTriggerDisplay();
-      presetStatsBadge.textContent = `${state.diameterInches.toFixed(1)} in · ${state.chuffsPerRev} chuffs/rev`;
+      const currentPreset = LOCO_PRESETS[state.selectedPresetId];
+      if (state.selectedPresetId !== 'custom' && (!currentPreset || Math.abs(currentPreset.diameter - state.diameterInches) > 0.01)) {
+        state.selectedPresetId = 'custom';
+        updateLocoTriggerDisplay();
+      }
+      const effDia = getEffectiveDiameterInches();
+      presetStatsBadge.textContent = `${formatFeetInches(parseFloat(effDia.toFixed(1)))} · ${state.chuffsPerRev} chuffs/rev`;
       updateCalculations('diameterChange');
     }
 
@@ -2292,7 +2430,15 @@
 
     chuffModeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        state.chuffsPerRev = parseInt(btn.dataset.chuffs, 10);
+        const newChuffs = parseInt(btn.dataset.chuffs, 10);
+        state.chuffsPerRev = newChuffs;
+        const currentPreset = LOCO_PRESETS[state.selectedPresetId];
+        if (state.selectedPresetId !== 'custom' && (!currentPreset || currentPreset.chuffs !== newChuffs)) {
+          state.selectedPresetId = 'custom';
+          updateLocoTriggerDisplay();
+        }
+        const effDia = getEffectiveDiameterInches();
+        presetStatsBadge.textContent = `${formatFeetInches(parseFloat(effDia.toFixed(1)))} · ${state.chuffsPerRev} chuffs/rev`;
         syncCadenceButtons();
         resetAllTaps();
         updateCalculations();
@@ -2456,7 +2602,9 @@
 
       const railY = h - 35;
       const numWheels = state.drivingWheelPairs;
-      const baseWheelRadius = Math.max(34, Math.min(95, (state.diameterInches / 72) * 70));
+      const effectiveDia = getEffectiveDiameterInches();
+      const tyreCfg = TYRE_MODES[state.tyreMode] || TYRE_MODES.new;
+      const baseWheelRadius = Math.max(34, Math.min(95, (effectiveDia / 72) * 70));
       const scaleFactor = numWheels >= 5 ? 0.70 : (numWheels === 4 ? 0.80 : 0.95);
       const wheelRadius = baseWheelRadius * scaleFactor;
       const wheelSpan = wheelRadius * 2.12;
@@ -2468,8 +2616,9 @@
       const cylinderCenterY = railY - wheelRadius;
 
       const hasValveGear = !state.insideCylinders && state.valveGearMode !== 'none';
-      const valveChestHeight = hasValveGear ? 34 * scaleFactor : 0;
-      const valveChestWidth = cylinderWidth * 0.86;
+      const isCaprottiMode = !state.insideCylinders && state.valveGearMode === 'caprotti';
+      const valveChestHeight = hasValveGear ? (isCaprottiMode ? 48 * scaleFactor : 34 * scaleFactor) : 0;
+      const valveChestWidth = isCaprottiMode ? cylinderWidth * 0.96 : cylinderWidth * 0.86;
       const cylinderTopY = cylinderCenterY - cylinderHeight / 2;
       const valveChestTopY = cylinderTopY - valveChestHeight + (hasValveGear ? 2 : 0);
       const valveCenterY = valveChestTopY + valveChestHeight / 2;
@@ -2731,11 +2880,11 @@
         ctx.fillStyle = liveryCfg.wheelColor;
         ctx.fill();
 
-        ctx.lineWidth = 5;
+        ctx.lineWidth = tyreCfg.rimWidth;
         ctx.strokeStyle = '#64748b';
         ctx.stroke();
 
-        ctx.lineWidth = 2;
+        ctx.lineWidth = Math.max(1.2, tyreCfg.rimWidth * 0.36);
         ctx.strokeStyle = '#e2e8f0';
         ctx.beginPath();
         ctx.arc(0, 0, wheelRadius + 2, 0, Math.PI * 2);
@@ -2831,6 +2980,7 @@
         let valveDisp = Math.sin(wheelAngle + 0.16) * 10 * scaleFactor;
         let walschaertsData = null;
         let stephensonData = null;
+        const isCaprotti = state.valveGearMode === 'caprotti';
 
         if (state.valveGearMode === 'walschaerts') {
           const eccRadius = crankThrow * 0.42;
@@ -3091,6 +3241,9 @@
         ctx.restore();
 
         // 8. Cutaway Main Cylinder Block with Authentic BR Livery Lining
+        const boreTop = cylinderCenterY - pistonHeadH / 2;
+        const frontLive = isCaprotti ? (Math.sin(wheelAngle + 0.18) >= 0) : (valveDisp > 0);
+
         ctx.save();
         ctx.fillStyle = liveryCfg.cylinderColor;
         ctx.beginPath();
@@ -3109,12 +3262,10 @@
         ctx.stroke();
 
         // Cutaway Cylinder Bore Chamber
-        const boreTop = cylinderCenterY - pistonHeadH / 2;
         ctx.fillStyle = '#0c1012';
         ctx.fillRect(pistonBoreLeft, boreTop, pistonBoreRight - pistonBoreLeft, pistonHeadH);
 
         // Live Steam (bright dense steam grey) vs Exhaust Steam (darker soft steam grey) Pressure Shading
-        const frontLive = valveDisp > 0;
         const leftChamberW = Math.max(0, (pistonX - pistonHeadW / 2) - pistonBoreLeft);
         const rightChamberX = pistonX + pistonHeadW / 2;
         const rightChamberW = Math.max(0, pistonBoreRight - rightChamberX);
@@ -3155,8 +3306,254 @@
         ctx.fillRect(cylLeftX + cylinderWidth - 7, cylinderTopY + 2, 7, cylinderHeight - 4);
         ctx.restore();
 
-        // 8b. Cutaway Upper Valve Chest (Inside-Admission Piston Valve & Angled Steam Ports)
-        if (hasValveGear) {
+        // 8b. Cutaway Upper Valve Chest (Inside-Admission Piston Valve OR British-Caprotti Rotary Cambox)
+        if (hasValveGear && isCaprotti) {
+          ctx.save();
+          // British-Caprotti Cambox & Steam-Chest Casing mounted above cylinder
+          ctx.fillStyle = '#181d21';
+          ctx.beginPath();
+          ctx.roundRect(chestLeftX, valveChestTopY, valveChestWidth, valveChestHeight, 3.5);
+          ctx.fill();
+          ctx.strokeStyle = liveryCfg.cylinderLiningColor;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+
+          // Bolted top cambox inspection cover flange & end valve-bonnet caps
+          ctx.fillStyle = '#252c32';
+          ctx.strokeStyle = '#0c1012';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(chestLeftX + 4 * scaleFactor, valveChestTopY - 2.5 * scaleFactor, valveChestWidth - 8 * scaleFactor, 4.5 * scaleFactor, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Cutaway Cambox Interior
+          const cLeft = chestLeftX + 5.5 * scaleFactor;
+          const cRight = chestLeftX + valveChestWidth - 5.5 * scaleFactor;
+          const cW = cRight - cLeft;
+          const cH = valveChestHeight - 7 * scaleFactor;
+          const cTop = valveChestTopY + 3.5 * scaleFactor;
+          const camAxisY = cTop + cH * 0.30;
+          const valveSeatY = cTop + cH - 3.5 * scaleFactor;
+
+          ctx.fillStyle = '#080c0e';
+          ctx.fillRect(cLeft, cTop, cW, cH);
+
+          // Authentic British-Caprotti timing: sharp early-cutoff inlet (~45% stroke) & broad exhaust (~86% stroke)
+          const phase = ((wheelAngle + 0.14) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+          const camPulse = (ang, start, dur, sharp) => {
+            let d = (ang - start + 2 * Math.PI) % (2 * Math.PI);
+            if (d > dur) return 0;
+            const u = d / dur;
+            if (sharp) {
+              return Math.sin(u * Math.PI);
+            }
+            // Broad plateau for exhaust cam
+            if (u < 0.16) return Math.sin((u / 0.16) * (Math.PI / 2));
+            if (u > 0.84) return Math.sin(((1 - u) / 0.16) * (Math.PI / 2));
+            return 1;
+          };
+
+          const frontInletLift   = camPulse(phase, 0.0,            Math.PI * 0.52, true);
+          const rearExhaustLift  = camPulse(phase, 0.0,            Math.PI * 0.88, false);
+          const rearInletLift    = camPulse(phase, Math.PI,        Math.PI * 0.52, true);
+          const frontExhaustLift = camPulse(phase, Math.PI,        Math.PI * 0.88, false);
+
+          // Four Vertical Poppet Valve X-positions: Rear Inlet, Rear Exhaust | Front Exhaust, Front Inlet
+          const vPositions = [
+            { x: cLeft + cW * 0.13, lift: rearInletLift,    isInlet: true,  isFront: false },
+            { x: cLeft + cW * 0.31, lift: rearExhaustLift,  isInlet: false, isFront: false },
+            { x: cLeft + cW * 0.69, lift: frontExhaustLift, isInlet: false, isFront: true  },
+            { x: cLeft + cW * 0.87, lift: frontInletLift,   isInlet: true,  isFront: true  }
+          ];
+
+          // Steam Passages linking the Valve Cages down into Rear & Front Cylinder Chambers
+          ctx.strokeStyle = frontLive ? 'rgba(148, 163, 184, 0.38)' : 'rgba(226, 232, 240, 0.78)';
+          ctx.lineWidth = 3.6 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(cLeft + cW * 0.22, cTop + cH);
+          ctx.lineTo(pistonBoreLeft + 6 * scaleFactor, boreTop);
+          ctx.stroke();
+
+          ctx.strokeStyle = frontLive ? 'rgba(226, 232, 240, 0.78)' : 'rgba(148, 163, 184, 0.38)';
+          ctx.beginPath();
+          ctx.moveTo(cLeft + cW * 0.78, cTop + cH);
+          ctx.lineTo(pistonBoreRight - 6 * scaleFactor, boreTop);
+          ctx.stroke();
+
+          // Central Cambox Divider Walls separating Oil-Bath Cam Chamber from Outer Valve Cages
+          const camChamberLeft = cLeft + cW * 0.39;
+          const camChamberRight = cLeft + cW * 0.61;
+          ctx.fillStyle = '#12181c';
+          ctx.fillRect(camChamberLeft, cTop, camChamberRight - camChamberLeft, cH);
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(camChamberLeft, cTop, camChamberRight - camChamberLeft, cH);
+
+          // Central Rotary Camshaft, Brass Scroll Collar & Twin Inlet / Exhaust Cam Lobes
+          const camShaftX = chestCenterX;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 3.2 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(camChamberLeft + 1, camAxisY);
+          ctx.lineTo(camChamberRight - 1, camAxisY);
+          ctx.stroke();
+
+          // Helical Brass Scroll Collar (for variable cut-off timing)
+          const scrollW = 8 * scaleFactor;
+          const scrollH = 9 * scaleFactor;
+          ctx.fillStyle = '#b87b32';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.roundRect(camShaftX - scrollW / 2, camAxisY - scrollH / 2, scrollW, scrollH, 1.5);
+          ctx.fill();
+          ctx.stroke();
+          // Animated scroll groove lines
+          const scrollPhase = ((wheelAngle / (2 * Math.PI)) * 4 * scaleFactor) % (4 * scaleFactor);
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(camShaftX - scrollW * 0.35, camAxisY - scrollH * 0.4 + scrollPhase * 0.5);
+          ctx.lineTo(camShaftX + scrollW * 0.35, camAxisY + scrollH * 0.25);
+          ctx.stroke();
+
+          // Twin Rotating Cam Discs (Inlet Cam Pair on left, Exhaust Cam on right of scroll)
+          const drawCamLobe = (cxCam, cyCam, rot, color) => {
+            const rBase = 4.6 * scaleFactor;
+            ctx.save();
+            ctx.translate(cxCam, cyCam);
+            ctx.rotate(rot);
+            ctx.fillStyle = color;
+            ctx.strokeStyle = '#0f1712';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.arc(0, 0, rBase, Math.PI * 0.22, Math.PI * 1.78);
+            ctx.lineTo(rBase * 1.65, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#0f1712';
+            ctx.beginPath();
+            ctx.arc(0, 0, 1.5 * scaleFactor, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          };
+          drawCamLobe(camChamberLeft + (camChamberRight - camChamberLeft) * 0.22, camAxisY, wheelAngle + 0.14, '#cbd5e1');
+          drawCamLobe(camChamberLeft + (camChamberRight - camChamberLeft) * 0.78, camAxisY, wheelAngle + Math.PI + 0.14, '#d97706');
+
+          // Draw 4 Vertical Double-Beat Poppet Valves, Cages, Helical Springs & Pivoting Swing-Arm Roller Levers
+          const maxPoppetDrop = 5.4 * scaleFactor;
+          const fulcrumY = cTop + cH * 0.48;
+
+          vPositions.forEach(vp => {
+            const drop = vp.lift * maxPoppetDrop;
+            const cageW = 10.5 * scaleFactor;
+            const cageTop = cTop + cH * 0.42;
+            const cageH = (cTop + cH) - cageTop;
+
+            // Steam glow inside active valve cage
+            if (vp.lift > 0.08) {
+              ctx.fillStyle = vp.isInlet
+                ? `rgba(226, 232, 240, ${(0.18 + vp.lift * 0.32).toFixed(2)})`
+                : `rgba(148, 163, 184, ${(0.14 + vp.lift * 0.24).toFixed(2)})`;
+              ctx.fillRect(vp.x - cageW * 0.45, cageTop, cageW * 0.9, cageH);
+            }
+
+            // Machined Valve Cage Side Walls
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(vp.x - cageW * 0.5, cageTop);
+            ctx.lineTo(vp.x - cageW * 0.5, cTop + cH);
+            ctx.moveTo(vp.x + cageW * 0.5, cageTop);
+            ctx.lineTo(vp.x + cageW * 0.5, cTop + cH);
+            ctx.stroke();
+
+            // Pivoting Roller Swing-Arm / Tappet Lever connecting Cambox to Valve Stem Top
+            const leverFulcrumX = vp.isFront ? (camChamberRight + 2 * scaleFactor) : (camChamberLeft - 2 * scaleFactor);
+            const stemTopY = cageTop - 2 * scaleFactor + drop;
+            ctx.strokeStyle = vp.isInlet ? '#e2e8f0' : '#cbd5e1';
+            ctx.lineWidth = 2.0 * scaleFactor;
+            ctx.beginPath();
+            ctx.moveTo(leverFulcrumX, fulcrumY - drop * 0.35);
+            ctx.lineTo(vp.x, stemTopY);
+            ctx.stroke();
+
+            // Tiny Cam Roller at inner end of Swing Arm
+            ctx.fillStyle = '#b87b32';
+            ctx.beginPath();
+            ctx.arc(leverFulcrumX, fulcrumY - drop * 0.35, 1.8 * scaleFactor, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Vertical Poppet Valve Stem
+            const lowerSeatY = valveSeatY + drop;
+            const upperSeatY = lowerSeatY - 5.2 * scaleFactor;
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1.8 * scaleFactor;
+            ctx.beginPath();
+            ctx.moveTo(vp.x, stemTopY);
+            ctx.lineTo(vp.x, lowerSeatY);
+            ctx.stroke();
+
+            // Helical Valve Closing Spring around upper stem
+            const springTop = stemTopY + 1.5 * scaleFactor;
+            const springBot = upperSeatY - 2.2 * scaleFactor;
+            if (springBot > springTop + 2) {
+              ctx.strokeStyle = '#94a3b8';
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              const coils = 4;
+              for (let c = 0; c <= coils; c++) {
+                const sy = springTop + (c / coils) * (springBot - springTop);
+                const sx = vp.x + (c % 2 === 0 ? -2.4 : 2.4) * scaleFactor;
+                if (c === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+              }
+              ctx.stroke();
+            }
+
+            // Signature Caprotti Double-Beat (Twin-Seat Hourglass) Poppet Valve Head
+            const discR = 4.2 * scaleFactor;
+            const waistR = 1.9 * scaleFactor;
+            ctx.fillStyle = vp.lift > 0.12 ? (vp.isInlet ? '#f8fafc' : '#cbd5e1') : '#64748b';
+            ctx.strokeStyle = '#0f1712';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(vp.x - discR, upperSeatY);
+            ctx.lineTo(vp.x + discR, upperSeatY);
+            ctx.lineTo(vp.x + waistR, (upperSeatY + lowerSeatY) * 0.5);
+            ctx.lineTo(vp.x + discR, lowerSeatY);
+            ctx.lineTo(vp.x - discR, lowerSeatY);
+            ctx.lineTo(vp.x - waistR, (upperSeatY + lowerSeatY) * 0.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Cutaway border outline
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 0.9;
+          ctx.strokeRect(cLeft, cTop, cW, cH);
+
+          // Rear Cambox Input Bevel Housing & Reversing Crank Boss
+          ctx.fillStyle = '#334155';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(chestLeftX - 7 * scaleFactor, valveCenterY - 6 * scaleFactor, 7 * scaleFactor, 12 * scaleFactor, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Reversing Crank Arm mounted on rear upper side of cambox
+          ctx.fillStyle = '#b87b32';
+          ctx.beginPath();
+          ctx.arc(chestLeftX - 3.5 * scaleFactor, cTop + 5 * scaleFactor, 3.0 * scaleFactor, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        } else if (hasValveGear) {
           ctx.save();
           ctx.fillStyle = liveryCfg.cylinderColor;
           ctx.beginPath();
@@ -3492,6 +3889,192 @@
 
           drawPin(stephTop.x, stephTop.y, 3.0, true);
           drawPin(stephBot.x, stephBot.y, 3.0, false);
+          ctx.restore();
+        } else if (isCaprotti) {
+          // British-Caprotti Return Crank, Worm Gearbox with Torque Stay, Telescopic 2:1 Cardan Shaft & Reversing Shaft
+          ctx.save();
+          const gearboxX = mainAxle.x;
+          const gearboxY = mainAxle.y;
+          const shaftEndX = chestLeftX - 6 * scaleFactor;
+          const shaftEndY = valveCenterY;
+
+          // 1. Torque-Reaction Anchor Link (prevents the axle-mounted worm gearbox from rotating with the wheel)
+          const anchorTopX = gearboxX - 18 * scaleFactor;
+          const anchorTopY = gearboxY - wheelRadius * 0.52;
+          ctx.fillStyle = '#1e2529';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.roundRect(anchorTopX - 5 * scaleFactor, anchorTopY - 4 * scaleFactor, 10 * scaleFactor, 8 * scaleFactor, 2);
+          ctx.fill();
+          ctx.stroke();
+          drawSteelRod(anchorTopX, anchorTopY, gearboxX - 6 * scaleFactor, gearboxY - 8 * scaleFactor, 3.0 * scaleFactor, '#64748b');
+          drawPin(anchorTopX, anchorTopY, 2.3 * scaleFactor, false);
+
+          // 2. Sculpted Steel Return Crank Arm connecting Big End (crankPinMain) to the Worm Gearbox input
+          drawSteelRod(crankPinMain.x, crankPinMain.y, gearboxX, gearboxY, 6.0 * scaleFactor, '#cbd5e1');
+          drawSteelRod(crankPinMain.x, crankPinMain.y, gearboxX, gearboxY, 2.2 * scaleFactor, '#475569');
+          drawPin(crankPinMain.x, crankPinMain.y, 4.2 * scaleFactor, true);
+
+          // 3. Return-Crank Worm Gearbox Housing centered on the main driving axle
+          const boxW = 24 * scaleFactor;
+          const boxH = 22 * scaleFactor;
+          ctx.fillStyle = '#1c2327';
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(gearboxX - boxW / 2, gearboxY - boxH / 2, boxW, boxH, 3.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Brass oil-filler breather cap on top of worm gearbox
+          ctx.fillStyle = '#b87b32';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1;
+          ctx.fillRect(gearboxX - 2.6 * scaleFactor, gearboxY - boxH / 2 - 3.5 * scaleFactor, 5.2 * scaleFactor, 3.5 * scaleFactor);
+          ctx.strokeRect(gearboxX - 2.6 * scaleFactor, gearboxY - boxH / 2 - 3.5 * scaleFactor, 5.2 * scaleFactor, 3.5 * scaleFactor);
+
+          // Bolted side inspection cover plate with 6 bolts
+          ctx.fillStyle = '#252e34';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(gearboxX - boxW * 0.36, gearboxY - boxH * 0.36, boxW * 0.72, boxH * 0.72, 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          const bxOff = boxW * 0.31;
+          const byOff = boxH * 0.31;
+          [[-bxOff, -byOff], [0, -byOff], [bxOff, -byOff], [-bxOff, byOff], [0, byOff], [bxOff, byOff]].forEach(([bx, by]) => {
+            ctx.beginPath();
+            ctx.arc(gearboxX + bx, gearboxY + by, 1.0 * scaleFactor, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 4. Parallel Reversing Shaft / Reach Rod running above the main cardan shaft to the Cambox Reversing Crank
+          const revEndX = chestLeftX - 3.5 * scaleFactor;
+          const revEndY = valveChestTopY + 8.5 * scaleFactor;
+          const revStartX = gearboxX + 12 * scaleFactor;
+          const revStartY = revEndY - 3 * scaleFactor;
+
+          ctx.fillStyle = '#1e2529';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(revStartX - 4 * scaleFactor, revStartY - 4 * scaleFactor, 8 * scaleFactor, 8 * scaleFactor, 1.5);
+          ctx.fill();
+          ctx.stroke();
+
+          drawSteelRod(revStartX, revStartY, revEndX, revEndY, 2.3 * scaleFactor, '#94a3b8');
+          drawPin(revStartX, revStartY, 2.0 * scaleFactor, false);
+          drawPin(revEndX, revEndY, 2.5 * scaleFactor, true);
+
+          // 5. Longitudinal Rotating Tubular Cardan Drive Shaft (geared 2:1 faster than the driving wheels)
+          const shaftAngle = wheelAngle * 2;
+          const shaftDx = shaftEndX - gearboxX;
+          const shaftDy = shaftEndY - gearboxY;
+          const shaftLen = Math.hypot(shaftDx, shaftDy);
+          const shaftAng = Math.atan2(shaftDy, shaftDx);
+
+          ctx.save();
+          ctx.translate(gearboxX, gearboxY);
+          ctx.rotate(shaftAng);
+
+          const shaftStart = boxW * 0.5;
+          const shaftDrawLen = Math.max(12, shaftLen - shaftStart - 2);
+
+          // Drop shadow
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 6.6 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(shaftStart, 1.6);
+          ctx.lineTo(shaftLen - 2, 1.6);
+          ctx.stroke();
+
+          // Main Tubular Steel Drive Shaft
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.1;
+          ctx.fillRect(shaftStart, -2.8 * scaleFactor, shaftDrawLen, 5.6 * scaleFactor);
+          ctx.strokeRect(shaftStart, -2.8 * scaleFactor, shaftDrawLen, 5.6 * scaleFactor);
+
+          // Animated helical spin stripes running at 2x wheel RPM
+          const stripePitch = 13 * scaleFactor;
+          const phaseShift = ((shaftAngle / (2 * Math.PI)) * stripePitch) % stripePitch;
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.5 * scaleFactor;
+          ctx.beginPath();
+          for (let sx = shaftStart + 6 * scaleFactor + phaseShift; sx < shaftLen - 10 * scaleFactor; sx += stripePitch) {
+            ctx.moveTo(sx, -2.4 * scaleFactor);
+            ctx.lineTo(sx + 4.5 * scaleFactor, 2.4 * scaleFactor);
+          }
+          ctx.stroke();
+
+          // Rotating specular highlight band shifting vertically across tubular shaft at 2x wheel RPM
+          const highlightY = Math.sin(shaftAngle) * 1.7 * scaleFactor;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+          ctx.lineWidth = 1.2 * scaleFactor;
+          ctx.beginPath();
+          ctx.moveTo(shaftStart + 3, highlightY);
+          ctx.lineTo(shaftLen - 5, highlightY);
+          ctx.stroke();
+
+          // Telescopic Splined Slip-Joint Sleeve near centre of cardan shaft (absorbs axle-box suspension travel)
+          const slipX = shaftLen * 0.50;
+          const slipW = 24 * scaleFactor;
+          ctx.fillStyle = '#475569';
+          ctx.strokeStyle = '#0f1712';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(slipX - slipW / 2, -4.4 * scaleFactor, slipW, 8.8 * scaleFactor, 1.8);
+          ctx.fill();
+          ctx.stroke();
+
+          // Rotating spline flutes on slip-joint sleeve
+          const splineOffset = Math.sin(shaftAngle) * 2.2 * scaleFactor;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 0.9;
+          [-2.0, 0, 2.0].forEach(sy => {
+            const fy = ((sy * scaleFactor + splineOffset + 3.6 * scaleFactor) % (7.2 * scaleFactor)) - 3.6 * scaleFactor;
+            ctx.beginPath();
+            ctx.moveTo(slipX - slipW * 0.36, fy);
+            ctx.lineTo(slipX + slipW * 0.36, fy);
+            ctx.stroke();
+          });
+
+          // Bolted Hardy-Spicer / Cardan Universal Joint Couplings at both ends (yokes visibly oscillate at 2x wheel RPM)
+          const ujPulse = Math.abs(Math.cos(shaftAngle));
+          [shaftStart + 5 * scaleFactor, shaftLen - 8 * scaleFactor].forEach(ux => {
+            // Outer flanged collars
+            ctx.fillStyle = '#334155';
+            ctx.strokeStyle = '#0f1712';
+            ctx.lineWidth = 1;
+            ctx.fillRect(ux - 6.5 * scaleFactor, -5.2 * scaleFactor, 2.5 * scaleFactor, 10.4 * scaleFactor);
+            ctx.strokeRect(ux - 6.5 * scaleFactor, -5.2 * scaleFactor, 2.5 * scaleFactor, 10.4 * scaleFactor);
+            ctx.fillRect(ux + 4.0 * scaleFactor, -5.2 * scaleFactor, 2.5 * scaleFactor, 10.4 * scaleFactor);
+            ctx.strokeRect(ux + 4.0 * scaleFactor, -5.2 * scaleFactor, 2.5 * scaleFactor, 10.4 * scaleFactor);
+
+            // Brass universal joint yoke housing
+            ctx.fillStyle = '#b87b32';
+            ctx.beginPath();
+            ctx.roundRect(ux - 4 * scaleFactor, -4.8 * scaleFactor, 8 * scaleFactor, 9.6 * scaleFactor, 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Rotating cross-spider trunnion pin
+            ctx.strokeStyle = '#0f1712';
+            ctx.lineWidth = 1.5 * scaleFactor;
+            ctx.beginPath();
+            ctx.moveTo(ux, -(3.6 * ujPulse + 0.9) * scaleFactor);
+            ctx.lineTo(ux, (3.6 * ujPulse + 0.9) * scaleFactor);
+            ctx.stroke();
+          });
+
+          ctx.restore();
+
+          // Gearbox input boss / coaxial shaft centre pin
+          drawPin(gearboxX, gearboxY, 4.2 * scaleFactor, true);
           ctx.restore();
         }
       }
